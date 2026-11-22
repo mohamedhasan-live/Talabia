@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#061226" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TaskFlow" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" />
+    <meta name="description" content="منصة متعددة المنشآت لإدارة المهام والعمليات ومتابعة الأداء" />
+    <title>TaskFlow</title>
+    <style>html,body{background-color:transparent;-webkit-tap-highlight-color:transparent;margin:0;padding:0}#intro.done{opacity:0;visibility:hidden}#intro .in-box{text-align:center;flex-direction:column;justify-content:center;align-items:center;display:flex}#intro .in-logo{width:96px;height:96px}#intro .in-logo img{object-fit:contain;border-radius:22px;width:96px;height:96px;display:block}#intro .in-name{letter-spacing:.5px;color:#fff;direction:ltr;margin-top:16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:26px;font-weight:700}#intro .in-sub{color:#edf6ffb8;direction:rtl;margin-top:4px;font-family:Tahoma,Cairo,Segoe UI,sans-serif;font-size:13.5px;font-weight:500}</style>
+    <script>
+      window.__taskflowIntroStart = performance.now();
+      window.__dismissTaskFlowIntro = function(force) {
+        const el = document.getElementById('intro');
+        if (!el || el.classList.contains('done')) return;
+        const elapsed = performance.now() - (window.__taskflowIntroStart || 0);
+        // مدة عرض الانترو متناسقة مع الفيديوهات المرجعية (~800ms) لإتاحة تحميل الشاشة في الخلفية بسلاسة تامة
+        const minDuration = 800;
+        const delay = force ? 0 : Math.max(0, minDuration - elapsed);
+        window.setTimeout(() => {
+          if (!el || el.classList.contains('done')) return;
+          el.classList.add('done');
+          window.setTimeout(() => {
+            try { el.remove(); } catch (_) {}
+          }, 400);
+        }, delay);
+      };
+
+      // أمان استثنائي فقط بعد 5 ثوانٍ إذا حدث أي عطل غير متوقع
+      window.setTimeout(() => {
+        if (typeof window.__dismissTaskFlowIntro === 'function') {
+          window.__dismissTaskFlowIntro(true);
+        }
+      }, 5000);
+
+
+
+      (() => {
+        try {
+          const raw = localStorage.getItem('taskflow.device.themeSnapshot');
+          if (!raw) return;
+          const snapshot = JSON.parse(raw);
+          if (snapshot.mode === 'light' || snapshot.mode === 'dark') {
+            document.documentElement.dataset.theme = snapshot.mode;
+            document.documentElement.style.colorScheme = snapshot.mode;
+          }
+          if (!snapshot.vars || typeof snapshot.vars !== 'object') return;
+          for (const [name, value] of Object.entries(snapshot.vars)) {
+            if (name.startsWith('--') && typeof value === 'string' && value) {
+              document.documentElement.style.setProperty(name, value);
+            }
+          }
+        } catch {
+          // تجاهل لقطة ثيم تالفة
+        }
+      })();
+    </script>
+    </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Content Security Policy for the web build. Development needs 'unsafe-inline'
+      for Vite's style injection; production removes it (see index.html build step
+      in docs/SECURITY.md). connect-src must list the Supabase project origin.
+    -->
+  <script src="./assets/index-P127D5OA.js"></script>
+</body>
+</html>
