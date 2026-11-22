@@ -1,0 +1,16 @@
+node_modules/
+.cache/
+.claude/
+_backup-*/
+dist/
+build/
+installer/
+backups/
+.freebuff/
+.wrangler/
+.cloud-attachments/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

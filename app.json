@@ -1,0 +1,45 @@
+{
+  "key": "daftar",
+  "appName": "daftar",
+  "productName": "KAYO",
+  "appId": "sa.riyadh.daftar",
+  "exeName": "KAYO.exe",
+  "shortcutName": "KAYO",
+  "title": "كايو | KAYO",
+  "wordmark": "KAYO",
+  "windowBg": "#151119",
+  "brandOrder": [
+    "caneles",
+    "chezzz"
+  ],
+  "icon": {
+    "bg": [
+      30,
+      24,
+      34
+    ],
+    "bars": [
+      [
+        201,
+        162,
+        220
+      ],
+      [
+        143,
+        180,
+        217
+      ],
+      [
+        239,
+        233,
+        242
+      ]
+    ]
+  },
+  "installDir": "Talabia",
+  "oldShortcuts": [
+    "دفتر الطلبية",
+    "طلبية - Talabia",
+    "Talabia"
+  ]
+}

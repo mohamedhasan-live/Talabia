@@ -1,0 +1,22 @@
+Order backtest - caneles-1 - launch - record 2026-09-10 -> 2026-10-17 (36 days with data) - 8 s
+expected vs sold over each window (WAPE, bias), then the suggested order vs sold for ordered items (excess, short, fill)
+
+variant       windows  sold     WAPE    MAE    Bias     ordered  excess  short  shortOrders  fill
+cur           219      1577.5   33.2%   2.4    -6.5%    1978.0   585.9   152.2  40           90.1%
+
+-- by the product's own days of sales at order time
+  1-1 cur             n 17   sold 142.0   WAPE 54.2%   bias 8.8%    ordered 171.0  excess 57.4   short 22.4
+  2-3 cur             n 42   sold 239.6   WAPE 39.2%   bias 5.9%    ordered 332.0  excess 117.7  short 22.0
+  4-6 cur             n 56   sold 408.6   WAPE 33.3%   bias -8.6%   ordered 478.0  excess 134.3  short 54.7
+  7-13 cur            n 104  sold 787.2   WAPE 27.6%   bias -12.0%  ordered 997.0  excess 276.5  short 53.1
+
+-- per product (first variant / others): WAPE, excess/short
+  بلاك كوفي: sold 13.3 | cur 129.1% 0.0/0.0
+  شوكليت بايتس: sold 636.3 | cur 21.1% 67.2/91.5
+  هني بايتس: sold 631.8 | cur 25.2% 268.0/20.8
+  مانجو كـيوبز : sold 93.8 | cur 68.6% 72.8/13.6
+  ايسكريم بايتس: sold 43.0 | cur 93.3% 78.9/6.9
+  ايسكريم كون: sold 31.6 | cur 63.8% 25.7/4.3
+  دولتشي كراميل: sold 75.1 | cur 59.7% 57.9/9.0
+  مانجو بودينق: sold 32.8 | cur 72.8% 15.4/6.2
+  نجوم الليل: sold 19.8 | cur 100.2% 0.0/0.0

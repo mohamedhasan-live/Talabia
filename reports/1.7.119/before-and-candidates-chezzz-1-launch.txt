@@ -1,0 +1,74 @@
+Order backtest - chezzz-1 - launch - record 2026-09-13 -> 2026-10-17 (35 days with data) - 149 s
+expected vs sold over each window (WAPE, bias), then the suggested order vs sold for ordered items (excess, short, fill)
+
+variant       windows  sold     WAPE    MAE    Bias     ordered  excess  short  shortOrders  fill
+cur           209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+lead0         209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+like1         209      1108.4   45.5%   2.4    -14.0%   72.0     19.4    18.4   12           74.1%
+like2         209      1108.4   48.0%   2.5    -15.5%   72.0     19.4    18.4   12           74.1%
+like3         209      1108.4   51.5%   2.7    -17.8%   72.0     19.4    18.4   12           74.1%
+cap3          209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+cap7          209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+cap3b         209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+L_like2       209      1108.4   47.7%   2.5    -16.1%   72.0     19.4    18.4   12           74.1%
+L_cap3        209      1108.4   43.5%   2.3    -10.0%   72.0     19.4    18.4   12           74.1%
+L_like2_cap3  209      1108.4   47.7%   2.5    -16.1%   72.0     19.4    18.4   12           74.1%
+
+-- by the product's own days of sales at order time
+  1-1 cur             n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 lead0           n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 like1           n 13   sold 70.1    WAPE 86.9%   bias 18.5%   ordered 12.0   excess 7.0    short 0.0
+  1-1 like2           n 13   sold 70.1    WAPE 95.0%   bias 10.4%   ordered 12.0   excess 7.0    short 0.0
+  1-1 like3           n 13   sold 70.1    WAPE 99.0%   bias 6.3%    ordered 12.0   excess 7.0    short 0.0
+  1-1 cap3            n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 cap7            n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 cap3b           n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 L_like2         n 13   sold 70.1    WAPE 95.0%   bias 10.4%   ordered 12.0   excess 7.0    short 0.0
+  1-1 L_cap3          n 13   sold 70.1    WAPE 82.6%   bias 42.8%   ordered 12.0   excess 7.0    short 0.0
+  1-1 L_like2_cap3    n 13   sold 70.1    WAPE 95.0%   bias 10.4%   ordered 12.0   excess 7.0    short 0.0
+  2-3 cur             n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 lead0           n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 like1           n 36   sold 147.0   WAPE 52.3%   bias -10.5%  ordered 8.0    excess 3.0    short 3.6
+  2-3 like2           n 36   sold 147.0   WAPE 57.3%   bias -15.5%  ordered 8.0    excess 3.0    short 3.6
+  2-3 like3           n 36   sold 147.0   WAPE 60.3%   bias -18.5%  ordered 8.0    excess 3.0    short 3.6
+  2-3 cap3            n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 cap7            n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 cap3b           n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 L_like2         n 36   sold 147.0   WAPE 57.6%   bias -15.8%  ordered 8.0    excess 3.0    short 3.6
+  2-3 L_cap3          n 36   sold 147.0   WAPE 46.1%   bias -0.9%   ordered 8.0    excess 3.0    short 3.6
+  2-3 L_like2_cap3    n 36   sold 147.0   WAPE 57.6%   bias -15.8%  ordered 8.0    excess 3.0    short 3.6
+  4-6 cur             n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 lead0           n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 like1           n 54   sold 274.2   WAPE 47.6%   bias -23.5%  ordered 16.0   excess 3.0    short 6.6
+  4-6 like2           n 54   sold 274.2   WAPE 51.8%   bias -27.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 like3           n 54   sold 274.2   WAPE 55.0%   bias -30.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 cap3            n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 cap7            n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 cap3b           n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 L_like2         n 54   sold 274.2   WAPE 51.4%   bias -27.5%  ordered 16.0   excess 3.0    short 6.6
+  4-6 L_cap3          n 54   sold 274.2   WAPE 45.2%   bias -17.6%  ordered 16.0   excess 3.0    short 6.6
+  4-6 L_like2_cap3    n 54   sold 274.2   WAPE 51.4%   bias -27.5%  ordered 16.0   excess 3.0    short 6.6
+  7-13 cur            n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 lead0          n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 like1          n 106  sold 617.1   WAPE 38.2%   bias -14.2%  ordered 36.0   excess 6.4    short 8.2
+  7-13 like2          n 106  sold 617.1   WAPE 38.8%   bias -13.1%  ordered 36.0   excess 6.4    short 8.2
+  7-13 like3          n 106  sold 617.1   WAPE 42.4%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 cap3           n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 cap7           n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 cap3b          n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 L_like2        n 106  sold 617.1   WAPE 38.3%   bias -14.1%  ordered 36.0   excess 6.4    short 8.2
+  7-13 L_cap3         n 106  sold 617.1   WAPE 37.7%   bias -14.8%  ordered 36.0   excess 6.4    short 8.2
+  7-13 L_like2_cap3   n 106  sold 617.1   WAPE 38.3%   bias -14.1%  ordered 36.0   excess 6.4    short 8.2
+
+-- per product (first variant / others): WAPE, excess/short
+  سينابون بولز 16: sold 541.4 | cur 22.4% 0.0/0.0 | lead0 22.4% 0.0/0.0 | like1 26.6% 0.0/0.0 | like2 31.8% 0.0/0.0 | like3 39.0% 0.0/0.0 | cap3 22.4% 0.0/0.0 | cap7 22.4% 0.0/0.0 | cap3b 22.4% 0.0/0.0 | L_like2 30.9% 0.0/0.0 | L_cap3 22.4% 0.0/0.0 | L_like2_cap3 30.9% 0.0/0.0
+  تيراميسو بولز 16: sold 36.4 | cur 104.3% 0.0/0.0 | lead0 104.3% 0.0/0.0 | like1 104.3% 0.0/0.0 | like2 104.3% 0.0/0.0 | like3 104.3% 0.0/0.0 | cap3 104.3% 0.0/0.0 | cap7 104.3% 0.0/0.0 | cap3b 104.3% 0.0/0.0 | L_like2 104.3% 0.0/0.0 | L_cap3 104.3% 0.0/0.0 | L_like2_cap3 104.3% 0.0/0.0
+  ميني بسبوسة: sold 71.0 | cur 58.4% 19.4/18.4 | lead0 58.4% 19.4/18.4 | like1 58.4% 19.4/18.4 | like2 58.4% 19.4/18.4 | like3 58.4% 19.4/18.4 | cap3 58.4% 19.4/18.4 | cap7 58.4% 19.4/18.4 | cap3b 58.4% 19.4/18.4 | L_like2 58.4% 19.4/18.4 | L_cap3 58.4% 19.4/18.4 | L_like2_cap3 58.4% 19.4/18.4
+  برالين بيكان 16: sold 113.6 | cur 45.4% 0.0/0.0 | lead0 45.4% 0.0/0.0 | like1 44.9% 0.0/0.0 | like2 44.5% 0.0/0.0 | like3 44.3% 0.0/0.0 | cap3 45.4% 0.0/0.0 | cap7 45.4% 0.0/0.0 | cap3b 45.4% 0.0/0.0 | L_like2 45.4% 0.0/0.0 | L_cap3 45.4% 0.0/0.0 | L_like2_cap3 45.4% 0.0/0.0
+  دبل شوكليت 16: sold 75.7 | cur 91.1% 0.0/0.0 | lead0 91.1% 0.0/0.0 | like1 91.1% 0.0/0.0 | like2 91.1% 0.0/0.0 | like3 91.1% 0.0/0.0 | cap3 91.1% 0.0/0.0 | cap7 91.1% 0.0/0.0 | cap3b 91.1% 0.0/0.0 | L_like2 91.1% 0.0/0.0 | L_cap3 91.1% 0.0/0.0 | L_like2_cap3 91.1% 0.0/0.0
+  كنافة بولز 16: sold 30.1 | cur 104.7% 0.0/0.0 | lead0 104.7% 0.0/0.0 | like1 104.7% 0.0/0.0 | like2 104.7% 0.0/0.0 | like3 104.7% 0.0/0.0 | cap3 104.7% 0.0/0.0 | cap7 104.7% 0.0/0.0 | cap3b 104.7% 0.0/0.0 | L_like2 104.7% 0.0/0.0 | L_cap3 104.7% 0.0/0.0 | L_like2_cap3 104.7% 0.0/0.0
+  تيراميسو بولز 28: sold 3.0 | cur 167.8% 0.0/0.0 | lead0 167.8% 0.0/0.0 | like1 167.8% 0.0/0.0 | like2 167.8% 0.0/0.0 | like3 167.8% 0.0/0.0 | cap3 167.8% 0.0/0.0 | cap7 167.8% 0.0/0.0 | cap3b 167.8% 0.0/0.0 | L_like2 167.8% 0.0/0.0 | L_cap3 167.8% 0.0/0.0 | L_like2_cap3 167.8% 0.0/0.0
+  سينامون بولز 28: sold 35.9 | cur 41.0% 0.0/0.0 | lead0 41.0% 0.0/0.0 | like1 41.0% 0.0/0.0 | like2 41.0% 0.0/0.0 | like3 41.0% 0.0/0.0 | cap3 41.0% 0.0/0.0 | cap7 41.0% 0.0/0.0 | cap3b 41.0% 0.0/0.0 | L_like2 41.0% 0.0/0.0 | L_cap3 41.0% 0.0/0.0 | L_like2_cap3 41.0% 0.0/0.0
+  قهوة سعودية: sold 1.6 | cur 627.0% 0.0/0.0 | lead0 627.0% 0.0/0.0 | like1 627.0% 0.0/0.0 | like2 627.0% 0.0/0.0 | like3 627.0% 0.0/0.0 | cap3 627.0% 0.0/0.0 | cap7 627.0% 0.0/0.0 | cap3b 627.0% 0.0/0.0 | L_like2 627.0% 0.0/0.0 | L_cap3 627.0% 0.0/0.0 | L_like2_cap3 627.0% 0.0/0.0
+  ايس بلاك كوفي: sold 2.0 | cur 259.0% 0.0/0.0 | lead0 259.0% 0.0/0.0 | like1 259.0% 0.0/0.0 | like2 259.0% 0.0/0.0 | like3 259.0% 0.0/0.0 | cap3 259.0% 0.0/0.0 | cap7 259.0% 0.0/0.0 | cap3b 259.0% 0.0/0.0 | L_like2 259.0% 0.0/0.0 | L_cap3 259.0% 0.0/0.0 | L_like2_cap3 259.0% 0.0/0.0
+  لمتنا 48: sold 197.6 | cur 47.7% 0.0/0.0 | lead0 47.7% 0.0/0.0 | like1 47.7% 0.0/0.0 | like2 47.7% 0.0/0.0 | like3 47.7% 0.0/0.0 | cap3 47.7% 0.0/0.0 | cap7 47.7% 0.0/0.0 | cap3b 47.7% 0.0/0.0 | L_like2 47.7% 0.0/0.0 | L_cap3 47.7% 0.0/0.0 | L_like2_cap3 47.7% 0.0/0.0

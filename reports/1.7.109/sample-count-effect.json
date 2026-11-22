@@ -1,0 +1,62 @@
+{
+ "caneles-1": {
+  "order": "2026-10-18",
+  "count": "2026-10-17",
+  "rows": [
+   {
+    "name": "شوكليت بايتس",
+    "shelf": 4,
+    "counted": 15,
+    "usable": 6.6,
+    "before": 18,
+    "after": 3
+   },
+   {
+    "name": "هني بايتس",
+    "shelf": 30,
+    "counted": 13,
+    "usable": 8.6,
+    "before": 46,
+    "after": 37
+   },
+   {
+    "name": "تيراميسو كوب",
+    "shelf": 30,
+    "counted": 18,
+    "usable": 11.9,
+    "before": 73,
+    "after": 61
+   }
+  ]
+ },
+ "chezzz-1": {
+  "order": "2026-10-18",
+  "count": "2026-10-17",
+  "rows": [
+   {
+    "name": "ميني بسبوسة",
+    "shelf": 4,
+    "counted": 1,
+    "usable": 0,
+    "before": 4,
+    "after": 3
+   },
+   {
+    "name": "سينامون رول",
+    "shelf": 5,
+    "counted": 1,
+    "usable": 0.3,
+    "before": 1,
+    "after": 0
+   },
+   {
+    "name": "تشيززز البيكان",
+    "shelf": 5,
+    "counted": 3,
+    "usable": 0,
+    "before": 10,
+    "after": 10
+   }
+  ]
+ }
+}

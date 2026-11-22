@@ -1,0 +1,38 @@
+Methods backtest - caneles-1 - holdout 2026-10-17 -> 2026-10-30 (14 covered days) - scored days in record 42
+Leakage check on 2026-10-26: OK (later days bent, forecasts unchanged) - run 0 s
+
+method                        WAPE    MAE    Bias    short(units/days)  excess(units)
+Current method (today)        56.8%   0.84   2.0%    98/43              94
+Similar days                  57.6%   0.86   -7.1%   122/53             81
+Weekday weighted avg          57.0%   0.85   0.6%    104/49             97
+Exp. smoothing + trend        57.4%   0.85   3.8%    98/44              107
+Outlier trimming              57.3%   0.85   -2.4%   110/46             88
+Occasions measured            57.0%   0.85   1.8%    98/43              100
+Blend (cur+dow+holt)          56.0%   0.83   2.2%    100/47             96
+chooser sim                   57.1%   0.85   1.9%    100/44             95
+chooser dow                   57.9%   0.86   2.3%    101/45             97
+chooser holt                  56.7%   0.84   2.0%    98/43              94
+chooser trim                  56.8%   0.84   2.0%    98/43              94
+chooser occ                   56.8%   0.84   2.0%    98/43              94
+chooser blend                 56.8%   0.84   2.0%    98/43              94
+chooser all                   58.2%   0.86   2.1%    103/46             97
+
+-- per product: WAPE by method, chooser(all) [its pick per holdout day]
+  تيراميسو كوب: n=14 sold 142 | cur 39.0% | sim 44.1% | dow 32.2% | holt 40.5% | trim 41.1% | occ 39.7% | blend 35.9% | chooser 39.0% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  شوكليت بايتس: n=14 sold 81 | cur 40.0% | sim 38.8% | dow 45.2% | holt 38.6% | trim 40.3% | occ 40.2% | blend 40.8% | chooser 41.4% [cur cur cur cur cur dow dow cur cur cur cur cur cur cur]
+  هني بايتس: n=14 sold 79 | cur 54.0% | sim 50.8% | dow 58.9% | holt 54.7% | trim 52.7% | occ 54.0% | blend 55.4% | chooser 54.0% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  دولتشي كراميل: n=14 sold 15 | cur 65.4% | sim 58.9% | dow 63.5% | holt 70.1% | trim 65.4% | occ 65.3% | blend 61.1% | chooser 71.7% [dow dow cur cur cur cur cur cur dow cur cur cur sim cur]
+  مانجو بودينق: n=14 sold 14 | cur 92.9% | sim 91.4% | dow 81.8% | holt 96.2% | trim 92.9% | occ 92.8% | blend 90.0% | chooser 89.6% [cur cur dow cur cur cur cur cur cur cur cur dow dow dow]
+  ايسكريم كون: n=14 sold 10 | cur 85.9% | sim 82.7% | dow 71.8% | holt 89.6% | trim 85.9% | occ 85.4% | blend 81.9% | chooser 87.9% [cur cur cur cur cur cur dow dow dow cur cur cur cur cur]
+  ايسكريم بايتس: n=14 sold 9 | cur 97.2% | sim 99.6% | dow 101.7% | holt 103.4% | trim 97.1% | occ 97.4% | blend 100.8% | chooser 108.0% [cur cur cur cur cur dow cur cur dow dow dow dow cur cur]
+  مانجو كـيوبز : n=14 sold 6 | cur 158.2% | sim 172.7% | dow 168.7% | holt 160.8% | trim 158.2% | occ 158.1% | blend 160.3% | chooser 168.5% [cur cur cur cur cur cur cur cur cur cur dow cur cur cur]
+  ايس بلاك كوفي: n=14 sold 4 | cur 92.4% | sim 102.2% | dow 114.2% | holt 97.8% | trim 92.4% | occ 92.1% | blend 94.8% | chooser 92.4% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  بلاك كوفي: n=14 sold 3 | cur 159.8% | sim 147.9% | dow 146.6% | holt 162.4% | trim 159.8% | occ 160.1% | blend 156.3% | chooser 174.9% [cur cur cur cur cur cur cur sim cur cur cur cur cur dow]
+  كيكة الشوكولاتة: n=14 sold 3 | cur 144.8% | sim 137.0% | dow 126.8% | holt 150.8% | trim 144.8% | occ 144.3% | blend 140.8% | chooser 156.2% [cur cur cur cur cur cur cur cur cur cur cur cur dow sim]
+  نجوم الليل: n=14 sold 2 | cur 320.1% | sim 290.6% | dow 350.3% | holt 284.8% | trim 320.1% | occ 321.8% | blend 318.4% | chooser 332.2% [cur dow cur cur cur cur cur cur cur cur cur cur cur cur]
+  هني كيك: n=14 sold 2 | cur 207.8% | sim 207.8% | dow 199.6% | holt 206.8% | trim 207.9% | occ 208.2% | blend 204.8% | chooser 230.1% [cur cur cur cur cur cur cur dow dow cur cur dow dow cur]
+  الكون الوردي: n=13 sold 2 | cur 187.6% | sim 200.2% | dow 259.3% | holt 171.6% | trim 187.6% | occ 188.5% | blend 206.2% | chooser 187.6% [cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  كتابات: n=14 sold 1 | cur 266.0% | sim 249.1% | dow 336.3% | holt 251.7% | trim 266.0% | occ 264.1% | blend 284.7% | chooser 267.3% [cur cur cur cur cur cur cur cur cur cur cur holt cur cur]
+  تيراميسو كيك: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [dow cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  قهوة سعودية: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [holt holt cur cur cur cur dow dow dow dow cur cur holt holt]
+  هني بودينق: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [holt holt holt holt holt holt holt holt holt holt holt holt holt holt]

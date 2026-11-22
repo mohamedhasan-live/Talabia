@@ -1,0 +1,3 @@
+# Cloudflare Pages: توجيه أحادي الصفحة (SPA)
+# أي مسار غير موجود كملف يُخدم عبر index.html بحالة 200
+/*    /index.html    200

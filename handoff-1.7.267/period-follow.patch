@@ -1,0 +1,104 @@
+--- a/src/daftar.html
++++ b/src/daftar.html
+@@ -12765,7 +12765,7 @@
+   h+='<div class="card good"><div class="lbl">إجمالي المبيعات</div><div class="val" style="font-size:'+(soldTot.length>1?"17px":"24px")+'">'+fmtTotals(soldTot)+'</div><div class="hint">'+(soldTot.length>1?"مجموعةً بوحدتها":"&nbsp;")+'</div></div>';
+   h+='<div class="card"><div class="lbl">متوسّط يومي</div><div class="val" style="font-size:'+(avgTot.length>1?"17px":"24px")+'">'+fmtTotals(avgTot)+'</div><div class="hint">في اليوم</div></div>';
+   h+='<div class="card"><div class="lbl">أصناف بيعت</div><div class="val">'+R.soldProducts+'<small> / '+R.productCount+'</small></div><div class="hint">'+(R.productCount-R.soldProducts)+' لم تتحرّك</div></div>';
+-  h+='<div class="card"><div class="lbl">اتجاه المبيعات</div><div style="font-size:17px;font-weight:600;margin-top:5px">'+trendMark(R.trend7)+'</div><div class="hint">آخر 7 أيام</div></div>';
++  h+='<div class="card"><div class="lbl">اتجاه المبيعات</div><div style="font-size:17px;font-weight:600;margin-top:5px">'+(function(){ var T=periodTrend(rng); return trendMark(T)+'</div><div class="hint">'+(T.P.all?'آخر 7 أيام عن الأسبوع قبله':'عن المدة نفسها قبلها') })()+'</div></div>';
+   h+='<div class="card '+(R.thin?"warn":"")+'"><div class="lbl">بياناتها غير كافية</div><div class="val">'+R.thin+'</div><div class="hint">صنفاً من '+R.productCount+'</div></div>';
+   h+='<div class="card '+(R.conf.band==="low"?"bad":R.conf.band==="mid"?"warn":"good")+'"><div class="lbl">ثقة التوقّع</div><div class="val" style="font-size:20px">'+R.conf.label+'</div><div class="hint">'+Math.round(R.conf.score*100)+'٪ · يرتفع بطول السجلّ وثباته</div></div>';
+   h+='</div>';
+@@ -13215,10 +13215,12 @@
+   var R=insightRange(rng), keys=R.dates; if(keys.length<7) return '';
+   var plist=activeProducts().filter(function(p){return !(OFFER_DEMAND.on&&isOffer(p))}), L=[], EN=LANG==="en";
+   var tot=function(ks){ var v=ks.map(function(k){ var any=false,t=0; plist.forEach(function(p){ var o=obsOf(p,k); if(o.state!=="missing"){ any=true; t+=o.qty } }); return any?t:null }).filter(function(x){return x!=null}); return v.length?v.reduce(function(a,b){return a+b},0)/v.length:null };
+-  var half=Math.min(14,Math.floor(keys.length/2)), a=tot(keys.slice(-half)), b=tot(keys.slice(-2*half,-half));
+-  if(a!=null&&b>0){ var pc=(a-b)/b; L.push({c:Math.abs(pc)<0.03?"flat":pc>0?"up":"down", t:EN?(Math.abs(pc)<0.03?"Branch sales steady over the last "+half+" days vs. the days before":"Branch sales "+(pc>0?"up":"down")+" "+Math.round(Math.abs(pc)*100)+"% over the last "+half+" days vs. the days before")
+-      :(Math.abs(pc)<0.03?"مبيعات الفرع ثابتة في آخر "+half+" يوماً مقارنةً بما قبلها":"مبيعات الفرع "+(pc>0?"صاعدة":"نازلة")+" "+Math.round(Math.abs(pc)*100)+"٪ في آخر "+half+" يوماً مقارنةً بما قبلها")}) }
+-  var mv=plist.map(function(p){ var x=avgOver(p,keys.slice(-half)), y=avgOver(p,keys.slice(-2*half,-half)); return x&&y&&y.avg>=1&&y.days>=4&&x.days>=4?{p:p, pc:(x.avg-y.avg)/y.avg}:null }).filter(Boolean).sort(function(x,y){return y.pc-x.pc});
++  var PP=periodPair(rng), half=Math.min(14,Math.floor(keys.length/2)), KA=keys.slice(-half), KB=keys.slice(-2*half,-half);
++  if(!PP.all){ KA=PP.A; KB=PP.B }   // 1.7.267: the chosen period against the same number of days before it
++  var a=tot(KA), b=tot(KB), win=PP.all?(EN?"over the last "+half+" days":"في آخر "+half+" يوماً"):(EN?"in this period":"في الفترة");
++  if(a!=null&&b>0){ var pc=(a-b)/b; L.push({c:Math.abs(pc)<0.03?"flat":pc>0?"up":"down", t:EN?(Math.abs(pc)<0.03?"Branch sales steady "+win+" vs. the days before":"Branch sales "+(pc>0?"up":"down")+" "+Math.round(Math.abs(pc)*100)+"% "+win+" vs. the days before")
++      :(Math.abs(pc)<0.03?"مبيعات الفرع ثابتة "+win+" مقارنةً بما قبلها":"مبيعات الفرع "+(pc>0?"صاعدة":"نازلة")+" "+Math.round(Math.abs(pc)*100)+"٪ "+win+" مقارنةً بما قبلها")}) }
++  var mv=plist.map(function(p){ var x=avgOver(p,KA), y=avgOver(p,KB); return x&&y&&y.avg>=1&&y.days>=4&&x.days>=4?{p:p, pc:(x.avg-y.avg)/y.avg}:null }).filter(Boolean).sort(function(x,y){return y.pc-x.pc});
+   if(mv.length&&mv[0].pc>=0.15) L.push({c:"up", t:(EN?"Rising most: ":"الأكثر صعوداً: ")+mv[0].p.name+" +"+Math.round(mv[0].pc*100)+"٪"});
+   if(mv.length&&mv[mv.length-1].pc<=-0.15) L.push({c:"down", t:(EN?"Falling most: ":"الأكثر هبوطاً: ")+mv[mv.length-1].p.name+" "+Math.round(mv[mv.length-1].pc*100)+"٪"});
+   var ww=[], ll=[];
+@@ -13461,25 +13463,42 @@
+   return o;
+ }
+ function chAccOver(pl,ks){ var W=0,E=0,n=0; pl.forEach(function(p){ fmAccRows(p.id).forEach(function(r){ if(ks.indexOf(r.k)>=0){ W+=r.a; E+=Math.abs(r.a-r.f); n++ } }) }); return W>0&&n>=3?Math.max(0,1-E/W):null }
++/** The chosen period's days and the same number of days just before it (owner, 1.7.267: every reading follows the
++    period). When nothing is recorded before the period (the whole record), the last 7 recorded days against the 7 before. */
++function periodPair(rng){
++  var R=insightRange(rng||statRange()), sp=recordSpan(), back=function(end,n,off){ var o=[]; for(var i=n-1;i>=0;i--) o.push(ymd(addDays(end,-i-(off||0)))); return o };
++  if(!R.dates.length||!sp) return {A:[],B:[],all:true,lab:"، آخر 7 أيام",cmp:"عن الأسبوع قبله"};
++  var n=R.dates.length, f=parseYmd(R.from);
++  if(R.from<=sp.from){ var e=parseYmd(R.to); return {A:back(e,7),B:back(e,7,7),all:true,lab:"، آخر 7 أيام",cmp:"عن الأسبوع قبله"} }
++  return {A:R.dates.slice(),B:back(addDays(f,-1),n),all:false,lab:" في الفترة",cmp:"عن المدة نفسها قبلها"};
++}
++/** The branch's daily average over the pair, as trendMark reads it: recorded days only, a missing day is not a zero. */
++function periodTrend(rng){
++  var P=periodPair(rng), pl=activeProducts().filter(function(p){return !(OFFER_DEMAND.on&&isOffer(p))});
++  var av=function(ks){ var t=0,n=0; ks.forEach(function(k){ var any=false,q=0; pl.forEach(function(p){ var o=obsOf(p,k); if(o.state!=="missing"){ any=true; q+=o.qty } }); if(any){ t+=q; n++ } }); return n?{avg:t/n,n:n}:null };
++  var a=av(P.A), b=av(P.B);
++  if(!a||!b||b.avg<=0||a.n<2||b.n<2) return {dir:"?",pct:null,enough:false,P:P};
++  var pct=(a.avg-b.avg)/b.avg; return {dir:Math.abs(pct)<0.10?"flat":pct>0?"up":"down", pct:pct, enough:true, P:P};
++}
+ /** Everything the dashboard draws, for a range and one item (null = every item but the offers). */
+ function chartData(rng,item){
+   var R=insightRange(rng), pl=chProducts(item), unit=commonUnit(pl)||"وحدة";
+   if(!R.dates.length||!pl.length) return {empty:true, unit:unit};
+   var end=parseYmd(R.to), back=function(n,off){ var o=[]; for(var i=n-1;i>=0;i--) o.push(ymd(addDays(end,-i-(off||0)))); return o };
+-  var A=back(7), B=back(7,7), L14=back(14), days={}; L14.concat(B).forEach(function(k){ days[k]=chDay(pl,k) });
++  var PP=periodPair(rng), A=PP.A, B=PP.B, L14=A.length>60?A.slice(-60):A, days={}; A.concat(B).forEach(function(k){ days[k]=chDay(pl,k) });
+   var tot=function(ks,f){ return ks.reduce(function(a,k){ return a+(days[k].any?f(days[k]):0) },0) }, nAny=function(ks){ return ks.filter(function(k){return days[k].any}).length };
+   var sp=function(f){ return L14.map(function(k){ return days[k].any?f(days[k]):null }) };
+-  var kpis=[{k:"sales", label:"المبيعات، آخر 7 أيام", v:tot(A,function(d){return d.q}), prev:tot(B,function(d){return d.q}), unit:unit, spark:sp(function(d){return d.q})}];
++  var kpis=[{k:"sales", label:"المبيعات"+PP.lab, v:tot(A,function(d){return d.q}), prev:tot(B,function(d){return d.q}), unit:unit, spark:sp(function(d){return d.q})}];
+   var na=nAny(A), nb=nAny(B);
+   kpis.push({k:"avg", label:"متوسط اليوم", v:na?kpis[0].v/na:null, prev:nb?kpis[0].prev/nb:null, unit:unit, spark:kpis[0].spark});
+-  if(S.cfg.trackWaste!==false) kpis.push({k:"waste", label:"الهدر، آخر 7 أيام", v:tot(A,function(d){return d.waste}), prev:tot(B,function(d){return d.waste}), unit:unit, low:true, spark:sp(function(d){return d.waste})});
++  if(S.cfg.trackWaste!==false) kpis.push({k:"waste", label:"الهدر"+PP.lab, v:tot(A,function(d){return d.waste}), prev:tot(B,function(d){return d.waste}), unit:unit, low:true, spark:sp(function(d){return d.waste})});
+   if(S.cfg.trackStockout!==false) kpis.push({k:"outs", label:"مرات النفاد", v:tot(A,function(d){return d.outs}), prev:tot(B,function(d){return d.outs}), unit:"", low:true, spark:sp(function(d){return d.outs})});
+   var peakDay=null, peakVal=0;
+   A.forEach(function(k){ if(days[k] && days[k].any && days[k].q > peakVal){ peakVal=days[k].q; peakDay=k; } });
+   var peakName=peakDay ? DOW_AR[parseYmd(peakDay).getDay()] : null;
+   var prevPeakVal=0;
+   B.forEach(function(k){ if(days[k] && days[k].any && days[k].q > prevPeakVal){ prevPeakVal=days[k].q; } });
+-  kpis.push({k:"peak", label:"ذروة النبض (أعلى يوم)", v:peakVal||null, prev:prevPeakVal||null, unit:unit, sub:peakName?"يوم "+peakName:"", spark:A.map(function(k){ return days[k].any ? days[k].q : null })});
++  kpis.push({k:"peak", label:"ذروة النبض (أعلى يوم)", v:peakVal||null, prev:prevPeakVal||null, unit:unit, sub:peakName?"يوم "+peakName:"", spark:L14.map(function(k){ return days[k].any ? days[k].q : null })});
+ 
+   // --- Adaptive Period & Milestones computation ---
+   var nDays = R.dates.length;
+@@ -13619,7 +13638,7 @@
+     currentItem: item ? S.products.filter(function(p){return p.id===item})[0] : null
+   };
+ 
+-  return {empty:false, unit:unit, range:R, kpis:kpis, heat:chHeatData(R.dates,pl), fc:chFcData(R.dates,pl), adaptive:adaptive};
++  return {empty:false, unit:unit, range:R, pp:PP, kpis:kpis, heat:chHeatData(R.dates,pl), fc:chFcData(R.dates,pl), adaptive:adaptive};
+ }
+ /** The last 12 weeks of the range, from the week's first day (WEEK_START): [{start, cells:[{k, v|null}|null x7]}]. */
+ function chHeatData(dates,pl){
+@@ -13797,8 +13816,8 @@
+ function chKpisHtml(D,gi){
+   var s=D.kpis[0], a=D.kpis[1], pk=D.kpis.filter(function(x){return x.k==="peak"})[0];
+   var diff=s.prev>0?Math.round((s.v-s.prev)/s.prev*100):null;
+-  var pName=(D.adaptive&&D.adaptive.periodName)||'الأسبوع';
+-  var sumText='بِعت <b>'+chNum(s.v)+' '+esc(D.unit)+'</b> <span>في</span> <span>'+pName+'</span>'+(diff!=null?'، <b>'+(diff>=0?'+':'')+diff+'٪</b> عن الفترة قبلها':'')+'. <b>'+chNum(a.v)+'</b> في اليوم'+(pk&&pk.v!=null?'، وأعلى يوم '+(pk.sub||'')+' ('+chNum(pk.v)+')':'')+'.';
++  var pName=D.pp&&D.pp.all?'آخر 7 أيام':(D.adaptive&&D.adaptive.periodName)||'الأسبوع';
++  var sumText='بِعت <b>'+chNum(s.v)+' '+esc(D.unit)+'</b> <span>في</span> <span>'+pName+'</span>'+(diff!=null?'، <b>'+(diff>=0?'+':'')+diff+'٪</b> '+((D.pp&&D.pp.cmp)||'عن الفترة قبلها'):'')+'. <b>'+chNum(a.v)+'</b> في اليوم'+(pk&&pk.v!=null?'، وأعلى يوم '+(pk.sub||'')+' ('+chNum(pk.v)+')':'')+'.';
+   return '<div class="card chCard" style="margin-bottom:12px;padding:14px 18px;width:100% !important;box-sizing:border-box">'+
+            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">'+
+              '<h3 style="font-size:15px;margin:0">✦ الملخص التنفيذي لنبض المبيعات</h3>'+
+@@ -13811,7 +13830,7 @@
+              var val=k.pts?(k.v==null?'-':Math.round(k.v)+'٪'):chNum(k.v)+(k.unit&&k.v!=null&&Math.abs(k.v)>=0.05?' <small>'+esc(k.unit)+'</small>':'');
+              var subHtml=k.sub?'<span style="font-size:12px;font-weight:600;color:var(--accent);margin-inline-start:6px">('+esc(k.sub)+')</span>':'';
+              return '<div class="card chKpi" data-k="'+k.k+'" style="padding:12px 16px"><div class="lbl" style="font-size:12px">'+k.label+subHtml+'</div><div class="chKv" style="font-size:22px">'+val+'</div>'+
+-               '<div class="chKf" style="font-size:11px">'+chChg(k.v,k.prev,k.low,k.pts)+'<span class="hint">عن الأسبوع قبله</span>'+chSpark(k.spark,60,20)+'</div></div>';
++               '<div class="chKf" style="font-size:11px">'+chChg(k.v,k.prev,k.low,k.pts)+'<span class="hint">'+esc((D.pp&&D.pp.cmp)||'عن الأسبوع قبله')+'</span>'+chSpark(k.spark,60,20)+'</div></div>';
+            }).join('')+
+          '</div>'+
+          (gi===0?chMilestonesHtml(D):'');

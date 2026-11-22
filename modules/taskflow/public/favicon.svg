@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TaskFlow">
+  <defs>
+    <linearGradient id="taskflow-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0a2a5e"/>
+      <stop offset="1" stop-color="#041226"/>
+    </linearGradient>
+    <radialGradient id="taskflow-glow" cx="15" cy="11" r="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45c6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#45c6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="taskflow-check" x1="13" y1="34" x2="40" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9be3ff"/>
+      <stop offset="1" stop-color="#45c6ff"/>
+    </linearGradient>
+    <linearGradient id="taskflow-arrow" x1="28" y1="47" x2="50" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a3e635"/>
+      <stop offset="1" stop-color="#d3ff72"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#taskflow-bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#taskflow-glow)"/>
+  <path d="M12 32 22 44 33 22" fill="none" stroke="#45c6ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/>
+  <path d="M12 32 22 44 33 22" fill="none" stroke="url(#taskflow-check)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.4 31.2 21.8 42.8 32.6 21.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 45 50 27" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" opacity=".18"/>
+  <path d="M37 45 50 27" fill="none" stroke="url(#taskflow-arrow)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M37.5 44.2 49.5 26.5" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M54 22 42 26 51 36Z" fill="url(#taskflow-arrow)" stroke="url(#taskflow-arrow)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M53 23 43.5 26.5" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.5" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5"/>
+</svg>

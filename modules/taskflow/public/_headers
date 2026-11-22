@@ -1,0 +1,35 @@
+# رؤوس التخزين المؤقت على Cloudflare Pages
+# لا تُخزَّن صفحة البداية وService Worker وملف الإصدار طويلًا حتى يصل التحديث فورًا.
+
+/index.html
+  Cache-Control: no-cache
+
+/version.json
+  Cache-Control: no-store, no-cache, must-revalidate
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/android-version.json
+  Cache-Control: no-store, no-cache, must-revalidate
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/TaskFlow-Android-latest.apk
+  Cache-Control: no-cache
+  Content-Type: application/vnd.android.package-archive
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Access-Control-Allow-Origin: *

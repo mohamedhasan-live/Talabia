@@ -1,0 +1,85 @@
+Order backtest - caneles-1 - natural - record 2026-09-10 -> 2026-10-17 (36 days with data) - 4 s
+expected vs sold over each window (WAPE, bias), then the suggested order vs sold for ordered items (excess, short, fill)
+
+variant       windows  sold     WAPE    MAE    Bias     ordered  excess  short  shortOrders  fill
+cur           144      529.4    41.4%   1.5    -15.8%   633.0    203.3   71.2   18           85.8%
+lead0         144      529.4    41.5%   1.5    -15.7%   627.0    197.3   71.2   18           85.8%
+like1         144      529.4    41.8%   1.5    -16.2%   629.0    201.3   73.2   18           85.4%
+like2         144      529.4    42.1%   1.5    -16.5%   627.0    200.3   74.2   18           85.2%
+like3         144      529.4    44.4%   1.6    -16.3%   632.0    213.5   82.4   18           83.5%
+cap3          144      529.4    41.4%   1.5    -15.8%   633.0    203.3   71.2   18           85.8%
+cap7          144      529.4    41.4%   1.5    -15.8%   628.0    200.3   73.2   18           85.4%
+cap3b         144      529.4    41.4%   1.5    -15.8%   633.0    203.3   71.2   18           85.8%
+L_like2       144      529.4    46.1%   1.7    -12.6%   651.0    224.3   74.2   18           85.2%
+L_cap3        144      529.4    41.5%   1.5    -15.7%   627.0    197.3   71.2   18           85.8%
+L_like2_cap3  144      529.4    46.1%   1.7    -12.6%   648.0    221.3   74.2   18           85.2%
+
+-- by the product's own days of sales at order time
+  1-1 lead0           n 1    sold 0.0     WAPE -       bias -       ordered 2.0    excess 2.0    short 0.0
+  1-1 L_like2         n 1    sold 0.0     WAPE -       bias -       ordered 12.0   excess 12.0   short 0.0
+  1-1 L_cap3          n 1    sold 0.0     WAPE -       bias -       ordered 2.0    excess 2.0    short 0.0
+  1-1 L_like2_cap3    n 1    sold 0.0     WAPE -       bias -       ordered 9.0    excess 9.0    short 0.0
+  2-3 cur             n 1    sold 12.2    WAPE 61.7%   bias -61.7%  ordered 7.0    excess 0.0    short 5.2
+  2-3 lead0           n 2    sold 12.2    WAPE 63.7%   bias -59.6%  ordered 7.0    excess 0.0    short 5.2
+  2-3 like1           n 1    sold 12.2    WAPE 71.0%   bias -71.0%  ordered 5.0    excess 0.0    short 7.2
+  2-3 like2           n 1    sold 12.2    WAPE 76.5%   bias -76.5%  ordered 4.0    excess 0.0    short 8.2
+  2-3 like3           n 1    sold 12.2    WAPE 80.2%   bias -80.2%  ordered 4.0    excess 0.0    short 8.2
+  2-3 cap3            n 1    sold 12.2    WAPE 61.7%   bias -61.7%  ordered 7.0    excess 0.0    short 5.2
+  2-3 cap7            n 1    sold 12.2    WAPE 61.7%   bias -61.7%  ordered 5.0    excess 0.0    short 7.2
+  2-3 cap3b           n 1    sold 12.2    WAPE 61.7%   bias -61.7%  ordered 7.0    excess 0.0    short 5.2
+  2-3 L_like2         n 2    sold 12.2    WAPE 115.8%  bias -37.3%  ordered 11.0   excess 7.0    short 8.2
+  2-3 L_cap3          n 2    sold 12.2    WAPE 63.7%   bias -59.6%  ordered 7.0    excess 0.0    short 5.2
+  2-3 L_like2_cap3    n 2    sold 12.2    WAPE 115.8%  bias -37.3%  ordered 11.0   excess 7.0    short 8.2
+  4-6 cur             n 1    sold 8.2     WAPE 5.0%    bias -5.0%   ordered 12.0   excess 3.8    short 0.0
+  4-6 lead0           n 6    sold 9.2     WAPE 29.1%   bias 3.1%    ordered 12.0   excess 3.8    short 0.0
+  4-6 like1           n 1    sold 8.2     WAPE 20.3%   bias -20.3%  ordered 10.0   excess 1.8    short 0.0
+  4-6 like2           n 1    sold 8.2     WAPE 31.2%   bias -31.2%  ordered 9.0    excess 0.8    short 0.0
+  4-6 like3           n 1    sold 8.2     WAPE 39.4%   bias -39.4%  ordered 8.0    excess 0.0    short 0.2
+  4-6 cap3            n 1    sold 8.2     WAPE 5.0%    bias -5.0%   ordered 12.0   excess 3.8    short 0.0
+  4-6 cap7            n 1    sold 8.2     WAPE 5.0%    bias -5.0%   ordered 9.0    excess 0.8    short 0.0
+  4-6 cap3b           n 1    sold 8.2     WAPE 5.0%    bias -5.0%   ordered 12.0   excess 3.8    short 0.0
+  4-6 L_like2         n 6    sold 9.2     WAPE 149.5%  bias 77.0%   ordered 22.0   excess 13.8   short 0.0
+  4-6 L_cap3          n 6    sold 9.2     WAPE 29.1%   bias 3.1%    ordered 12.0   excess 3.8    short 0.0
+  4-6 L_like2_cap3    n 6    sold 9.2     WAPE 149.5%  bias 77.0%   ordered 22.0   excess 13.8   short 0.0
+  7-13 cur            n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 lead0          n 33   sold 84.0    WAPE 68.1%   bias -9.9%   ordered 111.0  excess 45.8   short 14.6
+  7-13 like1          n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 like2          n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 like3          n 33   sold 85.0    WAPE 80.0%   bias -8.7%   ordered 121.0  excess 63.8   short 22.6
+  7-13 cap3           n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 cap7           n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 cap3b          n 33   sold 85.0    WAPE 67.3%   bias -11.2%  ordered 115.0  excess 49.8   short 14.6
+  7-13 L_like2        n 33   sold 84.0    WAPE 68.1%   bias -10.0%  ordered 111.0  excess 45.8   short 14.6
+  7-13 L_cap3         n 33   sold 84.0    WAPE 68.1%   bias -9.9%   ordered 111.0  excess 45.8   short 14.6
+  7-13 L_like2_cap3   n 33   sold 84.0    WAPE 68.1%   bias -10.0%  ordered 111.0  excess 45.8   short 14.6
+  14+ cur             n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ lead0           n 87   sold 399.9   WAPE 31.7%   bias -11.3%  ordered 495.0  excess 145.7  short 27.5
+  14+ like1           n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ like2           n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ like3           n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ cap3            n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ cap7            n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ cap3b           n 96   sold 400.9   WAPE 32.6%   bias -10.7%  ordered 499.0  excess 149.7  short 28.5
+  14+ L_like2         n 87   sold 399.9   WAPE 31.7%   bias -11.3%  ordered 495.0  excess 145.7  short 27.5
+  14+ L_cap3          n 87   sold 399.9   WAPE 31.7%   bias -11.3%  ordered 495.0  excess 145.7  short 27.5
+  14+ L_like2_cap3    n 87   sold 399.9   WAPE 31.7%   bias -11.3%  ordered 495.0  excess 145.7  short 27.5
+
+-- per product (first variant / others): WAPE, excess/short
+  قهوة سعودية: sold 2.9 | cur 321.4% 0.0/0.0 | lead0 321.4% 0.0/0.0 | like1 321.4% 0.0/0.0 | like2 321.4% 0.0/0.0 | like3 321.4% 0.0/0.0 | cap3 321.4% 0.0/0.0 | cap7 321.4% 0.0/0.0 | cap3b 321.4% 0.0/0.0 | L_like2 321.4% 0.0/0.0 | L_cap3 321.4% 0.0/0.0 | L_like2_cap3 321.4% 0.0/0.0
+  ايس بلاك كوفي: sold 2.6 | cur 165.5% 0.0/0.0 | lead0 160.2% 0.0/0.0 | like1 165.5% 0.0/0.0 | like2 165.5% 0.0/0.0 | like3 165.5% 0.0/0.0 | cap3 165.5% 0.0/0.0 | cap7 165.5% 0.0/0.0 | cap3b 165.5% 0.0/0.0 | L_like2 160.2% 0.0/0.0 | L_cap3 160.2% 0.0/0.0 | L_like2_cap3 160.2% 0.0/0.0
+  بلاك كوفي: sold 5.6 | cur 94.9% 0.0/0.0 | lead0 94.9% 0.0/0.0 | like1 94.9% 0.0/0.0 | like2 94.9% 0.0/0.0 | like3 94.9% 0.0/0.0 | cap3 94.9% 0.0/0.0 | cap7 94.9% 0.0/0.0 | cap3b 94.9% 0.0/0.0 | L_like2 94.9% 0.0/0.0 | L_cap3 94.9% 0.0/0.0 | L_like2_cap3 94.9% 0.0/0.0
+  شوكليت بايتس: sold 153.0 | cur 18.4% 14.7/21.7 | lead0 18.4% 14.7/21.7 | like1 18.4% 14.7/21.7 | like2 18.4% 14.7/21.7 | like3 18.4% 14.7/21.7 | cap3 18.4% 14.7/21.7 | cap7 18.4% 14.7/21.7 | cap3b 18.4% 14.7/21.7 | L_like2 18.4% 14.7/21.7 | L_cap3 18.4% 14.7/21.7 | L_like2_cap3 18.4% 14.7/21.7
+  هني بايتس: sold 151.5 | cur 18.8% 48.3/0.8 | lead0 18.8% 48.3/0.8 | like1 18.8% 48.3/0.8 | like2 18.8% 48.3/0.8 | like3 19.0% 48.3/0.8 | cap3 18.8% 48.3/0.8 | cap7 18.8% 48.3/0.8 | cap3b 18.8% 48.3/0.8 | L_like2 18.8% 48.3/0.8 | L_cap3 18.8% 48.3/0.8 | L_like2_cap3 18.8% 48.3/0.8
+  مانجو كـيوبز : sold 23.2 | cur 51.3% 15.4/2.6 | lead0 51.3% 15.4/2.6 | like1 51.3% 15.4/2.6 | like2 51.3% 15.4/2.6 | like3 51.3% 15.4/2.6 | cap3 51.3% 15.4/2.6 | cap7 51.3% 15.4/2.6 | cap3b 51.3% 15.4/2.6 | L_like2 51.3% 15.4/2.6 | L_cap3 51.3% 15.4/2.6 | L_like2_cap3 51.3% 15.4/2.6
+  ايسكريم بايتس: sold 8.3 | cur 115.6% 30.7/0.0 | lead0 115.6% 30.7/0.0 | like1 115.6% 30.7/0.0 | like2 115.6% 30.7/0.0 | like3 115.6% 30.7/0.0 | cap3 115.6% 30.7/0.0 | cap7 115.6% 30.7/0.0 | cap3b 115.6% 30.7/0.0 | L_like2 115.6% 30.7/0.0 | L_cap3 115.6% 30.7/0.0 | L_like2_cap3 115.6% 30.7/0.0
+  ايسكريم كون: sold 15.3 | cur 52.0% 15.7/0.0 | lead0 52.0% 15.7/0.0 | like1 52.0% 15.7/0.0 | like2 52.0% 15.7/0.0 | like3 48.4% 17.7/0.0 | cap3 52.0% 15.7/0.0 | cap7 52.0% 15.7/0.0 | cap3b 52.0% 15.7/0.0 | L_like2 52.0% 15.7/0.0 | L_cap3 52.0% 15.7/0.0 | L_like2_cap3 52.0% 15.7/0.0
+  دولتشي كراميل: sold 24.3 | cur 62.3% 30.7/0.0 | lead0 62.3% 30.7/0.0 | like1 62.3% 30.7/0.0 | like2 62.3% 30.7/0.0 | like3 62.3% 30.7/0.0 | cap3 62.3% 30.7/0.0 | cap7 62.3% 30.7/0.0 | cap3b 62.3% 30.7/0.0 | L_like2 62.3% 30.7/0.0 | L_cap3 62.3% 30.7/0.0 | L_like2_cap3 62.3% 30.7/0.0
+  مانجو بودينق: sold 20.8 | cur 57.7% 23.2/0.0 | lead0 57.7% 23.2/0.0 | like1 57.7% 23.2/0.0 | like2 57.7% 23.2/0.0 | like3 58.2% 24.2/0.0 | cap3 57.7% 23.2/0.0 | cap7 57.7% 23.2/0.0 | cap3b 57.7% 23.2/0.0 | L_like2 57.7% 23.2/0.0 | L_cap3 57.7% 23.2/0.0 | L_like2_cap3 57.7% 23.2/0.0
+  نجوم الليل: sold 11.6 | cur 92.2% 0.0/0.0 | lead0 92.2% 0.0/0.0 | like1 92.2% 0.0/0.0 | like2 92.2% 0.0/0.0 | like3 92.2% 0.0/0.0 | cap3 92.2% 0.0/0.0 | cap7 92.2% 0.0/0.0 | cap3b 92.2% 0.0/0.0 | L_like2 92.2% 0.0/0.0 | L_cap3 92.2% 0.0/0.0 | L_like2_cap3 92.2% 0.0/0.0
+  كيكة الشوكولاتة: sold 5.6 | cur 89.5% 4.4/2.0 | lead0 89.5% 4.4/2.0 | like1 89.5% 4.4/2.0 | like2 89.5% 4.4/2.0 | like3 89.5% 4.4/2.0 | cap3 89.5% 4.4/2.0 | cap7 89.5% 4.4/2.0 | cap3b 89.5% 4.4/2.0 | L_like2 89.5% 4.4/2.0 | L_cap3 89.5% 4.4/2.0 | L_like2_cap3 89.5% 4.4/2.0
+  تيراميسو كيك: sold 7.9 | cur 75.2% 7.4/2.3 | lead0 75.2% 7.4/2.3 | like1 75.2% 7.4/2.3 | like2 75.2% 7.4/2.3 | like3 75.2% 7.4/2.3 | cap3 75.2% 7.4/2.3 | cap7 75.2% 7.4/2.3 | cap3b 75.2% 7.4/2.3 | L_like2 75.2% 7.4/2.3 | L_cap3 75.2% 7.4/2.3 | L_like2_cap3 75.2% 7.4/2.3
+  هني بودينق: sold 0.0 | cur - 4.0/0.0 | lead0 - 1.0/0.0 | like1 - 4.0/0.0 | like2 - 4.0/0.0 | like3 - 2.0/0.0 | cap3 - 4.0/0.0 | cap7 - 4.0/0.0 | cap3b - 4.0/0.0 | L_like2 - 1.0/0.0 | L_cap3 - 1.0/0.0 | L_like2_cap3 - 1.0/0.0
+  كتابات: sold 5.6 | cur 124.9% 0.0/0.0 | lead0 125.7% 0.0/0.0 | like1 124.9% 0.0/0.0 | like2 124.9% 0.0/0.0 | like3 124.9% 0.0/0.0 | cap3 124.9% 0.0/0.0 | cap7 124.9% 0.0/0.0 | cap3b 124.9% 0.0/0.0 | L_like2 125.7% 0.0/0.0 | L_cap3 125.7% 0.0/0.0 | L_like2_cap3 125.7% 0.0/0.0
+  هني كيك: sold 2.0 | cur 144.3% 5.0/2.0 | lead0 201.7% 2.0/2.0 | like1 144.3% 5.0/2.0 | like2 144.3% 5.0/2.0 | like3 406.8% 18.0/1.0 | cap3 144.3% 5.0/2.0 | cap7 144.3% 5.0/2.0 | cap3b 144.3% 5.0/2.0 | L_like2 1203.9% 32.0/2.0 | L_cap3 201.7% 2.0/2.0 | L_like2_cap3 1203.9% 29.0/2.0
+  تيراميسو كوب: sold 88.0 | cur 60.7% 3.8/38.8 | lead0 60.7% 3.8/38.8 | like1 63.4% 1.8/40.8 | like2 65.2% 0.8/41.8 | like3 73.4% 0.0/51.0 | cap3 60.7% 3.8/38.8 | cap7 60.7% 0.8/40.8 | cap3b 60.7% 3.8/38.8 | L_like2 65.2% 0.8/41.8 | L_cap3 60.7% 3.8/38.8 | L_like2_cap3 65.2% 0.8/41.8
+  الكون الوردي: sold 1.0 | cur 100.0% 0.0/1.0 | lead0 100.0% 0.0/1.0 | like1 100.0% 0.0/1.0 | like2 100.0% 0.0/1.0 | like3 100.0% 0.0/1.0 | cap3 100.0% 0.0/1.0 | cap7 100.0% 0.0/1.0 | cap3b 100.0% 0.0/1.0 | L_like2 100.0% 0.0/1.0 | L_cap3 100.0% 0.0/1.0 | L_like2_cap3 100.0% 0.0/1.0

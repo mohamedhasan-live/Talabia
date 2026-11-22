@@ -1,0 +1,207 @@
+'use strict';
+/**
+ * Regression Test: Mathematical Invariance & Golden Baseline Verification
+ * 
+ * Verifies that the order engine results remain 100% mathematically identical to
+ * the golden baseline. Any change to quantities, forecasts, safety stocks, caps,
+ * or coverage windows will fail this test.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const baselinePath = path.join(ROOT, 'tools', 'fixtures', 'golden-baseline.json');
+const htmlPath = path.join(ROOT, 'src', 'daftar.html');
+const branchPath = path.join(process.env.APPDATA, 'daftar', 'branches', 'caneles-1', 'daftar.json');
+
+if (!fs.existsSync(baselinePath)) {
+  console.error('FAIL: Golden baseline fixture not found at:', baselinePath);
+  process.exit(1);
+}
+
+const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+const html = fs.readFileSync(htmlPath, 'utf8');
+const engineCode = html.split('\n').slice(2313, 3735).join('\n');
+const branchData = JSON.parse(fs.readFileSync(branchPath, 'utf8'));
+
+function executeEngine(orderDateStr, zeroStock = false) {
+  const runnerScript = `
+    ${engineCode}
+
+    S.cfg = Object.assign({}, branchData.cfg);
+    S.products = branchData.products.filter(x => x.active !== false);
+    S.days = branchData.days || {};
+    S.stock = ${zeroStock} ? {} : (branchData.stock || {});
+    S.events = branchData.events || [];
+    S.model = {};
+    S.overrides = {};
+    S.matOv = {};
+    S.tab = 'order';
+
+    relearn();
+
+    var d = parseYmd(${JSON.stringify(orderDateStr)});
+    var w = coverageWindow(d);
+
+    var results = {
+      orderDate: ${JSON.stringify(orderDateStr)},
+      deliveryDate: ymd(w.delivery),
+      coverageSpan: w.span,
+      coverageDays: w.days.map(function(day){ return ymd(day) }),
+      products: [],
+      totals: {
+        totalProductsCount: S.products.length,
+        totalSuggestedQuantity: 0,
+        itemsWithOrderCount: 0,
+        cappedByShelfLifeCount: 0
+      }
+    };
+
+    S.products.forEach(function(p) {
+      var pl = planFor(p, d);
+      var q = orderQty(p, pl);
+      var m = S.model[p.id] || {};
+      var hold = shelfHold(p, pl);
+      var tip = hold ? shelfHoldTip(p, pl) : null;
+      var risk = shelfRisk(p, pl, q);
+
+      var prodResult = {
+        id: p.id,
+        name: p.name,
+        unit: unitOf(p),
+        shelfLifeDays: p.shelfLife != null ? +p.shelfLife : null,
+        shortShelfSetting: p.shortShelf === true ? true : p.shortShelf === false ? false : null,
+        isShortShelf: shelfIsShort(p),
+        baseDailyDemand: m.base != null ? Math.round(m.base * 10000) / 10000 : 0,
+        forecastByDay: pl.fc.map(function(v){ return Math.round(v * 1000) / 1000 }),
+        expectedDemand: Math.round(pl.expected * 1000) / 1000,
+        sigmaW: Math.round(pl.sigmaW * 1000) / 1000,
+        serviceLevelZ: Math.round(pl.z * 1000) / 1000,
+        safetyReserve: Math.round(pl.z * pl.sigmaW * 1000) / 1000,
+        targetNeeded: Math.round(pl.target * 1000) / 1000,
+        usableOnHand: pl.usable,
+        onHandTotal: pl.onHand,
+        shelfCap: Math.round(pl.cap * 1000) / 1000,
+        capBinds: pl.capBinds,
+        suggestedQty: q,
+        shelfHoldStatus: hold,
+        shelfHoldTip: tip,
+        wasteRisk: risk ? {
+          level: risk.lvl,
+          ratio: Math.round(risk.ratio * 1000) / 1000,
+          sellCeiling: Math.round(risk.sell * 1000) / 1000,
+          holdTotal: risk.hold
+        } : null
+      };
+
+      results.products.push(prodResult);
+      results.totals.totalSuggestedQuantity += q;
+      if (q > 0) results.totals.itemsWithOrderCount++;
+      if (pl.capBinds) results.totals.cappedByShelfLifeCount++;
+    });
+
+    results;
+  `;
+
+  const ctx = {
+    console: console,
+    branchData: branchData,
+    BRAND: { key: 'caneles', wordmark: 'CANELÉS', branch: 'فرع 1' },
+    marketSync: () => {},
+    coverageOf: () => ({ complete: true }),
+    desktop: null,
+    confirm: () => true,
+    alert: () => {},
+    addEventListener: () => {},
+    matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+    document: { documentElement: { setAttribute: () => {}, style: {} }, addEventListener: () => {}, title: '' },
+    MutationObserver: class { observe() {} disconnect() {} }
+  };
+  ctx.window = ctx;
+
+  return vm.runInNewContext(runnerScript, ctx);
+}
+
+let passes = 0, fails = 0;
+function assert(name, condition, details = '') {
+  if (condition) {
+    passes++;
+    console.log('  PASS  ' + name);
+  } else {
+    fails++;
+    console.error('  FAIL  ' + name + (details ? ' (' + details + ')' : ''));
+  }
+}
+
+console.log('Running Golden Baseline Invariance Tests (Version: ' + baseline.meta.version + ')...');
+
+// 1. Test Current Operational Run against Baseline
+const currentActual = executeEngine(baseline.currentRun.orderDate, false);
+
+assert('current run: active products count matches baseline exactly (' + baseline.currentRun.totals.totalProductsCount + ')',
+  currentActual.totals.totalProductsCount === baseline.currentRun.totals.totalProductsCount,
+  'expected ' + baseline.currentRun.totals.totalProductsCount + ' got ' + currentActual.totals.totalProductsCount);
+
+assert('current run: coverage span matches (' + baseline.currentRun.coverageSpan + ' days)',
+  currentActual.coverageSpan === baseline.currentRun.coverageSpan,
+  'expected ' + baseline.currentRun.coverageSpan + ' got ' + currentActual.coverageSpan);
+
+assert('current run: total suggested quantity matches baseline exactly (' + baseline.currentRun.totals.totalSuggestedQuantity + ')',
+  currentActual.totals.totalSuggestedQuantity === baseline.currentRun.totals.totalSuggestedQuantity,
+  'expected ' + baseline.currentRun.totals.totalSuggestedQuantity + ' got ' + currentActual.totals.totalSuggestedQuantity);
+
+// Per-product mathematical equality
+baseline.currentRun.products.forEach(expectedProd => {
+  const actualProd = currentActual.products.find(p => p.id === expectedProd.id);
+  if (!actualProd) {
+    assert('product ' + expectedProd.name + ' (' + expectedProd.id + ') exists in output', false, 'missing in actual run');
+    return;
+  }
+
+  const baseMatches = Math.abs(actualProd.baseDailyDemand - expectedProd.baseDailyDemand) < 1e-4;
+  const expMatches = Math.abs(actualProd.expectedDemand - expectedProd.expectedDemand) < 1e-3;
+  const reserveMatches = Math.abs(actualProd.safetyReserve - expectedProd.safetyReserve) < 1e-3;
+  const targetMatches = Math.abs(actualProd.targetNeeded - expectedProd.targetNeeded) < 1e-3;
+  const capMatches = Math.abs(actualProd.shelfCap - expectedProd.shelfCap) < 1e-3;
+  const capBindsMatches = actualProd.capBinds === expectedProd.capBinds;
+  const qtyMatches = actualProd.suggestedQty === expectedProd.suggestedQty;
+
+  const allMathMatches = baseMatches && expMatches && reserveMatches && targetMatches && capMatches && capBindsMatches && qtyMatches;
+
+  assert('product ' + expectedProd.name + ': mathematical calculations identical (qty=' + expectedProd.suggestedQty + ', exp=' + expectedProd.expectedDemand + ', cap=' + expectedProd.shelfCap + ')',
+    allMathMatches,
+    JSON.stringify({ expected: expectedProd, actual: actualProd }));
+});
+
+// 2. Test Historical Benchmark (18 products, 235 pieces, 4-day span, zero stock)
+const historicalTarget = baseline.historicalBenchmark.targetCriteria;
+const historicalActual = executeEngine('2026-09-29', true);
+
+assert('historical benchmark: exactly 18 products (' + historicalTarget.expectedProductsCount + ')',
+  historicalActual.totals.totalProductsCount === 18,
+  'got ' + historicalActual.totals.totalProductsCount);
+
+assert('historical benchmark: exactly 4 days coverage span',
+  historicalActual.coverageSpan === 4,
+  'got ' + historicalActual.coverageSpan);
+
+assert('historical benchmark: zero stock on hand across all products',
+  historicalActual.products.every(p => p.onHandTotal === 0 && p.usableOnHand === 0),
+  'stock was non-zero');
+
+assert('historical benchmark: shelf life caps successfully applied',
+  historicalActual.totals.cappedByShelfLifeCount === 11,
+  'got ' + historicalActual.totals.cappedByShelfLifeCount);
+
+assert('historical benchmark: exactly 235 total suggested pieces (' + historicalTarget.expectedTotalPieces + ')',
+  historicalActual.totals.totalSuggestedQuantity === 235,
+  'got ' + historicalActual.totals.totalSuggestedQuantity);
+
+console.log('\nResult: ' + passes + ' passed, ' + fails + ' failed');
+if (fails > 0) {
+  process.exit(1);
+} else {
+  console.log('✓ All Golden Baseline invariance tests passed successfully.');
+}

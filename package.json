@@ -1,0 +1,82 @@
+{
+  "name": "daftar",
+  "version": "1.7.447",
+  "description": "KAYO - Operations & Planning Platform for dessert brands and their branches",
+  "main": "boot.js",
+  "author": "Riyadh branch",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "sa.talabia.app",
+    "productName": "KAYO",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "update-key.pub",
+      "updater.js",
+      "prebackup.js",
+      "boot.js",
+      "main.js",
+      "preload.js",
+      "store.js",
+      "brand.js",
+      "brands.js",
+      "auth.js",
+      "cloud.json",
+      "cloud.js",
+      "catalog.js",
+      "ai.js",
+      "odoo.js",
+      "web.js",
+      "workspace.js",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon-daftar.ico"
+    },
+    "compression": "normal",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "KAYO",
+      "uninstallDisplayName": "KAYO",
+      "artifactName": "KAYO-Setup-${version}.exe",
+      "installerIcon": "build/icon-daftar.ico",
+      "uninstallerIcon": "build/icon-daftar.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "asar": true,
+    "afterPack": "tools/after-pack.js",
+    "electronLanguages": [
+      "ar",
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.131.0"
+  },
+  "talabiaMinShell": "1.7.139"
+}

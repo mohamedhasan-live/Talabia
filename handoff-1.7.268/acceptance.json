@@ -1,0 +1,48 @@
+{
+ "counts": {
+  "matrix": {
+   "checks": 1380,
+   "passed": 1380
+  },
+  "speed": {
+   "checks": 210,
+   "passed": 210
+  },
+  "numbers": {
+   "checks": 4248,
+   "passed": 4248
+  },
+  "words": {
+   "checks": 616,
+   "passed": 616
+  },
+  "language": {
+   "checks": 108,
+   "passed": 108
+  },
+  "layout": {
+   "checks": 3906,
+   "passed": 3906
+  },
+  "text": {
+   "checks": 160,
+   "passed": 160
+  },
+  "function": {
+   "checks": 1610,
+   "passed": 1610
+  },
+  "odoo": {
+   "checks": 35,
+   "passed": 35
+  },
+  "expiry": {
+   "checks": 32,
+   "passed": 30
+  }
+ },
+ "fails": [
+  "expiry · FAIL  …and each still points at a product  <- [{\"id\":\"mwmi0keq2pah6u\",\"qty\":2,\"note\":\"\",\"branch\":\"ليزي النرجس\",\"source\":\"المطبخ المركزي\",\"disposed\":false,\"productId\":\"mwm8t67qfocjsx\",\"updatedAt\":\"2026-11-20T20:42:40.536Z\",\"receiptDate\":\"2026-11-16\",\"extensionDays\":4,\"productionDate\":\"2026-11-15\"},{\"",
+  "expiry · FAIL  …with the shelf life it had (or Talabia's, where the two differed), so no other expiry date moves  <- [{\"id\":\"mwqjs21ypxjk8d\",\"qty\":3,\"note\":\"\",\"branch\":\"كانوليه النرجس\",\"source\":\"المطبخ المركزي\",\"disposed\":false,\"productId\":\"muon3eq1n1r7w6\",\"updatedAt\":\"2026-11-21T15:13:07.174Z\",\"receiptDate\""
+ ]
+}

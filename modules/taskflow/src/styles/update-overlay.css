@@ -1,0 +1,244 @@
+/* ------------------------- شاشة تقدم تحديث تطبيق الأندرويد ------------------------- */
+
+.tf-update-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: rgba(6, 18, 38, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: tf-update-fade 0.22s ease-out;
+}
+
+.tf-update-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px 20px 18px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  font-family: var(--font);
+  animation: tf-update-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.tf-update-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.tf-update-ready .tf-update-icon,
+.tf-update-installing .tf-update-icon {
+  background: var(--success-soft);
+  color: var(--success);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--success) 10%, transparent);
+}
+
+.tf-update-failed .tf-update-icon,
+.tf-update-permission .tf-update-icon {
+  background: var(--warning-soft);
+  color: var(--warning);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--warning) 10%, transparent);
+}
+
+.tf-update-bounce {
+  animation: tf-update-bounce 1.4s ease-in-out infinite;
+}
+
+.tf-update-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tf-update-version {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tf-update-percent {
+  margin-top: 14px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-update-ready .tf-update-percent,
+.tf-update-installing .tf-update-percent {
+  color: var(--success);
+}
+
+.tf-update-track {
+  position: relative;
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.tf-update-fill {
+  position: relative;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--primary-strong));
+  transition: width 0.35s ease-out;
+  overflow: hidden;
+}
+
+/* لمعة متحركة داخل الشريط */
+.tf-update-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 45%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: tf-update-shine 1.6s ease-in-out infinite;
+}
+
+.tf-update-ready .tf-update-fill,
+.tf-update-installing .tf-update-fill {
+  background: linear-gradient(90deg, var(--success), color-mix(in srgb, var(--success) 75%, #000));
+}
+
+.tf-update-track.is-indeterminate .tf-update-fill {
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  animation: tf-update-indeterminate 1.2s ease-in-out infinite;
+}
+
+.tf-update-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-update-eta {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.tf-update-message {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.tf-update-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tf-update-actions:empty {
+  display: none;
+}
+
+/* الشارة الصغيرة عند المتابعة في الخلفية */
+.tf-update-pill {
+  position: fixed;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 2200;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+[dir='ltr'] .tf-update-pill {
+  transform: translateX(-50%);
+}
+
+.tf-update-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  animation: tf-update-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes tf-update-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tf-update-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tf-update-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes tf-update-indeterminate {
+  0% { inset-inline-start: -40%; }
+  100% { inset-inline-start: 100%; }
+}
+
+@keyframes tf-update-bounce {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes tf-update-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-update-overlay,
+  .tf-update-card,
+  .tf-update-bounce,
+  .tf-update-fill::after,
+  .tf-update-pill-dot {
+    animation: none;
+  }
+}

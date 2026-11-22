@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=bed0cd2" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png?v=bed0cd2" />
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1320x2868.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1206x2622.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1290x2796.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1179x2556.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1284x2778.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1170x2532.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1242x2688.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/apple-splash-828x1792.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1125x2436.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/apple-splash-1242x2208.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/apple-splash-750x1334.png" />
+    <link rel="apple-touch-startup-image" href="/icons/apple-splash-dark.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="image" href="/icons/icon-512.png?v=bed0cd2" />
+    <meta name="theme-color" content="#061226" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TaskFlow" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" />
+    <meta name="description" content="منصة متعددة المنشآت لإدارة المهام والعمليات ومتابعة الأداء" />
+    <title>TaskFlow</title>
+    <style>
+      html, body {
+        background-color: var(--bg, #061226);
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #061226 !important;
+        background: #061226 !important;
+        color: #ffffff;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: none;
+        overflow: hidden;
+        transition: opacity 0.35s ease-out, visibility 0.35s;
+        will-change: opacity;
+      }
+      #intro.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #intro .in-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #intro .in-logo {
+        width: 96px;
+        height: 96px;
+      }
+      #intro .in-logo img {
+        width: 96px;
+        height: 96px;
+        display: block;
+        object-fit: contain;
+        border-radius: 22px;
+      }
+      #intro .in-name {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: 0.5px;
+        color: #ffffff;
+        margin-top: 16px;
+        direction: ltr;
+      }
+      #intro .in-sub {
+        font-family: Tahoma, 'Cairo', 'Segoe UI', sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: rgba(237, 246, 255, 0.72);
+        margin-top: 4px;
+        direction: rtl;
+      }
+    </style>
+    <script>
+      window.__taskflowIntroStart = performance.now();
+      window.__dismissTaskFlowIntro = function(force) {
+        const el = document.getElementById('intro');
+        if (!el || el.classList.contains('done')) return;
+        const elapsed = performance.now() - (window.__taskflowIntroStart || 0);
+        // مدة عرض الانترو متناسقة مع الفيديوهات المرجعية (~800ms) لإتاحة تحميل الشاشة في الخلفية بسلاسة تامة
+        const minDuration = 800;
+        const delay = force ? 0 : Math.max(0, minDuration - elapsed);
+        window.setTimeout(() => {
+          if (!el || el.classList.contains('done')) return;
+          el.classList.add('done');
+          window.setTimeout(() => {
+            try { el.remove(); } catch (_) {}
+          }, 400);
+        }, delay);
+      };
+
+      // أمان استثنائي فقط بعد 5 ثوانٍ إذا حدث أي عطل غير متوقع
+      window.setTimeout(() => {
+        if (typeof window.__dismissTaskFlowIntro === 'function') {
+          window.__dismissTaskFlowIntro(true);
+        }
+      }, 5000);
+
+
+
+      (() => {
+        try {
+          const raw = localStorage.getItem('taskflow.device.themeSnapshot');
+          if (!raw) return;
+          const snapshot = JSON.parse(raw);
+          if (snapshot.mode === 'light' || snapshot.mode === 'dark') {
+            document.documentElement.dataset.theme = snapshot.mode;
+            document.documentElement.style.colorScheme = snapshot.mode;
+          }
+          if (!snapshot.vars || typeof snapshot.vars !== 'object') return;
+          for (const [name, value] of Object.entries(snapshot.vars)) {
+            if (name.startsWith('--') && typeof value === 'string' && value) {
+              document.documentElement.style.setProperty(name, value);
+            }
+          }
+        } catch {
+          // تجاهل لقطة ثيم تالفة
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true" role="status">
+      <div class="in-box">
+        <div class="in-logo">
+          <img src="/icons/icon-512.png?v=bed0cd2" alt="TaskFlow" width="96" height="96" draggable="false" />
+        </div>
+        <div class="in-name">TaskFlow</div>
+        <div class="in-sub">إدارة المهام والعمليات</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <!--
+      Content Security Policy for the web build. Development needs 'unsafe-inline'
+      for Vite's style injection; production removes it (see index.html build step
+      in docs/SECURITY.md). connect-src must list the Supabase project origin.
+    -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+Order backtest - caneles-1 - natural - record 2026-09-10 -> 2026-10-17 (36 days with data) - 0 s
+expected vs sold over each window (WAPE, bias), then the suggested order vs sold for ordered items (excess, short, fill)
+
+variant       windows  sold     WAPE    MAE    Bias     ordered  excess  short  shortOrders  fill
+cur           144      529.4    41.5%   1.5    -15.7%   627.0    197.3   71.2   18           85.8%
+
+-- materials (recipes), each against its own use over its windows, then the average share across 9 materials
+  cur           WAPE 46.5%   excess 98.5%   short 5.5%  (of each material use)
+
+-- by the product's own days of sales at order time
+  1-1 cur             n 1    sold 0.0     WAPE -       bias -       ordered 2.0    excess 2.0    short 0.0
+  2-3 cur             n 2    sold 12.2    WAPE 63.7%   bias -59.6%  ordered 7.0    excess 0.0    short 5.2
+  4-6 cur             n 6    sold 9.2     WAPE 29.1%   bias 3.1%    ordered 12.0   excess 3.8    short 0.0
+  7-13 cur            n 33   sold 84.0    WAPE 68.1%   bias -9.9%   ordered 111.0  excess 45.8   short 14.6
+  14+ cur             n 159  sold 9217.2  WAPE 25.5%   bias -9.1%   ordered 12744.0excess 3842.1 short 292.1
+
+-- per product (first variant / others): WAPE, excess/short
+  قهوة سعودية: sold 2.9 | cur 321.4% 0.0/0.0
+  ايس بلاك كوفي: sold 2.6 | cur 160.2% 0.0/0.0
+  بلاك كوفي: sold 5.6 | cur 94.9% 0.0/0.0
+  شوكليت بايتس: sold 153.0 | cur 18.4% 14.7/21.7
+  هني بايتس: sold 151.5 | cur 18.8% 48.3/0.8
+  مانجو كـيوبز : sold 23.2 | cur 51.3% 15.4/2.6
+  ايسكريم بايتس: sold 8.3 | cur 115.6% 30.7/0.0
+  ايسكريم كون: sold 15.3 | cur 52.0% 15.7/0.0
+  دولتشي كراميل: sold 24.3 | cur 62.3% 30.7/0.0
+  مانجو بودينق: sold 20.8 | cur 57.7% 23.2/0.0
+  نجوم الليل: sold 11.6 | cur 92.2% 0.0/0.0
+  كيكة الشوكولاتة: sold 5.6 | cur 89.5% 4.4/2.0
+  تيراميسو كيك: sold 7.9 | cur 75.2% 7.4/2.3
+  هني بودينق: sold 0.0 | cur - 1.0/0.0
+  كتابات: sold 5.6 | cur 125.7% 0.0/0.0
+  هني كيك: sold 2.0 | cur 201.7% 2.0/2.0
+  تيراميسو كوب: sold 88.0 | cur 60.7% 3.8/38.8
+  الكون الوردي: sold 1.0 | cur 100.0% 0.0/1.0

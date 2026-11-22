@@ -1,0 +1,47 @@
+Methods backtest - chezzz-1 - holdout 2026-10-03 -> 2026-10-16 (14 covered days) - scored days in record 16
+Leakage check on 2026-10-12: OK (later days bent, forecasts unchanged) - run 0 s
+
+method                        WAPE    MAE    Bias    short(units/days)  excess(units)
+Current method (today)        73.2%   0.58   0.1%    104/61             94
+Similar days                  77.8%   0.62   -1.2%   114/67             100
+Weekday weighted avg          81.8%   0.65   6.5%    112/63             117
+Exp. smoothing + trend        69.7%   0.55   1.0%    102/60             90
+Outlier trimming              73.3%   0.58   -4.4%   111/61             86
+Occasions measured            73.2%   0.58   0.1%    104/61             94
+Blend (cur+dow+holt)          74.0%   0.59   2.5%    102/60             96
+chooser sim                   73.2%   0.58   0.1%    104/61             94
+chooser dow                   73.8%   0.58   3.0%    102/63             97
+chooser holt                  72.1%   0.57   -0.3%   104/61             94
+chooser trim                  73.2%   0.58   0.1%    104/61             94
+chooser occ                   73.2%   0.58   0.1%    104/61             94
+chooser blend                 73.4%   0.58   0.2%    104/61             96
+chooser all                   72.7%   0.58   2.6%    102/63             97
+
+-- per product: WAPE by method, chooser(all) [its pick per holdout day]
+  سينابون بولز 16: n=14 sold 91 | cur 33.7% | sim 34.3% | dow 34.1% | holt 34.1% | trim 33.9% | occ 33.7% | blend 33.9% | chooser 36.8% [cur cur cur cur cur dow cur dow cur cur cur cur dow cur]
+  تشيززز البيكان: n=14 sold 51 | cur 45.7% | sim 52.8% | dow 47.1% | holt 40.2% | trim 51.1% | occ 45.7% | blend 43.6% | chooser 43.8% [cur cur cur cur cur cur cur holt holt holt holt holt holt cur]
+  لمتنا 48: n=14 sold 41 | cur 66.1% | sim 68.0% | dow 47.5% | holt 68.1% | trim 64.0% | occ 66.1% | blend 60.6% | chooser 52.9% [cur cur cur cur cur dow dow dow dow dow dow dow dow dow]
+  برالين بيكان 16: n=14 sold 24 | cur 41.2% | sim 39.7% | dow 49.1% | holt 43.1% | trim 41.1% | occ 41.2% | blend 41.2% | chooser 41.2% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  سينامون بولز 28: n=14 sold 21 | cur 76.5% | sim 79.9% | dow 81.5% | holt 78.2% | trim 74.8% | occ 76.5% | blend 78.8% | chooser 76.5% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  ميني بسبوسة: n=14 sold 14 | cur 94.2% | sim 95.1% | dow 102.9% | holt 96.2% | trim 94.2% | occ 94.2% | blend 97.5% | chooser 94.2% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  دبل شوكليت 16: n=14 sold 13 | cur 103.3% | sim 112.7% | dow 98.7% | holt 107.4% | trim 103.3% | occ 103.3% | blend 101.9% | chooser 106.3% [cur cur cur cur cur dow dow dow dow dow cur dow cur cur]
+  لمتنا 28: n=14 sold 10 | cur 56.2% | sim 54.6% | dow 60.7% | holt 56.4% | trim 56.2% | occ 56.2% | blend 56.1% | chooser 56.2% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  كنافة بولز 16: n=14 sold 9 | cur 145.0% | sim 151.3% | dow 164.4% | holt 146.6% | trim 145.0% | occ 145.0% | blend 151.6% | chooser 145.0% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  تيراميسو بولز 16: n=14 sold 5 | cur 154.5% | sim 178.7% | dow 187.2% | holt 149.9% | trim 154.5% | occ 154.5% | blend 158.9% | chooser 154.5% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  سينامون رول: n=14 sold 3 | cur 190.2% | sim 210.5% | dow 230.3% | holt 171.2% | trim 190.2% | occ 190.2% | blend 176.5% | chooser 190.7% [cur cur cur cur cur holt holt holt holt holt holt holt holt holt]
+  بلاك كوفي: n=14 sold 3 | cur 190.7% | sim 202.6% | dow 209.2% | holt 186.0% | trim 190.7% | occ 190.7% | blend 195.3% | chooser 190.7% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  تيراميسو بولز 28: n=14 sold 2 | cur 235.4% | sim 278.4% | dow 333.0% | holt 213.6% | trim 235.4% | occ 235.4% | blend 248.5% | chooser 235.4% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  كنافة بولز 48: n=14 sold 2 | cur 137.3% | sim 135.7% | dow 173.6% | holt 156.0% | trim 137.3% | occ 137.3% | blend 155.6% | chooser 137.3% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  سينامون بولز 48: n=14 sold 2 | cur 131.1% | sim 130.5% | dow 140.7% | holt 140.8% | trim 131.1% | occ 131.1% | blend 137.6% | chooser 131.1% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  عرض تربل كلاسيك 96: n=12 sold 1 | cur 1447.9% | sim 1626.7% | dow 2550.6% | holt 847.5% | trim 1447.9% | occ 1447.9% | blend 1615.3% | chooser 1226.7% [cur cur cur cur cur cur holt holt holt holt holt holt]
+  قهوة سعودية: n=14 sold 1 | cur 372.3% | sim 391.9% | dow 542.9% | holt 293.4% | trim 372.3% | occ 372.3% | blend 402.9% | chooser 371.7% [cur cur cur cur cur cur cur holt holt holt holt cur cur cur]
+  ايس بلاك كوفي: n=14 sold 1 | cur 326.9% | sim 358.8% | dow 546.9% | holt 246.8% | trim 326.9% | occ 326.9% | blend 373.6% | chooser 298.7% [cur cur cur cur cur cur holt holt holt holt holt holt holt holt]
+  برالين بيكان 28: n=14 sold 1 | cur 256.9% | sim 302.4% | dow 357.7% | holt 194.2% | trim 256.9% | occ 256.9% | blend 269.6% | chooser 256.9% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  كنافة بولز 28: n=14 sold 1 | cur 182.5% | sim 207.8% | dow 152.5% | holt 188.2% | trim 182.5% | occ 182.5% | blend 174.4% | chooser 182.5% [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  عرض دبل بولز 96: n=12 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur dow dow cur cur cur cur cur]
+  دبل شوكليت 48: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  دبل شوكليت 28: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  برالين بيكان 48: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  بيستاشيو بولز 16: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  بيستاشيو بولز 48: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
+  تيراميسو بولز 48: n=14 sold 0 | cur - | sim - | dow - | holt - | trim - | occ - | blend - | chooser - [cur cur cur cur cur cur cur cur cur cur cur cur cur cur]
