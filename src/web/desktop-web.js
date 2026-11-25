@@ -296,6 +296,14 @@
       if (!mayAdmin(op)) return NOT_ADMIN; var d = ADMIN_OPS[op]; if (!d) return { ok: false, error: 'bad op' };
       return cloud.rpc(d[0], d[1](o || {})).then(function (r) { if (r.ok && !/^(users|roles|activity)$/.test(op)) cloud.soon(500); return r; });
     }),
+    /* 1.7.450 (owner): the HR screens' server functions (platform_*), as the signed-in account — the database checks
+       every permission and scope itself, exactly as it does for the desktop app. */
+    moduleRpc: wrap(function (fn, args) {
+      if (!/^platform_[a-z_]{2,40}$/.test(String(fn || ''))) return { ok: false, code: 'invalid' };
+      return cloud.rpc(fn, args || {}).then(function (r) {
+        return r && r.ok ? r.data : { ok: false, code: 'server', message: String(r && r.error || '') };
+      });
+    }),
     logActivity: wrap(function (items) { return cloud.log(items); }),
     cloudSync: wrap(function () { return cloud.sync(); }),
     cloudResolve: wrap(function (id, which) { return cloud.resolve(id, which === 'cloud' ? 'cloud' : 'local'); }),

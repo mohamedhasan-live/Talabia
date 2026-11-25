@@ -7283,6 +7283,88 @@ function hrmNewWin(){ var brs=branchList().map(function(b){ return [b.name,b.nam
     '<p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">أضف</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>') }
 /* the file */
 function hrmFileLoad(id){ hrmLoad("file:"+id,"platform_hr_file",{p_id:id},function(d){ HRM.file[id]=d }) }
+/* 1.7.449 (owner): the rest of the person's working life on the same page — his attendance, his leave balances, his
+   requests, his payslips, what he holds, what was recorded against him, his reviews and his training. Each part reads
+   the same function its own screen reads (no second source, no new server rule), shows only to whoever may open that
+   screen, and fills in as it arrives. */
+var HRFB={att:{}};
+function hrfAttWin(){ var w=[ymd(addDays(today(),-29)),ymd(today())], k=w[0]+"|"+w[1];
+  if(!HRFB.att[k]) hrmLoad("f2att:"+k,"platform_hr_attendance",{p_from:w[0],p_to:w[1],p_branch:null},function(d){ HRFB.att[k]=d||{days:[]} });
+  return HRFB.att[k] }
+function hrfPays(e){ var R=hrpRuns(); if(!R) return null;
+  var runs=(Array.isArray(R)?R:[]).filter(function(r){ return r.status==="approved"||r.status==="paid" }).slice(0,3), out=[], wait=false;
+  runs.forEach(function(r){ var L=hrpLines(r.id); if(!L){ wait=true; return } var ln=(L.lines||[]).filter(function(x){ return x.employee_id===e.id })[0]; if(ln) out.push([r,ln]) });
+  return wait&&!out.length?null:out }
+function hrfWaiting(t){ return '<div class="card"><p class="muted">جارٍ تحميل '+t+'…</p></div>' }
+function hrfNone(t){ return '<div class="card"><p class="muted">'+t+'</p></div>' }
+function hrfAttBody(e){ var D=hrfAttWin(); if(!D) return hrfWaiting("الحضور");
+  var days=(D.days||[]).filter(function(d){ return d.employee_id===e.id }).sort(function(a,b){ return a.work_date<b.work_date?1:a.work_date>b.work_date?-1:0 });
+  if(!days.length) return hrfNone("لا أيام مسجّلة له في آخر ٣٠ يوماً. تُحسب الأيام من الجدول والبصمات.");
+  var s={p:0,late:0,ab:0,inc:0,work:0,ot:0}; days.forEach(function(d){ if(/present|late|early/.test(d.state)) s.p++; if(d.state==="late") s.late++; if(d.state==="absent") s.ab++; if(d.state==="incomplete") s.inc++; s.work+=+d.worked_min||0; s.ot+=+d.overtime_min||0 });
+  return '<div class="card"><div class="hrKpis"><div><small>حاضر</small><b class="num">'+s.p+'</b></div><div><small>متأخر</small><b class="num">'+s.late+'</b></div><div><small>غائب</small><b class="num">'+s.ab+'</b></div><div><small>تسجيل ناقص</small><b class="num">'+s.inc+'</b></div><div><small>ساعات العمل</small><b>'+hraMin(s.work)+'</b></div><div><small>الإضافي</small><b>'+hraMin(s.ot)+'</b></div></div>'+
+    '<div class="tablewrap" style="margin-top:12px"><table class="hrT"><thead><tr><th>اليوم</th><th>الحالة</th><th>الدخول</th><th>الخروج</th><th>الفعلي</th><th>التأخير</th><th>الإضافي</th><th>معتمد</th></tr></thead><tbody>'+
+    days.slice(0,10).map(function(d){ var st=HRA_ST[d.state]||[d.state,"#8b8fa3"]; return '<tr><td>'+hrmDate(d.work_date)+'</td><td><span class="alPill" style="--c:'+st[1]+'"><i></i>'+st[0]+'</span></td><td>'+hraTime(d.first_in)+'</td><td>'+hraTime(d.last_out)+'</td><td>'+hraMin(d.worked_min)+'</td><td>'+hraMin(d.late_min)+'</td><td>'+hraMin(d.overtime_min)+'</td><td>'+(d.approved?'✓':'')+'</td></tr>' }).join("")+
+    '</tbody></table></div><p class="hint">آخر '+Math.min(10,days.length)+' من '+days.length+' يوماً؛ الشاشة الكاملة في الحضور والانصراف.</p></div>' }
+function hrfLeaveBody(e){ var B=hrqBal(), T=hrqTypes(); if(!Array.isArray(B)||!Array.isArray(T)) return hrfWaiting("الأرصدة");
+  var nm={}; T.forEach(function(t){ nm[t.id]=t.name }); var y=HRQ.year||(new Date()).getFullYear();
+  var rows=B.filter(function(r){ return r.employee_id===e.id });
+  if(!rows.length) return hrfNone("لا أرصدة إجازات مسجلة لهذا العام. تُمنح من شاشة الإجازات أو من الاستحقاق السنوي.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>النوع</th><th>الافتتاحي</th><th>التسويات</th><th>المأخوذ</th><th>المتبقي</th></tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr><td>'+esc(nm[r.type_id]||r.type_id)+'</td><td class="num">'+(+r.opening||0)+'</td><td class="num">'+(+r.adjust||0)+'</td><td class="num">'+(+r.taken||0)+'</td><td class="num"><b>'+(+r.balance||0)+'</b></td></tr>' }).join("")+
+    '</tbody></table></div><p class="hint">أرصدة سنة '+y+'، وكل حركة في كشف الإجازات.</p></div>' }
+function hrfReqBody(e){ var R=hrqList("all"); if(!Array.isArray(R)) return hrfWaiting("الطلبات");
+  var rows=R.filter(function(r){ return r.employee_id===e.id });
+  if(!rows.length) return hrfNone("لا طلبات له.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>#</th><th>النوع</th><th>التفاصيل</th><th>الحالة</th><th>قُدم</th></tr></thead><tbody>'+
+    rows.slice(0,8).map(function(r){ return '<tr><td class="num">'+r.no+'</td><td>'+esc(HRQ_KIND[r.kind]||r.kind)+'</td><td>'+hrqWhat(r)+'</td><td>'+hrqPill(r.status)+'</td><td>'+hrmDate(String(r.submitted_at||"").slice(0,10))+'</td></tr>' }).join("")+
+    '</tbody></table></div><p class="hint">آخر '+Math.min(8,rows.length)+' من '+rows.length+' طلباً.</p></div>' }
+function hrfPayBody(e){ if(!hrmP("hr.pay.view")) return ""; var P=hrfPays(e); if(P===null) return hrfWaiting("القسائم");
+  if(!P.length) return hrfNone("لا قسائم معتمدة أو مصروفة بعد. تُنشأ من مسيرات الرواتب.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>الفترة</th><th>الإجمالي</th><th>الخصومات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody>'+
+    P.map(function(x){ return '<tr><td class="num">'+esc(x[0].period)+'</td><td class="num">'+hrpM(+x[1].earnings||0)+'</td><td class="num">'+hrpM(+x[1].deductions||0)+'</td><td class="num"><b>'+hrpM(+x[1].net||0)+'</b></td><td>'+esc(x[0].status==="paid"?"مصروفة":"معتمدة")+'</td></tr>' }).join("")+
+    '</tbody></table></div><p class="hint">آخر ثلاث مسيرات؛ القسيمة الكاملة من شاشة الرواتب.</p></div>' }
+function hrfCustBody(e){ var A=hrxAssets(); if(!Array.isArray(A)) return hrfWaiting("العهد");
+  var mine=A.filter(function(a){ return a.holder&&a.holder.employee_id===e.id }), had=A.filter(function(a){ return !(a.holder&&a.holder.employee_id===e.id)&&(a.history||[]).some(function(h){ return h.employee&&h.employee===e.full_name }) });
+  if(!mine.length) return hrfNone(had.length?"لا عهدة بيده الآن؛ استلم وأعاد "+had.length+" عهدة.":"لا عهد بيده.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>العهدة</th><th>الرمز</th><th>التسليم</th><th>الحالة</th></tr></thead><tbody>'+
+    mine.map(function(a){ return '<tr><td><b>'+esc(a.name)+'</b><div class="hint">'+esc(a.serial||a.category||"")+'</div></td><td class="num">'+esc(a.code||"-")+'</td><td>'+hrmDate(a.holder.given_on)+'</td><td>'+esc(a.status||"-")+'</td></tr>' }).join("")+
+    '</tbody></table></div></div>' }
+var HRF_CKST={open:"مفتوحة",investigating:"تحقيق",decided:"قُقرّت",cancelled:"ملغاة"};
+function hrfCaseBody(e){ var C=hrxCases(); if(!Array.isArray(C)) return hrfWaiting("المخالفات");
+  var rows=C.filter(function(c){ return c.employee_id===e.id });
+  if(!rows.length) return hrfNone("لا حالات أو جزاءات مسجلة عليه.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>#</th><th>النوع</th><th>العنوان</th><th>الحالة</th><th>القرار</th><th>الواقعة</th></tr></thead><tbody>'+
+    rows.map(function(c){ var k=HRX_CK[c.kind]||[c.kind,"#8b8fa3"]; return '<tr><td class="num">'+c.no+'</td><td><span class="alPill" style="--c:'+k[1]+'"><i></i>'+k[0]+'</span></td><td>'+esc(c.title||"-")+'</td><td>'+esc(HRF_CKST[c.status]||c.status)+'</td><td>'+esc(c.decision||"-")+'</td><td>'+hrmDate(c.occurred_on)+'</td></tr>' }).join("")+
+    '</tbody></table></div></div>' }
+function hrfRevBody(e){ var C=hrtCycles(); if(!Array.isArray(C)) return hrfWaiting("التقييمات");
+  var cyc=C.filter(function(c){ return c.status!=="draft" }).slice(0,2), out=[], wait=false;
+  cyc.forEach(function(c){ var R=hrtRevs(c.id); if(!R){ wait=true; return } (R.reviews||[]).forEach(function(r){ if(r.employee_id===e.id) out.push([c,r]) }) });
+  if(wait&&!out.length) return hrfWaiting("التقييمات");
+  if(!out.length) return hrfNone("لا تقييمات له بعد.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>الدورة</th><th>الفترة</th><th>الحالة</th><th>الدرجة</th></tr></thead><tbody>'+
+    out.map(function(x){ var s=HRT_RS[x[1].status]||[x[1].status,"#8b8fa3"]; return '<tr><td><b>'+esc(x[0].name)+'</b></td><td class="num">'+esc(String(x[0].period_from||"").slice(0,10))+' ← '+esc(String(x[0].period_to||"").slice(0,10))+'</td><td><span class="alPill" style="--c:'+s[1]+'"><i></i>'+s[0]+'</span></td><td class="num">'+(x[1].score==null?'-':x[1].score)+'</td></tr>' }).join("")+
+    '</tbody></table></div></div>' }
+var HRF_TRST={enrolled:"مسجل",completed:"أكمل",no_show:"لم يحضر",cancelled:"ملغى"};
+function hrfTrainBody(e){ var T=hrtTrains(); if(!Array.isArray(T)) return hrfWaiting("التدريب");
+  var out=[]; T.forEach(function(t){ (t.enrolled||[]).forEach(function(x){ if(x.employee_id===e.id) out.push([t,x]) }) });
+  if(!out.length) return hrfNone("لا برامج تدريب مسجّل فيها.");
+  return '<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>البرنامج</th><th>الحالة</th><th>الدرجة</th><th>أكمل في</th><th>تنتهي الشهادة</th></tr></thead><tbody>'+
+    out.map(function(x){ return '<tr><td><b>'+esc(x[0].title)+'</b><div class="hint">'+esc(x[0].provider||"")+'</div></td><td>'+esc(HRF_TRST[x[1].status]||x[1].status)+'</td><td class="num">'+(x[1].score==null?'-':x[1].score)+'</td><td>'+hrmDate(x[1].completed_on)+'</td><td>'+hrmDate(x[1].expires_on)+'</td></tr>' }).join("")+
+    '</tbody></table></div></div>' }
+/** the file's second half, each part only for whoever may open its screen */
+function hrfKeys(){ var o=[];
+  if(hrmP("hr.att.view")) o.push(["att","الحضور","آخر ٣٠ يوماً"]);
+  if(hrmP("hr.view")) o.push(["leave","أرصدة الإجازات",""]);
+  if(hrmP("hr.view")||hrmP("hr.self")) o.push(["requests","طلباته",""]);
+  if(hrmP("hr.pay.view")) o.push(["payslips","الرواتب السابقة",""]);
+  if(hrmP("hr.assets")||hrmP("hr.view")) o.push(["custody","العهد",""]);
+  if(hrmP("hr.cases")||hrmP("hr.view")) o.push(["cases","المخالفات والجزاءات",""]);
+  if(hrmP("hr.perf")||hrmP("hr.view")) o.push(["reviews","تقييم الأداء",""]);
+  if(hrmP("hr.training")||hrmP("hr.view")) o.push(["train","التدريب",""]);
+  return o }
+function hrfJump(){ return hrfKeys().map(function(x){ return [x[0],x[1]] }) }
+function hrfSecs(e){ var B={att:hrfAttBody,leave:hrfLeaveBody,requests:hrfReqBody,payslips:hrfPayBody,custody:hrfCustBody,cases:hrfCaseBody,reviews:hrfRevBody,train:hrfTrainBody};
+  return hrfKeys().map(function(x){ return {k:x[0],t:x[1],n:x[2],body:(B[x[0]]||function(){ return "" })(e)} }) }
 function renderHrFile(id){ var F=HRM.file[id]; if(!F) hrmFileLoad(id);
   var h='<div class="hrFileTop"><button class="btn ghost" type="button" id="hrBack">→ ملف الموظفين</button></div>';
   if(!F) return h+hrmLoading("file:"+id);
@@ -7297,7 +7379,7 @@ function renderHrFile(id){ var F=HRM.file[id]; if(!F) hrmFileLoad(id);
   h+='<div class="card hrHead hrHeadFile">'+hrbAvatar(e.full_name,ph,"hrbAv hrbAvL")+'<div class="hrHeadT"><div><b>'+esc(e.full_name)+'</b>'+hrmPill(e.status)+'</div><span class="muted">'+esc([e.employee_no,p?p.title:e.job_title,d?d.name:e.department,e.branch].filter(Boolean).join(" · "))+'</span>'+
     (ed?'<span class="hrHeadA"><label class="btn ghost">'+(ph?'غيّر الصورة':'أضف صورة')+'<input type="file" accept="image/*" class="hrbPhotoIn" data-emp="'+esc(e.id)+'" hidden></label></span>':'')+'</div>'+
     (next.length&&(ed||hrmP("hr.status"))?'<button class="btn" type="button" id="hrStatusBtn">تغيير الحالة</button>':'')+'</div>';
-  var JUMP=[["personal","البيانات الشخصية"],["official","الهوية والوثائق"]].concat(F.pay?[["pay","الراتب"]]:[]).concat([["job","الوظيفة"],["contracts","العقود"],["docs","المستندات"],["history","السجل"]]);
+  var JUMP=[["personal","البيانات الشخصية"],["official","الهوية والوثائق"]].concat(F.pay?[["pay","الراتب"]]:[]).concat([["job","الوظيفة"]]).concat(hrfJump()).concat([["contracts","العقود"],["docs","المستندات"],["history","السجل"]]);
   h+='<div class="hrJump">'+JUMP.map(function(x){ return '<button type="button" class="hrJumpB" data-hrjump="'+x[0]+'">'+x[1]+'</button>' }).join("")+'</div>';
   h+='<div class="hrKpis">'+[["الرقم الوظيفي",esc(e.employee_no||"-")],["المباشرة",hrmDate(e.start_date||e.hire_date)],["مدة الخدمة",esc(tenure||"-")],["المدير المباشر",esc(mg?mg.full_name:"-")]].map(function(x){ return '<div><small>'+x[0]+'</small><b class="num">'+x[1]+'</b></div>' }).join("")+'</div>';
   if(soon.length) h+='<div class="fitNote hraNote">يحتاج انتباه: '+soon.map(function(x){ return '<b>'+x[1]+'</b> '+hrmDate(e[x[0]]) }).join(" · ")+'</div>';
@@ -7322,6 +7404,7 @@ function renderHrFile(id){ var F=HRM.file[id]; if(!F) hrmFileLoad(id);
     hrmFld("تاريخ التعيين",I("hire_date",e.hire_date,"date"))+hrmFld("تاريخ المباشرة",I("start_date",e.start_date,"date"))+hrmFld("نوع العقد",Sl("contract_kind",[["fixed","محدد المدة"],["open","غير محدد المدة"],["part","دوام جزئي"],["temp","مؤقت"]],e.contract_kind,"-"))+hrmFld("نوع الدوام",Sl("work_type",[["full","دوام كامل"],["part","دوام جزئي"],["shift","ورديات"],["remote","عن بعد"],["temporary","مؤقت"]],e.work_type,"-"))+
     hrmFld("نهاية فترة التجربة",I("probation_end",e.probation_end,"date"))+hrmFld("الدرجة",I("grade",e.grade))+hrmFld("المستوى",I("level",e.level))+'</div>'+
     '<p class="hint">تغيير الفرع أو القسم أو المسمى يسجَّل تعييناً جديداً في السجل التاريخي، والقديم يُغلق بتاريخه.</p>'+save("job")+'</div>');
+  hrfSecs(e).forEach(function(x){ h+=sec(x.k,x.t,x.n,x.body) });
   var C=F.contracts||[], Dd=F.documents||[];
   h+=sec("contracts","العقود",'',
     '<div class="hrGrid2"><div class="adGr">'+hrbContractCard(F)+'</div><div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>رقم العقد</th><th>النوع</th><th>البداية</th><th>النهاية</th><th>الحالة</th>'+(F.pay?'<th>الراتب</th>':'')+'</tr></thead><tbody>'+(C.length?C.map(function(c){ return '<tr><td class="num">'+esc(c.contract_no||"-")+'</td><td>'+esc(c.contract_type||"-")+'</td><td>'+hrmDate(c.start_date)+'</td><td>'+hrmDate(c.end_date)+'</td><td>'+esc(c.status||"-")+'</td>'+(F.pay?'<td class="num">'+(c.salary!=null?money(+c.salary):'-')+'</td>':'')+'</tr>' }).join(""):'<tr><td colspan="6" class="empty" style="padding:18px">لا عقود مسجلة بعد.</td></tr>')+'</tbody></table></div>'+
@@ -22506,7 +22589,9 @@ setInterval(function(){ if(document.body.classList.contains("exp-on")&&!document
    live in their own tables on Talabia's cloud (supabase-hr.sql) and are reached through the main process. It never saves
    the expiry part. The owner alone for now, like the task module. */
 var HR={frame:null};
-function hrCan(){ return !!(S.desktop&&accountsOn()&&(amAdmin()||canP("hr.view")||canP("docs.view"))&&window.desktop&&window.desktop.moduleRpc) }
+/* 1.7.450 (owner): the old documents page (expiry/) ships in the desktop app only; the new HRMS screens work in the
+   browser too, so this one keeps its own gate (moduleFn) while hrmCan() asks only for moduleRpc. */
+function hrCan(){ return !!(S.desktop&&accountsOn()&&(amAdmin()||canP("hr.view")||canP("docs.view"))&&window.desktop&&window.desktop.moduleRpc&&window.desktop.moduleFn) }
 function hrShow(){ var h=document.getElementById("hrHost"); if(!h) return; var on=S.tab==="hr"&&hrCan(); h.hidden=!on;
   if((on||(MOD_WARM>=2&&hrCan()))&&!HR.frame){ var f=document.createElement("iframe"); f.title="الموارد البشرية"; HR.fd=JSON.stringify(tskLook()); f.src="expiry/index.html?hr=1&lang="+(LANG==="en"?"en":"ar")+"&theme="+(expDark()?"dark":"light"); h.appendChild(f); HR.frame=f } }
 function hrDoc(recs){ var d=expBuild(recs), cur=curBranch(), bb={}; branchList().forEach(function(b){ bb[b.name]=expBrand(b.name) });
@@ -24919,6 +25004,8 @@ var PERM_GROUPS=[
   {title:"المستخدمون والصلاحيات ← المستخدمون (تفويض، لا يمسّ حسابك ولا حسابه هو)",items:[["usr.view","عرض المستخدمين","عرض المستخدمين"],["usr.add","إضافة مستخدم","إضافة مستخدم"],["usr.edit","تعديل دور المستخدم وفروعه واسمه","تعديل المستخدمين"],["usr.stop","إيقاف الحسابات وتفعيلها","إيقاف وتفعيل"],["usr.pass","تغيير كلمات المرور","كلمات المرور"],["usr.delete","حذف المستخدمين","حذف المستخدمين"]]},
   {title:"المستخدمون والصلاحيات ← الأدوار (تفويض، لا يمنح شيئاً حسّاساً ولا يعدّل دوره هو)",items:[["role.view","عرض الأدوار وصلاحياتها","عرض الأدوار"],["role.add","إنشاء دور جديد (ونسخ دور)","إنشاء دور"],["role.edit","تعديل صلاحيات الأدوار","تعديل الأدوار"],["role.delete","حذف دور","حذف دور"]]},
   {title:"المستخدمون والصلاحيات ← سجلّ النشاط (المسح للمالك وحده دائماً)",items:[["log.view","عرض سجلّ النشاط","عرض السجلّ"]]},
+  /* 1.7.448: one source for people, links and the management chain — these keys are granted through the same role editor */
+  {title:"الأشخاص والهيكل الإداري (المصدر المركزي للأشخاص)",items:[["people.view","عرض الأشخاص وأدوارهم وارتباطاتهم ومديريهم (ضمن نطاقك)","عرض الأشخاص"],["people.edit","إضافة الأشخاص وتعديلهم وأرشفتهم","إدارة الأشخاص"],["people.link","ربط الأشخاص بالفروع والأدوار وإنهاء الارتباط","الارتباطات"],["people.supervise","تعيين المدير المباشر يدوياً أو إلغاؤه أو استعادة التلقائي","الإشراف اليدوي"],["org.view","عرض الهيكل الإداري وقواعد التبعية","عرض الهيكل"],["org.edit","تعديل الأدوار الوظيفية وقواعد التبعية وإعادة بناء التسلسل","إدارة الهيكل"]]},
   /* the modules (owner, 1.7.285: one source for roles and permissions): each module reads its rights from these */
   {title:"إدارة المهام",items:[["tf.task.view","عرض المهام","عرض المهام"],["tf.task.create","إنشاء مهمة","إنشاء مهمة"],["tf.task.update","تعديل المهمة","تعديل مهمة"],["tf.task.assign","إسناد المهام للموظفين","إسناد المهام"],
     ["tf.task.complete","إنجاز المهام المسندة إليه","إنجاز المهام"],["tf.task.review","مراجعة المهام","مراجعة المهام"],["tf.task.approve","اعتماد المهام","اعتماد المهام"],["tf.task.return","إرجاع مهمة للتعديل","إرجاع المهام"],
@@ -24950,7 +25037,8 @@ var PERM_PARENT={"order.adjust":"view.order","order.stock":"view.order","order.s
   "entry.record":"view.entry","entry.close":"view.entry","entry.import":"view.entry","entry.edit":"view.entry","entry.replace":"view.entry","entry.impedit":"view.entry",
   "items.add":"view.items","items.edit":"view.items","items.delete":"view.items",
   "usr.add":"usr.view","usr.edit":"usr.view","usr.stop":"usr.view","usr.pass":"usr.view","usr.delete":"usr.view",
-  "role.add":"role.view","role.edit":"role.view","role.delete":"role.view"};
+  "role.add":"role.view","role.edit":"role.view","role.delete":"role.view",
+  "people.edit":"people.view","people.link":"people.view","people.supervise":"people.view","org.view":"people.view","org.edit":"org.view"};
 ["tf.task.create","tf.task.update","tf.task.assign","tf.task.complete","tf.task.review","tf.task.approve","tf.task.return","tf.task.reopen","tf.task.cancel","tf.task.share","tf.task.template.manage","tf.task.category.manage","tf.attachment.upload","tf.attachment.delete","tf.report.view","tf.report.export","tf.user.view","tf.supervision.manage"].forEach(function(k){ PERM_PARENT[k]="tf.task.view" });
 Object.assign(PERM_PARENT,{"exp.view.log":"exp.view","exp.view.waste":"exp.view","exp.view.products":"exp.view","exp.view.settings":"exp.view","exp.sec.products":"exp.view","exp.sec.operational":"exp.view","exp.dash.columns":"exp.view",
   "exp.entry.add":"exp.view.log","exp.entry.edit":"exp.view.log","exp.entry.extend":"exp.view.log","exp.entry.dispose":"exp.view.log","exp.entry.delete":"exp.view.log","exp.entry.exceedExt":"exp.entry.extend","exp.data.export":"exp.view",
@@ -25909,6 +25997,12 @@ function cpSuperviseEditor(p,linkId){
   html+='<span class="hint">المصدر: '+esc(x.source||"auto")+' · الحالة: '+esc(x.status||"unassigned")+'</span></div></div>';
   return html;
 }
+/* 1.7.448: an account is optional and never duplicated — one person holds at most one login. */
+function cpAccountOpt(sel,selfId){
+  var used={}; (CP.people||[]).forEach(function(x){ if(x.user_id&&x.id!==selfId) used[x.user_id]=1 });
+  return '<option value="">بلا حساب دخول</option>'+(CP.users||[]).filter(function(u){ return u.user_id&&!u.owner&&!used[u.user_id] }).map(function(u){
+    return '<option value="'+esc(u.user_id)+'"'+(u.user_id===sel?' selected':'')+'>'+esc((u.name||u.email||"")+(u.name&&u.email?' ('+u.email+')':''))+'</option>' }).join("");
+}
 function cpPersonEditor(p){
   var html='<div class="cp-bar"><h3>تفاصيل الشخص</h3></div>';
   html+='<div class="cp-grid">';
@@ -25919,7 +26013,17 @@ function cpPersonEditor(p){
   html+='<label class="fld"><span>رقم الهوية</span><input id="cpPNational" value="'+esc(p?p.national_id:"")+'"></label>';
   html+='<label class="fld"><span>تاريخ التعيين</span><input id="cpPHire" type="date" value="'+esc(p?p.hire_date:"")+'"></label>';
   html+='<label class="fld"><span>ملاحظات</span><textarea id="cpPNotes" rows="2">'+esc(p?p.notes:"")+"</textarea></label>";
-  html+='<div class="uact"><button class="btn primary" id="cpPSave">حفظ</button><button class="btn" id="cpPCancel">إلغاء</button></div>';
+  html+='<label class="fld"><span>نوع التعيين</span><select id="cpPEmpl">'+cpEmplOpt(p?p.employment_type:"full")+'</select></label>';
+  html+='<label class="fld"><span>الحالة</span><select id="cpPStatus">'+cpStatusOpt(p?p.status:"active")+'</select></label>';
+  if((CP.users||[]).length) html+='<label class="fld"><span>حساب الدخول (اختياري)</span><select id="cpPUser">'+cpAccountOpt(p?p.user_id:"",p?p.id:null)+'</select></label>';
+  html+='<div class="uact"><button class="btn primary" id="cpPSave">حفظ</button><button class="btn" id="cpPCancel">إلغاء</button>';
+  if(p&&p.id) html+='<span class="grow"></span><button class="btn ghost" id="cpPArchive">أرشفة الشخص</button>';
+  html+='</div>';
+  if(p&&p.id){
+    html+='<div class="cp-bar" style="margin-top:16px"><h3>الارتباط بالفروع والأدوار</h3><div class="note">للشخص أكثر من فرع، ولكل فرع دوره الوظيفي ومديره المباشر. المنشأة كاملة أو علامة كاملة خياران أيضًا.</div></div>';
+    html+=cpLinksHtml(p);
+    if(CP.linkEdit) html+=cpSuperviseEditor(p,CP.linkEdit);
+  }
   return html;
 }
 function cpRulesSection(){
@@ -25946,10 +26050,46 @@ function cpRuleEditor(){
   html+='<div class="uact"><button class="btn primary" id="cpRuleSave">حفظ القاعدة</button><button class="btn" id="cpRuleCancel">إلغاء</button></div></div>';
   return html;
 }
+/* 1.7.448: the chain as a tree a person can read — who sits under whom, and whether the link is automatic or manual. */
+function cpTreeRows(){
+  var P=(CP.people||[]).filter(function(p){ return p.status!=="archived" }), by={}, kids={}, roots=[];
+  P.forEach(function(p){ by[p.id]=p });
+  P.forEach(function(p){
+    var l=cpPrimaryLink(p), mid=l&&l.manager_person_id;
+    if(mid&&by[mid]&&mid!==p.id) (kids[mid]=kids[mid]||[]).push(p); else roots.push(p);
+  });
+  var out=[], seen={}, cmp=function(a,b){ return String(a.full_name||"").localeCompare(String(b.full_name||""),"ar") };
+  var walk=function(p,d){
+    if(seen[p.id]||d>12) return;
+    seen[p.id]=1; out.push([p,d]);
+    (kids[p.id]||[]).sort(cmp).forEach(function(c){ walk(c,d+1) });
+  };
+  roots.sort(cmp).forEach(function(p){ walk(p,0) });
+  P.slice().sort(cmp).forEach(function(p){ if(!seen[p.id]) walk(p,0) });   /* no one disappears from the tree */
+  return out;
+}
+function cpTreeHtml(){
+  var rows=cpTreeRows();
+  if(!rows.length) return '<p class="muted">لا أشخاص بعد. أضف شخصاً واربطه بفرع ليظهر في التسلسل.</p>';
+  var h='<div class="card" style="padding:12px 14px"><div class="hint" style="margin-bottom:8px">'+rows.length+' شخصاً · كل من تحت مديرٍ يظهر تحته</div>';
+  rows.forEach(function(x){
+    var p=x[0], d=x[1], l=cpPrimaryLink(p);
+    var src=(l&&l.source==="manual")?'<span class="chip">يدوي</span>':(l&&l.status==="needs_review"?'<span class="chip">يحتاج مراجعة</span>':'');
+    h+='<div class="cpTNode" data-p="'+esc(p.id)+'" style="display:flex;align-items:center;gap:8px;padding:5px 0;margin-inline-start:'+(d*20)+'px;padding-inline-start:'+(d?10:0)+'px;'+(d?'border-inline-start:1px solid var(--line)':'')+'">'+
+      '<button type="button" class="hrGateLk cpPersonOpen" data-p="'+esc(p.id)+'"><b>'+esc(p.full_name)+'</b></button>'+
+      '<span class="hint">'+esc(l?l.role_name:"بلا دور")+'</span>'+
+      '<span class="hint">'+esc(l?(l.branch_name||"كل المنشأة"):"")+'</span>'+src+
+      (l&&l.manager_name?'<span class="hint" style="margin-inline-start:auto">مديره: '+esc(l.manager_name)+'</span>':'<span class="hint" style="margin-inline-start:auto">أعلى التسلسل</span>')+
+      '</div>';
+  });
+  return h+'</div>';
+}
 function cpOrgSection(){
   var html='<div class="cp-bar"><h3>الهيكل الإداري</h3><div class="note">التسلسل يأتي من قواعد التبعية (دور ← مدير، فرع ← براند ← منشأة) وليس من ترتيب الأدوار فقط.</div>'+
     ((canAdm("org.edit")||canAdm("people.edit"))?"<button class='btn' id='cpRecompute'>إعادة التقييم من المصدر المركزي</button>":"")+
     (canAdm("org.edit")?"<button class='btn' id='cpJobNew'>+ دور وظيفي</button><button class='btn primary' id='cpRuleNew'>+ قاعدة تبعية</button>":"")+"</div>";
+  html+='<div class="cp-bar" style="margin-top:6px"><h3>شجرة التسلسل الإداري</h3><div class="note">من يتبع من: كما حسبه المحرك من قواعد التبعية والارتباطات، أو كما عيّنه المسؤول يدوياً.</div><button class="btn ghost" id="cpTreeToggle">'+(CP.tree===false?'إظهار الشجرة':'إخفاء الشجرة')+'</button></div>';
+  if(CP.tree!==false) html+=cpTreeHtml();
   html+=cpRulesSection();
   return html;
 }
@@ -26088,8 +26228,8 @@ document.addEventListener("click",function(e){
     var nmP=val("cpPName"); if(!nmP){toast("اكتب اسم الشخص");return}
     var person={id:CP.person.id||null, full_name:nmP, full_name_en:val("cpPNameEn"), phone:val("cpPPhone"),
       email:val("cpPEmail"), national_id:val("cpPNational"), hire_date:val("cpPHire"), notes:val("cpPNotes"),
-      employment_type:CP.person.employment_type||"full", status:CP.person.status||"active"};
-    if(CP.person.user_id) person.user_id=CP.person.user_id;
+      employment_type:val("cpPEmpl")||CP.person.employment_type||"full", status:val("cpPStatus")||CP.person.status||"active"};
+    var usel=document.getElementById("cpPUser"); if(usel) person.user_id=usel.value||"";   /* "" = فكّ ربط الحساب */
     if(CP.person.access_role_id) person.access_role_id=CP.person.access_role_id;
     t.disabled=true;
     admCall("personSave",{person:person}).then(function(){ CP.person=null; cpDone("حُفظ الشخص","حفظ الشخص "+nmP) },function(x){ t.disabled=false; cpFail(x) });
@@ -26123,6 +26263,7 @@ document.addEventListener("click",function(e){
     admCall("supervise",{link:lid,manager:mgr||null,mode:mode}).then(function(){ cpDone("حُفظ الإشراف","تحديث مدير الارتباط") },cpFail);
     return;
   }
+  if(t.id==="cpTreeToggle"){ CP.tree=CP.tree===false; render(); return }
   if(t.id==="cpRecompute"){
     admCall("recompute",{}).then(function(){ CP.loaded=false; cpLoad(); cpDone("أُعيد التقييم","إعادة حساب العلاقات من المصدر المركزي") },cpFail);
     return;

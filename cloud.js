@@ -359,7 +359,8 @@ function makeCloud({ url, key, ws, brands, fetchImpl, onUpdate, log, auth, timeo
   /** The admin's user-management calls. The database checks the caller is an admin. */
   async function rpc(fn, args) {
     if (!enabled) return { ok: false, error: 'السحاب غير مفعّل' };
-    if (!/^talabia_(admin_[a-z_]+|structure_set|people_[a-z_]+|roles_[a-z_]+|org_[a-z_]+)$/.test(fn)) return { ok: false, error: 'bad call' };
+    // 1.7.450 (owner): the same call path serves the HR screens in the browser (platform_*), as the signed-in account
+    if (!/^(talabia_(admin_[a-z_]+|structure_set|people_[a-z_]+|roles_[a-z_]+|org_[a-z_]+)|platform_[a-z_]{2,40})$/.test(fn)) return { ok: false, error: 'bad call' };
     if (auth) { bearer = await auth.token(); if (!bearer) return { ok: false, error: 'سجّل الدخول أوّلاً' }; }
     try { return { ok: true, data: await call('POST', '', args || {}, undefined, 'rpc/' + fn) }; }
     catch (e) { return { ok: false, error: e.message }; }

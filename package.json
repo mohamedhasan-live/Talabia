@@ -1,13 +1,14 @@
 {
   "name": "daftar",
-  "version": "1.7.448",
+  "version": "1.7.450",
   "description": "KAYO - Operations & Planning Platform for dessert brands and their branches",
   "main": "boot.js",
   "author": "Riyadh branch",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64"
+    "dist": "electron-builder --win portable --x64",
+    "taskless:check": "node .taskless/bin/cli.mjs check"
   },
   "devDependencies": {
     "electron": "33.2.1",

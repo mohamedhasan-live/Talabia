@@ -37,6 +37,9 @@ Honest starting point: about 10% (employees and documents core exist; every oper
   service rules, GOSI rates, weekend, holidays; rules are data, verified against the official text before use.
 - Screens: a new section الموارد البشرية in the platform's own page and look (not the frame), each unit a screen
   registered in `MODULES`, reached by permission; the existing frame screens are moved over, then retired.
+  1.7.450: the HRMS screens also work in the web build — `src/web/desktop-web.js` exposes `moduleRpc` through the
+  signed-in account's `cloud.rpc`, so the same `platform_*` functions run with the same server-side checks. The old
+  frame page (`expiry/index.html?hr=1`) stays desktop-only (`hrCan` still requires `moduleFn`).
 - External links (Qiwa, Mudad, GOSI, banks / WPS, fingerprint devices): an integration layer with its settings and a
   clear "not connected" state; never shown as working without a real connection and a passing test.
 
@@ -68,7 +71,7 @@ production readiness. "Later" items are listed so nothing is claimed that does n
 | Unit | Now | What works | Not yet (later / needs a decision) |
 |---|---|---|---|
 | Dashboard | 60% | headcount by state / branch / department / position, new hires, probation, contracts and papers ending, fixed pay (with permission); alerts and suggestions screens | charts over time |
-| Employees and file | 85% | list, filters, 8-tab file, complete-files table for manager / start date / pay (1.7.429), automatic number, transfers, masked numbers, export (no ID / bank numbers), import from Excel / CSV with every row checked | photo upload, bulk edit |
+| Employees and file | 90% | list, filters, one-page file (1.7.445), complete-files table for manager / start date / pay (1.7.429), automatic number, transfers, masked numbers, export (no ID / bank numbers), import from Excel / CSV with every row checked; the file now carries the person's whole working life in place — attendance 30 days, leave balances, requests, payslips, custody, cases, reviews and training (1.7.449), each from the function its own screen reads and only for whoever may open that screen | photo upload, bulk edit, the file's parts are not paged (last 3 payslips, last 10 attendance days) |
 | Life cycle | 85% | ten states, allowed steps only, reasons, log and audit; hire from recruitment creates "new"; offboarding close sets resigned / terminated | — |
 | Organisation | 75% | department tree, positions, managers, team chart from direct managers (1.7.433) | drag to reassign |
 | Recruitment | 65% | jobs, candidates, six-stage board, interview needs a time, reasons for reject / withdraw, notes, hire from offer only (file as new), job closes when filled offer letter printed from a template (1.7.433) | careers page, CV upload |
@@ -102,7 +105,9 @@ production readiness. "Later" items are listed so nothing is claimed that does n
 - Attendance (database, rolled back): morning shift 9 to 5 with an hour's break, in 9:25 out 18:40: late 25, overtime 75. Night shift 22:00 to 06:00: the 06:05 out counts for the night's day, not the next (first run showed the mistake, fixed with the neighbour-day window). An unpunched break is taken off. A duplicate punch, a manual punch without a reason, and a punch on an approved day are refused.
 - Leave and approvals (database, rolled back): 10 Saudi leave types created once (a second press adds none); a request without balance refused; the year's grant once (42 lines, then 0); a 3-day request pending; an overlapping one refused; reject without reason refused; approval (manager step skipped: no manager with an account) leaves 21 to 18; cancel brings 21 back; an advance stops at the HR step.
 - Page: `tools/test-hrms.js` (stand-in server): tiles, list, the file's tabs, a save sends the whole record (nothing
-  cleared), allowed steps only, no pay tab without pay, the tree.
+  cleared), allowed steps only, no pay tab without pay, the tree; the file's second half (1.7.449) draws attendance,
+  balances, requests, payslips, custody, cases, reviews and training from the same functions their screens use, shows
+  only the person's own rows, and hides payslips from whoever may not see pay.
 - Payroll (database, rolled back): basic 6000 + housing 1500 + transport 500, one approved absence day 200, 4 h overtime 150, advance 1000 in 3 (333.33, 333.33, 333.34), approved bonus 300 → net 7916.67; a pending item stays out; the same person is not paid in a branch run and an establishment run; an approved run cannot be recomputed; paid settles the installment.
 - Assets, cases, offboarding (database, rolled back): an asset cannot be given twice; a damaged return needs a note and goes to repair; offboarding refuses approval before custody, advances and settlement; resignation after 7.01 years on 8000 → 24,044.94 (two thirds); close sets resigned; a money penalty is refused before the reply or an investigation and then goes to payroll as pending; a warning cannot carry money.
 - Recruitment, performance, training (database, rolled back): skipping to offer refused; an interview without a time refused; hire before offer refused; hire creates a new employee in the job's branch and closes the job; a cycle without criteria cannot open; opening created 8 reviews; partial or out-of-range scores refused; a person cannot rate himself; completion sets expiry 12 months on and adds the skill at level 2.

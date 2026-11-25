@@ -1,0 +1,23 @@
+id: no-external-script
+language: Html
+severity: error
+message: Do not load a remote script into an app page; the pages run offline and ship self-contained.
+note: |
+  `app/index.html` is one self-contained sheet and references no remote
+  asset, so the desktop app opens it from disk with no network. A
+  `<script src="https://...">` adds a runtime dependency on the internet and
+  a third party's code inside the page. Vendor the file instead, as
+  `app/vendor/` already does.
+rule:
+  kind: attribute_value
+  regex: '^(https?:)?//'
+  inside:
+    kind: attribute
+    stopBy: end
+    has:
+      kind: attribute_name
+      stopBy: end
+      regex: '^src$'
+    inside:
+      kind: script_element
+      stopBy: end

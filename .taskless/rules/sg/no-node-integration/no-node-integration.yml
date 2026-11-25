@@ -1,0 +1,20 @@
+id: no-node-integration
+language: JavaScript
+severity: error
+message: Do not enable nodeIntegration in a BrowserWindow; renderer privileges stay behind preload.js.
+note: |
+  Every window in main.js opens with
+  `preload: path.join(__dirname, 'preload.js')`, `contextIsolation: true`,
+  `sandbox: true` and `nodeIntegration: false`, and the page reaches the
+  desktop through the `BR` bridge that preload.js exposes. Turning
+  `nodeIntegration` on hands `require` to page code and bypasses that bridge.
+rule:
+  kind: pair
+  all:
+    - has:
+        field: key
+        kind: property_identifier
+        regex: '^nodeIntegration$'
+    - has:
+        field: value
+        kind: "true"

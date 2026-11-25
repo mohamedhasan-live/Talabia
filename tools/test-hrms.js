@@ -293,4 +293,39 @@ runReal(async (ev) => {
   check('reports: the chosen report and period are asked of the server and drawn', z.rep === '4' && z.repArgs === 'headcount|true|true', J(z));
   check('audit: actions show by name', z.audit, J(z));
   check('import: every row is checked (existing name, unknown branch, duplicate in file, empty rows skipped); only the clean rows are created, as new', J(z.imp) === J(['ok','موجود بنفس الاسم','فرع غير معروف','مكرر في الملف']) && J(z.ups) === J(['خالد|new']), J(z));
+  // 1.7.449: the file's second half — attendance, balances, requests, payslips, custody, cases, reviews, training
+  const ff = JSON.parse(await ev(`(async function(){ var keep=hrmRpc; var acc0=S.cloud&&S.cloud.access;
+    var e1={id:"e1",est_id:"est-main",branch:"كانوليه النرجس",full_name:"أحمد علي",employee_no:"E1001",job_title:"كاشير",status:"active",hire_date:"2025-03-01"};
+    var att={days:[{employee_id:"e1",work_date:ymd(today()),state:"late",scheduled_min:420,worked_min:495,late_min:25,overtime_min:75,first_in:new Date().toISOString(),last_out:new Date().toISOString(),approved:true},{employee_id:"e2",work_date:ymd(today()),state:"absent",approved:false}],schedules:[],punches:[]};
+    hrmRpc=function(fn,a){ var R={
+      platform_hr_file:{employee:e1,pay:null,contracts:[],assignments:[],status_log:[],documents:[],reports:[]},
+      platform_hr_attendance:att,
+      platform_hr_leave_types:[{id:"t1",name:"سنوية",uses_balance:true}],
+      platform_hr_balances:[{employee_id:"e1",type_id:"t1",opening:21,adjust:0,taken:3,balance:18},{employee_id:"e2",type_id:"t1",balance:5}],
+      platform_hr_requests:[{id:"r1",no:7,kind:"leave",employee_id:"e1",employee:"أحمد علي",status:"approved",steps:[],payload:{type_name:"سنوية",from:"2026-12-01",to:"2026-12-03",days:3},submitted_at:"2026-11-22T08:00:00Z"},{id:"r2",no:8,kind:"advance",employee_id:"e2",status:"pending",steps:[],payload:{amount:500}}],
+      platform_hr_payroll_runs:[{id:"run1",period:"2026-10",status:"approved"},{id:"run2",period:"2026-09",status:"draft"}],
+      platform_hr_payroll_lines:{run:{},lines:[{employee_id:"e1",earnings:5500,deductions:100,net:5400},{employee_id:"e2",earnings:1,deductions:0,net:1}]},
+      platform_hr_assets:[{id:"a1",name:"آيفون",code:"PH-1",status:"assigned",holder:{employee_id:"e1",given_on:"2026-01-05"},history:[]}],
+      platform_hr_cases:[{id:"c1",no:3,employee_id:"e1",kind:"violation",title:"التأخر المتكرر",status:"decided",decision:"إنذار كتابي",occurred_on:"2026-10-01"},{id:"c2",no:4,employee_id:"e2",kind:"reward",title:"أخرى",status:"open"}],
+      platform_hr_cycles:[{id:"y1",name:"نصف سنوي",status:"closed",period_from:"2026-01-01",period_to:"2026-06-30"}],
+      platform_hr_reviews:{cycle:{},reviews:[{employee_id:"e1",status:"acknowledged",score:4.2},{employee_id:"e2",status:"pending"}]},
+      platform_hr_trainings:[{id:"tr1",title:"سلامة الغذاء",provider:"داخلي",enrolled:[{employee_id:"e1",status:"completed",score:90,completed_on:"2026-05-01",expires_on:"2027-05-01"}]}]}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
+    HRM.file={}; HRM.emp="e1"; HRFB.att={}; HRQ.list={}; HRQ.types=null; HRQ.bal=null; HRP.runs=null; HRP.lines={}; HRX.assets=null; HRX.cases=null; HRT.cycles=null; HRT.revs={}; HRT.trains=null;
+    var out={}; S.tab="hremps"; render(); await __w(900);
+    out.jump=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump });
+    var txt=function(id){ return (document.getElementById(id)||{}).textContent||"" };
+    out.att=document.querySelectorAll("#view #hrS_att .hrT tbody tr").length===1&&/متأخر/.test(txt("hrS_att"));
+    out.leave=/سنوية/.test(txt("hrS_leave"))&&/18/.test(txt("hrS_leave"));
+    out.req=document.querySelectorAll("#view #hrS_requests tbody tr").length===1&&/إجازة/.test(txt("hrS_requests"));
+    out.pay=/2026-10/.test(txt("hrS_payslips"))&&/5,400/.test(txt("hrS_payslips"));
+    out.cust=/آيفون/.test(txt("hrS_custody"));
+    out.case=document.querySelectorAll("#view #hrS_cases tbody tr").length===1&&/إنذار كتابي/.test(txt("hrS_cases"));
+    out.rev=/4.2/.test(txt("hrS_reviews"));
+    out.train=/سلامة الغذاء/.test(txt("hrS_train"));
+    var adm0=amAdmin; amAdmin=function(){ return false }; S.cloud.access={perms:{"hr.view":true,"hr.att.view":true}}; HRM.file={}; render(); await __w(500);
+    out.noPay=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump }).indexOf("payslips")<0&&!document.getElementById("hrS_payslips");
+    amAdmin=adm0; S.cloud.access=acc0; hrmRpc=keep; HRM.file={}; HRM.emp=null; return JSON.stringify(out) })()`));
+  check('the file carries the person\'s whole working life: attendance, balances, requests, payslips, custody, cases, reviews, training — in that order', J(ff.jump) === J(['personal','official','job','att','leave','requests','payslips','custody','cases','reviews','train','contracts','docs','history']), J(ff.jump));
+  check('each part shows only his own rows, from the same function its screen reads', ff.att && ff.leave && ff.req && ff.pay && ff.cust && ff.case && ff.rev && ff.train, J(ff));
+  check('payslips are not offered to whoever may not see pay', ff.noPay, J(ff));
 });

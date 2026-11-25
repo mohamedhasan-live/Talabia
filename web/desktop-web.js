@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var CFG = {"version":"1.7.448","notes":"مصدر مركزي للأشخاص والهيكل الإداري: أدوار وظيفية وارتباطات فروع وإشراف تلقائي/يدوي وصلاحيات، مع إصلاحات ترحيل قاعدة البيانات","cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
+  var CFG = {"version":"1.7.450","notes":"الموارد البشرية تعمل في نسخة المتصفح: شاشات HRMS تقرأ وتكتب عبر دوال السيرفر بنفس صلاحيات الحساب، مع بقاء صفحة المستندات القديمة على الديسكتوب","cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
   var ROOT = '/talabia';
 
   /* ---------- the browser's file system: every file in memory, each change saved to IndexedDB a moment later ---------- */
@@ -1133,7 +1133,8 @@ function makeCloud({ url, key, ws, brands, fetchImpl, onUpdate, log, auth, timeo
   /** The admin's user-management calls. The database checks the caller is an admin. */
   async function rpc(fn, args) {
     if (!enabled) return { ok: false, error: 'السحاب غير مفعّل' };
-    if (!/^talabia_(admin_[a-z_]+|structure_set|people_[a-z_]+|roles_[a-z_]+|org_[a-z_]+)$/.test(fn)) return { ok: false, error: 'bad call' };
+    // 1.7.450 (owner): the same call path serves the HR screens in the browser (platform_*), as the signed-in account
+    if (!/^(talabia_(admin_[a-z_]+|structure_set|people_[a-z_]+|roles_[a-z_]+|org_[a-z_]+)|platform_[a-z_]{2,40})$/.test(fn)) return { ok: false, error: 'bad call' };
     if (auth) { bearer = await auth.token(); if (!bearer) return { ok: false, error: 'سجّل الدخول أوّلاً' }; }
     try { return { ok: true, data: await call('POST', '', args || {}, undefined, 'rpc/' + fn) }; }
     catch (e) { return { ok: false, error: e.message }; }
@@ -2543,6 +2544,14 @@ module.exports = { makeAi, MODEL, SYSTEM, PROVIDERS, DEFAULT_ORDER, AI_ERRORS, r
     admin: wrap(function (op, o) {
       if (!mayAdmin(op)) return NOT_ADMIN; var d = ADMIN_OPS[op]; if (!d) return { ok: false, error: 'bad op' };
       return cloud.rpc(d[0], d[1](o || {})).then(function (r) { if (r.ok && !/^(users|roles|activity)$/.test(op)) cloud.soon(500); return r; });
+    }),
+    /* 1.7.450 (owner): the HR screens' server functions (platform_*), as the signed-in account — the database checks
+       every permission and scope itself, exactly as it does for the desktop app. */
+    moduleRpc: wrap(function (fn, args) {
+      if (!/^platform_[a-z_]{2,40}$/.test(String(fn || ''))) return { ok: false, code: 'invalid' };
+      return cloud.rpc(fn, args || {}).then(function (r) {
+        return r && r.ok ? r.data : { ok: false, code: 'server', message: String(r && r.error || '') };
+      });
     }),
     logActivity: wrap(function (items) { return cloud.log(items); }),
     cloudSync: wrap(function () { return cloud.sync(); }),

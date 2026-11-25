@@ -1,0 +1,12 @@
+id: no-localstorage-clear
+language: JavaScript
+severity: error
+message: Do not call localStorage.clear(); it wipes every saved screen setting at once.
+note: |
+  A branch's record lives in its own folder on disk
+  (`%APPDATA%\daftar\branches\<id>\daftar.json`), and the page only keeps
+  view state in localStorage. Clearing the whole store drops that state for
+  every screen at once. Remove the one key you mean, with `removeItem`.
+rule:
+  kind: call_expression
+  regex: '^(window\.)?localStorage\.clear\(\)$'
