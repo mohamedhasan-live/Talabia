@@ -87,7 +87,7 @@ async function waitFor(c, expr, label, ms = 25000) {
   await c.ev('try{localStorage.setItem("talabia.nativeConfirm","1")}catch(e){} 1');   // checks answer the system box
   await signIn('owner@shop.sa', 'S3cure-pass');
   await waitFor(c, 'S.cloud && S.cloud.status==="ok" && document.getElementById("gate").hidden', 'the owner to be in');
-  check('the owner sees every screen', await c.ev('Array.prototype.every.call(document.querySelectorAll("#tabs button[data-tab]:not(#tabBranches):not(#tabAdmin):not([data-tab=count]):not([data-tab=recipes])"),function(b){return !b.hidden})'));
+  check('the owner sees every screen (لوحة المتابعة of the expiry tracker shows once it has records: 1.7.382)', await c.ev('Array.prototype.every.call(document.querySelectorAll("#tabs button[data-tab]:not(#tabBranches):not(#tabAdmin):not([data-tab=count]):not([data-tab=recipes]):not([data-tab=expalerts])"),function(b){return !b.hidden})'));
   check('…but جرد المخزون stays hidden while its switch is off (1.7.109)', await c.ev('S.cfg.stockCountOn!==true && (!document.querySelector("#tabs button[data-tab=count]") || document.querySelector("#tabs button[data-tab=count]").hidden)'));
 
   console.log('--- the task screen: the task manager\'s own page, in Talabia\'s look ---');

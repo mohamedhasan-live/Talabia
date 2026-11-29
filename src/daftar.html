@@ -2841,9 +2841,14 @@ table.fitT .fitHide{display:none!important}
 /* 1.7.469: الأشخاص والحسابات */
 .cpPAHead{display:flex;align-items:center;gap:12px;margin:12px 0}
 .cpPAHead input{flex:0 1 360px}
+/* 1.7.489 (owner: "the columns are not even, not over their content"): fixed widths, every cell starting under its title */
 .cpPT{width:100%;border-collapse:collapse;font-size:13.5px}
-.cpPT th{padding:9px 12px;text-align:start;font-size:12px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--line);white-space:nowrap}
-.cpPT td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.cpPT col.cpCN{width:19%}.cpPT col.cpCR{width:17%}.cpPT col.cpCM{width:12%}.cpPT col.cpCA{width:31%}.cpPT col.cpCL{width:12%}.cpPT col.cpCX{width:9%}
+.cpPT th,.cpPT td{text-align:start!important}
+.cpPT th{padding:10px 14px;font-size:12px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--line);white-space:nowrap}
+.cpPT td{height:58px;padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.cpPT td:last-child{text-align:end!important}
+.cpPT td .hint{margin-top:2px;font-size:12px}
 .cpPT tbody tr:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}
 .cpPT td b{font-weight:700}
 .cpAcc{display:inline-flex;align-items:center;gap:8px}
@@ -4451,9 +4456,7 @@ var SB_FOLD=false;
    section only; the shared services (tasks, notifications, files, the log, the assistant, search) serve every section. */
 var MODULES=[
   {k:"home", t:"الرئيسية",         ic:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',                                          screens:["home"]},   /* 1.7.312 (owner): the home page, first */
-  {k:"ops",  t:"التشغيل",          ic:'<path d="M3 7h18M3 12h18M3 17h12"/><circle cx="19" cy="17" r="2"/>',                                   screens:["opshome","order","entry","count","store","schedule"]}   /* 1.7.388 (owner): the section opens on its own home */,
-  {k:"moves", t:"التحويلات",       ic:'<path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/>',                                                       screens:["transfers"]},   /* 1.7.372 (owner): a section of its own */
-  {k:"cat",  t:"الأصناف والمكونات",  ic:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',                   screens:["items"]},
+  {k:"ops",  t:"التشغيل",          ic:'<path d="M3 7h18M3 12h18M3 17h12"/><circle cx="19" cy="17" r="2"/>',                                   screens:["opshome","order","entry","count","store","transfers","schedule","items"]}   /* 1.7.489 (owner): التحويلات and الأصناف والمكونات inside التشغيل */   /* 1.7.388 (owner): the section opens on its own home */,
   {k:"pulse", t:"نبض السوق",       ic:'<path d="M3 12h4l3-8 4 16 3-8h4"/>', screens:["pulse","calendar"]},   /* 1.7.396 (owner): what moves demand from outside, with the calendar */
   {k:"an",   t:"التحليل",          ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',                                                    screens:["stats"]},
   {k:"qa",   t:"صلاحية المنتجات",           ic:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',          screens:["expalerts","expiry"]},
@@ -7934,7 +7937,7 @@ function renderAdminHome(){
     var live = (s==="orgdocs" && typeof orgDocsUrgentCount==="function") ? (function(){ var n=orgDocsUrgentCount(); return n?(n+" "+(n===1?"ترخيص يحتاج متابعة":"تراخيص تحتاج متابعة")):"" })() : "";
     return '<button type="button" class="admCard" data-adm="'+s+'"><span class="admIc">'+(ic?ic.outerHTML:'')+'</span><span class="admT"><b>'+esc(x[1]||(b?b.textContent.trim():s))+'</b><small>'+esc(x[2]||SCREEN_DESC[s]||"")+'</small>'+(live?'<span class="opsLive" style="color:var(--crit)">'+esc(live)+'</span>':'')+'</span></button>' }).join("")+'</div>' }
 /* 1.7.388 (owner: التشغيل did not open on a home of its own): the section's home, a card per screen with one live line each */
-var OPS_SCREENS=["order","entry","count","store","schedule"];
+var OPS_SCREENS=["order","entry","count","store","transfers","schedule","items"];
 function opsLive(s){ try{
   var td=today(), dw=function(d){ return DOW_AR[d.getDay()]+" "+fmtDate(d) };
   if(s==="order"){ var d=isOrderDay(td)?td:nextOrderDay(td); return (ymd(d)===ymd(td)?"طلبية اليوم":"الطلبية القادمة")+": "+dw(d)+" · "+orderedProducts(d).length+" صنف" }
@@ -7942,6 +7945,8 @@ function opsLive(s){ try{
   if(s==="count"){ var cs=Object.keys(S.counts||{}).sort(); return cs.length?"آخر جرد: "+dw(parseYmd(cs[cs.length-1])):"لا جرد مسجّل بعد" }
   if(s==="store"){ var n=stSites().length; return n?n+" "+(n===1?"موقع":"مواقع")+" للبراند":"لا مستودع ولا مطبخ بعد" }
   if(s==="schedule"){ var od=(S.cfg.orderDays||[]).slice().sort(function(a,b){ return ((a-WEEK_START+7)%7)-((b-WEEK_START+7)%7) }); return od.length?"أيام الطلب: "+od.map(function(x){ return DOW_AR[x] }).join("، "):"لا أيام طلب محددة" }
+  if(s==="items"){ var na=activeProducts().length; return na?na+" "+(na===1?"صنف نشط":na===2?"صنفان نشطان":na<=10?"أصناف نشطة":"صنفاً نشطاً"):"لا أصناف بعد" }   /* 1.7.489: the two screens that joined التشغيل */
+  if(s==="transfers"){ if(!EXP.recs||typeof stIncoming!=="function"){ if(typeof expProbe==="function") expProbe(); return "التحويلات بين الفروع والمستودعات" } var ni=stIncoming({t:"branch",id:S.branchId}).length; return ni?ni+" تحويل في الطريق إلى الفرع":"لا تحويل في الطريق إلى الفرع" }
   if(s==="calendar"){ for(var i=0;i<45;i++){ var e=eventsOn(addDays(td,i),S.events||[])[0]; if(e) return (i===0?"اليوم":i===1?"غداً":"بعد "+i+" يوم")+": "+(e.name||e.title||e.label||"مناسبة") } return "لا مناسبة في الأيام القادمة" }
 }catch(x){} return "" }
 /* ---------- نبض السوق (1.7.396, owner): what moves demand from outside the shop, each with its effect measured from
@@ -8126,7 +8131,9 @@ function hrmCan(){ return !!(S.desktop&&accountsOn()&&(amAdmin()||canP("hr.view"
 function hrmP(p){ return amAdmin()||canP(p) }
 function hrmRpc(fn,args){ return Promise.resolve(window.desktop.moduleRpc(fn,Object.assign({p_token:null},args||{}))).then(function(r){ return r||{ok:false} },function(){ return {ok:false, code:"network", message:"تعذّر الاتصال"} }) }
 function hrmLoad(key,fn,args,keep){ if(HRM.busy[key]||HRM.err[key]) return; HRM.busy[key]=1; delete HRM.err[key];
-  hrmRpc(fn,args).then(function(r){ HRM.busy[key]=0; if(r&&r.ok){ keep(r.data) } else { HRM.err[key]=(r&&(r.message||r.code))||"تعذّر التحميل" } if(/^(hr(home|dash|emps|org|att|sched|leave|req|set|pay|assets|cases|off|recruit|perf|train|me|team|alerts|reports|audit|fill|contracts|docs|chart)|orgdocs|branches|adminhome|home)$/.test(S.tab)) render() }) }
+  hrmRpc(fn,args).then(function(r){ HRM.busy[key]=0; if(r&&r.ok){ keep(r.data) } else { HRM.err[key]=(r&&(r.message||r.code))||"تعذّر التحميل" } if(/^(hr(home|dash|emps|org|att|sched|leave|req|set|pay|assets|cases|off|recruit|perf|train|me|team|alerts|reports|audit|fill|contracts|docs|chart)|orgdocs|branches|adminhome|home)$/.test(S.tab)&&!fwOpen()) render() }) }
+/** a page form is open in a window (a redraw now would close it) */
+function fwOpen(){ var m=document.getElementById("alModal"); return !!(m&&m.dataset.fw) }
 var _hrbEmps0=null;
 function hrmMsg(r){ return r&&r.message?r.message:r&&r.code==="forbidden"?"ليست لديك صلاحية":r&&r.code==="duplicate"?"موجود بالفعل":"تعذّر الحفظ" }
 function hrmEmps(){ if(!HRM.emps) hrmLoad("emps","platform_hr_list",{p_est:null,p_include_archived:true},function(d){ HRM.emps=d||[] }); return HRM.emps }
@@ -9350,13 +9357,58 @@ function hrcmpBrandOf(branch, rawBrand){
   try{ return typeof expBrand==="function"?expBrand(branch||""):"" }catch(e){ return "" }
 }
 function hrcmpBrandLabel(bk){ if(!bk) return "-"; try{ return brandWord(bk)||bk }catch(e){ return bk } }
+function hrcmpEstNorm(eid){ return (!eid||eid==="main")?"est-main":String(eid) }
 function hrcmpEstLabel(eid){
-  if(!eid) return "المنشأة الرئيسية";
+  var ne = hrcmpEstNorm(eid);
   try{
-    var o=(orgList()||[]).filter(function(x){ return x.id===eid||(eid==="est-main"&&x.id==="main") })[0];
+    var o=(orgList()||[]).filter(function(x){ return hrcmpEstNorm(x.id)===ne })[0];
     if(o&&o.name) return o.name;
   }catch(e){}
-  return eid==="est-main"?"المنشأة الرئيسية":eid;
+  return ne==="est-main"?"المنشأة الرئيسية":ne;
+}
+function hrcmpAllEsts(rows){
+  var out=[];
+  try{ (orgList()||[]).forEach(function(o){ var k=hrcmpEstNorm(o.id); if(out.indexOf(k)<0) out.push(k) }) }catch(e){}
+  (rows||[]).forEach(function(r){ if(r.est_id){ var k=hrcmpEstNorm(r.est_id); if(out.indexOf(k)<0) out.push(k) } });
+  if(!out.length) out.push("est-main");
+  return out;
+}
+function hrcmpAllBrands(rows, estFilter){
+  var out=[];
+  var add = function(k){ if(k && out.indexOf(k)<0) out.push(k) };
+  try{
+    (branchList()||[]).forEach(function(b){
+      if(estFilter && b.org && hrcmpEstNorm(b.org)!==estFilter) return;
+      add(b.brand);
+    });
+    (BRANDS||[]).forEach(function(b){
+      if(estFilter && b.org && hrcmpEstNorm(b.org)!==estFilter) return;
+      add(b.key);
+    });
+  }catch(e){}
+  (rows||[]).forEach(function(r){
+    if(estFilter && hrcmpEstNorm(r.est_id)!==estFilter) return;
+    add(r.brand_key);
+  });
+  return out;
+}
+function hrcmpAllBranches(rows, estFilter, brandFilter){
+  var out=[];
+  var add = function(n){ if(n && out.indexOf(n)<0) out.push(n) };
+  try{
+    (branchList()||[]).forEach(function(b){
+      if(estFilter && b.org && hrcmpEstNorm(b.org)!==estFilter) return;
+      if(brandFilter && b.brand!==brandFilter) return;
+      add(b.name);
+    });
+  }catch(e){}
+  (rows||[]).forEach(function(r){
+    if(estFilter && hrcmpEstNorm(r.est_id)!==estFilter) return;
+    if(brandFilter && r.brand_key!==brandFilter) return;
+    add(r.branch);
+  });
+  out.sort(function(a,b){ return String(a).localeCompare(String(b),"ar") });
+  return out;
 }
 function hrcmpAdvice(r){
   var dl=r.days_left;
@@ -9396,7 +9448,12 @@ function hrAlertsRows(includeOrg){
   (O.departments||[]).forEach(function(d){ deptById[d.id]=d.name });
 
   var rows = [], seenKeys = {};
+  var who={paper:function(){ return hrmP("hr.edit") },contract:function(){ return hrmP("hr.edit") },probation:function(){ return hrmP("hr.status")||hrmP("hr.edit") },
+    request:function(){ return amAdmin()||["hr.approve.branch","hr.approve.hr","hr.approve.finance","hr.approve.gm"].some(function(k){ return canP(k) }) },payroll:function(){ return hrmP("hr.pay.run")||hrmP("hr.pay.approve") },
+    training:function(){ return hrmP("hr.training") },attendance:function(){ return hrmP("hr.att.approve")||hrmP("hr.att.edit") }};
   var pushRow = function(r){
+    var wf=who[r.kind]; if(wf&&!wf()) return;
+    var same=[r.kind,r.employee_id||r.employee||"",r.what||"",r.date||""].join("|"); if(seenKeys["c:"+same]) return; seenKeys["c:"+same]=1;
     var e = r.employee_id ? (empById[r.employee_id]||{}) : {};
     var branch = r.branch || e.branch || "";
     var brand = hrcmpBrandOf(branch, r.brand_key || e.brand_key);
@@ -9516,29 +9573,24 @@ function renderHrAlerts(){
   var scoped = hrAlertsRows(HRAL.scope==="all");
   var all = scoped;
 
-  var ests=[], brands=[], depts=[], kinds=[];
-  scoped.forEach(function(r){
-    if(r.est_id && ests.indexOf(r.est_id)<0) ests.push(r.est_id);
-    if(r.brand_key && brands.indexOf(r.brand_key)<0) brands.push(r.brand_key);
-    if(r.department && depts.indexOf(r.department)<0) depts.push(r.department);
-    if(r.kind && kinds.indexOf(r.kind)<0) kinds.push(r.kind);
-  });
+  var ests = hrcmpAllEsts(scoped);
   if(HRAL.est && ests.indexOf(HRAL.est)<0) HRAL.est="";
+  var brands = hrcmpAllBrands(scoped, HRAL.est);
   if(HRAL.brand && brands.indexOf(HRAL.brand)<0) HRAL.brand="";
-  var branches=[];
-  scoped.forEach(function(r){
-    if(HRAL.est && r.est_id!==HRAL.est) return;
-    if(HRAL.brand && r.brand_key!==HRAL.brand) return;
-    if(r.branch && branches.indexOf(r.branch)<0) branches.push(r.branch);
-  });
-  branches.sort(); depts.sort();
+  var branches = hrcmpAllBranches(scoped, HRAL.est, HRAL.brand);
   if(HRAL.br && branches.indexOf(HRAL.br)<0) HRAL.br="";
+  var depts = [];
+  if(HRM.org && HRM.org.departments) HRM.org.departments.forEach(function(d){ if(d.name && depts.indexOf(d.name)<0) depts.push(d.name) });
+  scoped.forEach(function(r){ if(r.department && depts.indexOf(r.department)<0) depts.push(r.department) });
+  depts.sort(function(a,b){ return String(a).localeCompare(String(b),"ar") });
   if(HRAL.dept && depts.indexOf(HRAL.dept)<0) HRAL.dept="";
+  var kinds = (HRAL.scope==="all" ? ["paper","contract","orgdoc","probation","training","request","payroll","attendance"] : ["paper","contract","probation","training","request","payroll","attendance"]);
+  scoped.forEach(function(r){ if(r.kind && kinds.indexOf(r.kind)<0) kinds.push(r.kind) });
   if(HRAL.kind && kinds.indexOf(HRAL.kind)<0) HRAL.kind="";
 
   var q = normName(HRAL.q||"");
   var list = scoped.filter(function(r){
-    if(HRAL.est && r.est_id!==HRAL.est) return false;
+    if(HRAL.est && hrcmpEstNorm(r.est_id)!==HRAL.est) return false;
     if(HRAL.brand && r.brand_key!==HRAL.brand) return false;
     if(HRAL.br && r.branch!==HRAL.br) return false;
     if(HRAL.dept && r.department!==HRAL.dept) return false;
@@ -9569,14 +9621,15 @@ function renderHrAlerts(){
     return '<button type="button" class="alTile'+(HRAL.tile===t[0]?' on':'')+'" data-hralt="'+t[0]+'" style="--h:'+t[3]+'"><span class="alTileT"><i></i>'+t[1]+'</span><b class="num">'+cnt[t[0]]+'</b><small>'+t[2]+'</small></button>';
   }).join("")+'</div>';
 
-  var showEst = ests.length>1, showB = brands.length>1, showBr = branches.length>1, showDept = depts.length>0, showKind = kinds.length>1;
+  var showEst = ests.length>0, showB = brands.length>0, showBr = branches.length>0, showDept = depts.length>0, showKind = kinds.length>0;
   var fl = '<div class="alFilters2">'+
     (showEst?'<select id="hralEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
     (showB?'<select id="hralB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
     (showBr?'<select id="hralBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(HRAL.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
     (showDept?'<select id="hralDept" aria-label="القسم"><option value="">كل الأقسام</option>'+depts.map(function(d){ return '<option value="'+esc(d)+'"'+(HRAL.dept===d?' selected':'')+'>'+esc(d)+'</option>' }).join("")+'</select>':'')+
     (showKind?'<select id="hralKind" aria-label="النوع"><option value="">كل الأنواع</option>'+kinds.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.kind===k?' selected':'')+'>'+esc(HRV_AL[k]||k)+'</option>' }).join("")+'</select>':'')+
-    '<input id="hralQ" value="'+esc(HRAL.q)+'" placeholder="اسم الموظف أو المستند…" aria-label="بحث"></div>';
+    '<select id="hralSt" aria-label="تصفية الحالة"><option value="">كل الحالات</option>'+HRCMP_TILES.map(function(t){ return '<option value="'+t[0]+'"'+(HRAL.tile===t[0]?' selected':'')+'>'+t[1]+'</option>' }).join("")+'</select>'+
+    '<input id="hralQ" value="'+esc(HRAL.q)+'" placeholder="بحث باسم الموظف أو المستند…" aria-label="بحث"></div>';
 
   var hasF = !!(HRAL.est||HRAL.brand||HRAL.br||HRAL.dept||HRAL.kind||HRAL.q);
   var C = {}; HRAL_COLS.forEach(function(c){ C[c[0]] = hralColOn(c[0]) });
@@ -9741,26 +9794,20 @@ function renderOrgDocsBoard(embedded){
   var D = orgDocsList(), T = orgDocsTypes();
   if(!D) return hrmLoading("orgdocs");
   var all = orgDocsRows();
-  var ests=[], brands=[], types=[];
-  all.forEach(function(r){
-    if(r.est_id && ests.indexOf(r.est_id)<0) ests.push(r.est_id);
-    if(r.brand_key && brands.indexOf(r.brand_key)<0) brands.push(r.brand_key);
-    if(r.type_name && types.indexOf(r.type_name)<0) types.push(r.type_name);
-  });
+  var ests = hrcmpAllEsts(all);
   if(ORG_DOCS.est && ests.indexOf(ORG_DOCS.est)<0) ORG_DOCS.est="";
+  var brands = hrcmpAllBrands(all, ORG_DOCS.est);
   if(ORG_DOCS.brand && brands.indexOf(ORG_DOCS.brand)<0) ORG_DOCS.brand="";
-  var branches=[];
-  all.forEach(function(r){
-    if(ORG_DOCS.est && r.est_id!==ORG_DOCS.est) return;
-    if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return;
-    if(r.branch && branches.indexOf(r.branch)<0) branches.push(r.branch);
-  });
-  branches.sort(); types.sort();
+  var branches = hrcmpAllBranches(all, ORG_DOCS.est, ORG_DOCS.brand);
   if(ORG_DOCS.br && branches.indexOf(ORG_DOCS.br)<0) ORG_DOCS.br="";
+  var types = [];
+  (T||[]).forEach(function(t){ if(t.name && types.indexOf(t.name)<0) types.push(t.name) });
+  all.forEach(function(r){ if(r.type_name && types.indexOf(r.type_name)<0) types.push(r.type_name) });
+  types.sort(function(a,b){ return String(a).localeCompare(String(b),"ar") });
 
   var q = normName(ORG_DOCS.q||"");
   var list = all.filter(function(r){
-    if(ORG_DOCS.est && r.est_id!==ORG_DOCS.est) return false;
+    if(ORG_DOCS.est && hrcmpEstNorm(r.est_id)!==ORG_DOCS.est) return false;
     if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return false;
     if(ORG_DOCS.br && r.branch!==ORG_DOCS.br) return false;
     if(ORG_DOCS.level && r.owner_kind!==ORG_DOCS.level) return false;
@@ -9793,11 +9840,12 @@ function renderOrgDocsBoard(embedded){
   if(!embedded && typeof renderOrgCompleteness==="function") h += renderOrgCompleteness(all);
 
   var fl = '<div class="alFilters2">'+
-    (ests.length>1?'<select id="orgdEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
-    (brands.length>1?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
-    (branches.length>1?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
+    (ests.length?'<select id="orgdEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (brands.length?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (branches.length?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
     '<select id="orgdLvl" aria-label="المستوى"><option value="">كل المستويات</option><option value="establishment"'+(ORG_DOCS.level==="establishment"?' selected':'')+'>المنشأة</option><option value="brand"'+(ORG_DOCS.level==="brand"?' selected':'')+'>البراند</option><option value="branch"'+(ORG_DOCS.level==="branch"?' selected':'')+'>الفرع</option></select>'+
-    (types.length>1?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
+    (types.length?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
+    '<select id="orgdSt" aria-label="تصفية الحالة"><option value="">كل الحالات</option>'+HRCMP_TILES.map(function(t){ return '<option value="'+t[0]+'"'+(ORG_DOCS.tile===t[0]?' selected':'')+'>'+t[1]+'</option>' }).join("")+'</select>'+
     '<input id="orgdQ" value="'+esc(ORG_DOCS.q)+'" placeholder="بحث برقم أو اسم الترخيص…" aria-label="بحث"></div>';
 
   var hasF = !!(ORG_DOCS.est||ORG_DOCS.brand||ORG_DOCS.br||ORG_DOCS.level||ORG_DOCS.type||ORG_DOCS.q);
@@ -9850,21 +9898,18 @@ function renderOrgFilesArchive(){
   var docsWithFiles = allDocs.filter(function(r){ return r.has_file }).length;
   var docsNoFiles = allDocs.length - docsWithFiles;
 
-  var brands=[], types=[];
-  allFiles.forEach(function(x){
-    if(x.doc.brand_key && brands.indexOf(x.doc.brand_key)<0) brands.push(x.doc.brand_key);
-    if(x.doc.type_name && types.indexOf(x.doc.type_name)<0) types.push(x.doc.type_name);
-  });
-  var branches=[];
-  allFiles.forEach(function(x){
-    if(ORG_DOCS.brand && x.doc.brand_key!==ORG_DOCS.brand) return;
-    if(x.doc.branch && branches.indexOf(x.doc.branch)<0) branches.push(x.doc.branch);
-  });
-  branches.sort(); types.sort();
+  var ests = hrcmpAllEsts(allDocs);
+  var brands = hrcmpAllBrands(allDocs, ORG_DOCS.est);
+  var branches = hrcmpAllBranches(allDocs, ORG_DOCS.est, ORG_DOCS.brand);
+  var types = [];
+  (orgDocsTypes()||[]).forEach(function(t){ if(t.name && types.indexOf(t.name)<0) types.push(t.name) });
+  allFiles.forEach(function(x){ if(x.doc.type_name && types.indexOf(x.doc.type_name)<0) types.push(x.doc.type_name) });
+  types.sort(function(a,b){ return String(a).localeCompare(String(b),"ar") });
 
   var q = normName(ORG_DOCS.fileQ||"");
   var shown = allFiles.filter(function(x){
     var r = x.doc, f = x.file;
+    if(ORG_DOCS.est && hrcmpEstNorm(r.est_id)!==ORG_DOCS.est) return false;
     if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return false;
     if(ORG_DOCS.br && r.branch!==ORG_DOCS.br) return false;
     if(ORG_DOCS.level && r.owner_kind!==ORG_DOCS.level) return false;
@@ -9884,10 +9929,11 @@ function renderOrgFilesArchive(){
   '</div>';
 
   var fl = '<div class="alFilters2">'+
-    (brands.length>1?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
-    (branches.length>1?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
+    (ests.length?'<select id="orgdEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (brands.length?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (branches.length?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
     '<select id="orgdLvl" aria-label="المستوى"><option value="">كل المستويات</option><option value="establishment"'+(ORG_DOCS.level==="establishment"?' selected':'')+'>المنشأة</option><option value="brand"'+(ORG_DOCS.level==="brand"?' selected':'')+'>البراند</option><option value="branch"'+(ORG_DOCS.level==="branch"?' selected':'')+'>الفرع</option></select>'+
-    (types.length>1?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
+    (types.length?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
     '<input id="orgfQ" value="'+esc(ORG_DOCS.fileQ)+'" placeholder="بحث باسم الملف أو الترخيص…" aria-label="بحث"></div>';
 
   var rows = !shown.length
@@ -10236,11 +10282,12 @@ function hrcmpShowVersions(docId, title){
 document.addEventListener("change",function(e){
   var t=e.target; if(!t) return;
   if(S.tab==="hralerts"){
-    if(t.id==="hralEst"){ HRAL.est=t.value; HRAL.br=""; render(); return }
+    if(t.id==="hralEst"){ HRAL.est=t.value; HRAL.brand=""; HRAL.br=""; render(); return }
     if(t.id==="hralB"){ HRAL.brand=t.value; HRAL.br=""; render(); return }
     if(t.id==="hralBr"){ HRAL.br=t.value; render(); return }
     if(t.id==="hralDept"){ HRAL.dept=t.value; render(); return }
     if(t.id==="hralKind"){ HRAL.kind=t.value; render(); return }
+    if(t.id==="hralSt"){ HRAL.tile=t.value; render(); return }
     if(t.classList&&t.classList.contains("hralColT")){
       var o=hralCols(); o[t.dataset.k]=t.checked;
       try{ localStorage.setItem(HRAL.colsKey,JSON.stringify(o)) }catch(x){}
@@ -10248,11 +10295,12 @@ document.addEventListener("change",function(e){
     }
   }
   if(S.tab==="orgdocs"||(S.tab==="hralerts"&&HRAL.scope==="orgdocs")){
-    if(t.id==="orgdEst"){ ORG_DOCS.est=t.value; ORG_DOCS.br=""; render(); return }
+    if(t.id==="orgdEst"){ ORG_DOCS.est=t.value; ORG_DOCS.brand=""; ORG_DOCS.br=""; render(); return }
     if(t.id==="orgdB"){ ORG_DOCS.brand=t.value; ORG_DOCS.br=""; render(); return }
     if(t.id==="orgdBr"){ ORG_DOCS.br=t.value; render(); return }
     if(t.id==="orgdLvl"){ ORG_DOCS.level=t.value; render(); return }
     if(t.id==="orgdType"){ ORG_DOCS.type=t.value; render(); return }
+    if(t.id==="orgdSt"){ ORG_DOCS.tile=t.value; render(); return }
   }
   if(t.id==="orgdFLvl"||t.id==="orgdFBrand"){
     orgDocsFormSync();
@@ -28753,7 +28801,7 @@ function cpPeopleAccountsSection(){
     (canAdm("people.edit")?'<button class="btn" id="cpPersonNew">+ شخص</button>':'')+(canAdm("usr.add")?'<button class="btn primary" id="cpAdd">+ حساب دخول</button>':'')+'</div>';
   h+='<div class="cpPAHead"><input id="cpPQ" placeholder="ابحث بالاسم أو الجوال أو البريد" value="'+esc(CP.pQ||"")+'" autocomplete="off"><span class="hint">'+(canPp?'<b class="num">'+P.length+'</b> شخص · ':'')+(canU?'<b class="num">'+U.length+'</b> حساب':'')+(canPp&&noAcc?' · <b class="num">'+noAcc+'</b> بلا حساب':'')+'</span></div>';
   if(!L.length) return h+kEmpty(q?"لا أحد يطابق البحث":"لا أشخاص بعد",q?"جرّب اسماً آخر أو جزءاً من الرقم.":"أضف أول شخص، ثم أعطه حساب دخول لو سيستخدم KAYO.","");
-  h+='<div class="tablewrap"><table class="cpPT"><thead><tr><th>الاسم</th>'+(canPp?'<th>الدور الوظيفي والفرع</th><th>المدير</th>':'')+(canU?'<th>حساب الدخول</th><th>آخر دخول</th>':'')+'<th></th></tr></thead><tbody>'+L.map(function(r){
+  h+='<div class="tablewrap"><table class="cpPT"><colgroup><col class="cpCN">'+(canPp?'<col class="cpCR"><col class="cpCM">':'')+(canU?'<col class="cpCA"><col class="cpCL">':'')+'<col class="cpCX"></colgroup><thead><tr><th>الاسم</th>'+(canPp?'<th>الدور الوظيفي والفرع</th><th>المدير</th>':'')+(canU?'<th>حساب الدخول</th><th>آخر دخول</th>':'')+'<th></th></tr></thead><tbody>'+L.map(function(r){
       var x=r.p, u=r.u, l=x?cpPrimaryLink(x):null;
       var acc=!canU?'':u?'<td><span class="cpAcc"><span dir="ltr" class="cpAccE">'+esc(u.email||"")+'</span><span class="chip'+(u.owner?' a':'')+'">'+(u.owner?'المالك':esc(cpRoleName(u.role_id)))+'</span>'+(u.owner?'':u.active===false?'<span class="cp-state-off">○ موقوف</span>':'<span class="cp-state-on">● مفعّل</span>')+'</span></td><td>'+(u.last_sign_in?'<span class="num">'+esc(String(u.last_sign_in).slice(0,10))+'</span>':'<span class="muted">لم يدخل بعد</span>')+'</td>'
         :'<td><span class="muted">بلا حساب</span></td><td></td>';
@@ -29000,14 +29048,10 @@ function cpPersonEditor(p){
   var html='<div class="uForm uPerson">'+tabBar+'<section class="uSec uPane'+(cur==="data"?' on':'')+'" data-upane="data"><div class="uGrid3">'+
     f("الاسم",'<input id="cpPName" value="'+esc(p?p.full_name:"")+'">')+
     f("الاسم بالإنجليزية",'<input id="cpPNameEn" dir="auto" value="'+esc(p?p.full_name_en:"")+'">')+
-    f("الهاتف",'<input id="cpPPhone" dir="ltr" value="'+esc(p?p.phone:"")+'">')+
     f("البريد",'<input id="cpPEmail" type="email" dir="ltr" value="'+esc(p?p.email:"")+'">')+
-    f("رقم الهوية",'<input id="cpPNational" dir="ltr" value="'+esc(p?p.national_id:"")+'">')+
-    f("تاريخ التعيين",'<input id="cpPHire" type="date" value="'+esc(p?p.hire_date:"")+'">')+
-    f("نوع التعيين",'<select id="cpPEmpl">'+cpEmplOpt(p?p.employment_type:"full")+'</select>')+
-    f("الحالة",'<select id="cpPStatus">'+cpStatusOpt(p?p.status:"active")+'</select>')+
     ((CP.users||[]).length?f("حساب الدخول المرتبط",'<select id="cpPUser">'+cpAccountOpt(p?p.user_id:"",p?p.id:null)+'</select>'):'<span></span>')+
     f("ملاحظات",'<textarea id="cpPNotes" rows="2">'+esc(p?p.notes:"")+'</textarea>',"uSpan")+'</div>'+
+    ((function(){ var em=p&&p.id&&typeof hrmCan==="function"&&hrmCan()&&hrTA("hremps")?cpEmpOf(p):null; return '<p class="hint uHint">الهاتف والهوية والتعيين والحالة في ملف الموظف بالموارد البشرية.'+(em?' <button type="button" class="btn ghost" data-go-emp="'+esc(em.id)+'">افتح ملف الموظف</button>':'')+'</p>' })())+
     '<div class="uFoot"><button class="btn primary" id="cpPSave">'+(p&&p.id?'حفظ البيانات':'إضافة الشخص')+'</button><button class="btn ghost" id="cpPCancel">إلغاء</button>'+
     (p&&p.id?'<button class="btn ghost uDanger uPushEnd" id="cpPArchive">أرشفة الشخص</button>':'')+'</div></section>';
   if(p&&p.id){
@@ -29109,7 +29153,7 @@ function cpTreeHtml(){
 document.addEventListener("click",function(e){ var b=e.target&&e.target.closest?e.target.closest("[data-go-people]"):null; if(!b) return; CP.sec="people"; cpToSettings(); render(); window.scrollTo(0,0) });
 /* from a person to his employee file when he has one (matched by the account, then by the name) */
 function cpEmpOf(p){ var E=(typeof HRM!=="undefined"&&HRM.emps)||[]; return E.filter(function(e){ return e.status!=="archived"&&((p.user_id&&e.user_id===p.user_id)||normName(e.full_name)===normName(cpPName(p))) })[0]||null }
-document.addEventListener("click",function(e){ var b=e.target&&e.target.closest?e.target.closest("[data-go-emp]"):null; if(!b) return; HRM.emp=b.dataset.goEmp; HRM.ftab="over"; hrGo("hremps",{emp:b.dataset.goEmp}); window.scrollTo(0,0) });
+document.addEventListener("click",function(e){ var b=e.target&&e.target.closest?e.target.closest("[data-go-emp]"):null; if(!b) return; if(b.closest("#alModal")){ cpFormClosed(); alClose() } HRM.emp=b.dataset.goEmp; HRM.ftab="over"; hrGo("hremps",{emp:b.dataset.goEmp}); window.scrollTo(0,0) });
 function cpRuleWin(roleId){ var J=(cpJobRoles()||[]).filter(function(r){ return !r.deleted_at }), opt=function(sel,skip){ return J.filter(function(r){ return r.id!==skip }).map(function(r){ return '<option value="'+esc(r.id)+'"'+(r.id===sel?' selected':'')+'>'+esc(r.name)+'</option>' }).join("") };
   if(J.length<2){ toast("أضف دورين وظيفيين على الأقل، علشان تحدد مين يتبع مين"); return }
   alOpen("من يتبع من",'<form class="plForm" id="cpRuleF"><label class="fld"><span>الدور</span><select name="role">'+opt(roleId||"")+'</select></label><label class="fld"><span>يتبع</span><select name="mgr">'+opt("",roleId)+'</select></label>'+
@@ -29267,11 +29311,11 @@ document.addEventListener("click",function(e){
   if(t.id==="cpPCancel"){ cpFormClosed(); alClose(); return }
   if(t.id==="cpPSave"){
     if(!CP.person) return;
-    var val=function(id){var el=document.getElementById(id); return el?String(el.value||"").trim():""};
+    var val=function(id,key){var el=document.getElementById(id); return el?String(el.value||"").trim():String((key&&CP.person[key])||"").trim()};   /* 1.7.489: a field not on this window keeps its value */
     var nmP=val("cpPName"); if(!nmP){toast("اكتب اسم الشخص");return}
-    var person={id:CP.person.id||null, full_name:nmP, full_name_en:val("cpPNameEn"), phone:val("cpPPhone"),
-      email:val("cpPEmail"), national_id:val("cpPNational"), hire_date:val("cpPHire"), notes:val("cpPNotes"),
-      employment_type:val("cpPEmpl")||CP.person.employment_type||"full", status:val("cpPStatus")||CP.person.status||"active"};
+    var person={id:CP.person.id||null, full_name:nmP, full_name_en:val("cpPNameEn","full_name_en"), phone:val("cpPPhone","phone"),
+      email:val("cpPEmail","email"), national_id:val("cpPNational","national_id"), hire_date:val("cpPHire","hire_date"), notes:val("cpPNotes","notes"),
+      employment_type:val("cpPEmpl","employment_type")||"full", status:val("cpPStatus","status")||"active"};
     var usel=document.getElementById("cpPUser"); if(usel) person.user_id=usel.value||"";   /* "" = فكّ ربط الحساب */
     if(CP.person.access_role_id) person.access_role_id=CP.person.access_role_id;
     t.disabled=true;

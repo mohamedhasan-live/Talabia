@@ -164,6 +164,13 @@ runReal(async (ev, send) => {
   const errShown = await ev('!!document.querySelector("#view .hrRetry") && !document.querySelector("#view .hrSkel")');
   check('hralerts shows error & retry button instead of infinite skeleton loop', errShown);
 
+  // Test hralerts with 0 alerts still displays Est, Brand, Branch, Kind, Status & Search filters!
+  await ev('(function(){ delete HRM.err.alerts; HRV.alerts=[]; ORG_DOCS.list=[]; HRAL.scope="all"; S.tab="hralerts"; render(); return 1 })()');
+  await ev('__w(200)');
+  const emptyFiltersOk = await ev('!!document.getElementById("hralEst") && !!document.getElementById("hralB") && !!document.getElementById("hralBr") && !!document.getElementById("hralKind") && !!document.getElementById("hralSt") && !!document.getElementById("hralQ")');
+  check('hralerts keeps Est/Brand/Branch/Kind/Status/Search filters visible even with 0 alerts', emptyFiltersOk);
+  await shot('shot-hralerts-empty-filters.png');
+
   // 4) Check HR Home KPI reflects urgent alerts count
   await ev('(function(){ delete HRM.err.alerts; HRV.alerts=[{id:"a1",kind:"paper",date:ymd(addDays(today(),-1)),days_left:-1,status:"expired"},{id:"a2",kind:"contract",date:ymd(addDays(today(),5)),days_left:5,status:"active"},{id:"a3",kind:"paper",date:ymd(addDays(today(),20)),days_left:20,status:"active"},{id:"a4",kind:"probation",date:ymd(addDays(today(),10)),days_left:10,status:"active"}]; S.tab="hrhome"; render(); return 1 })()');
   await ev('__w(300)');

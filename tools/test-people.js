@@ -35,7 +35,7 @@ runReal(async (ev) => {
     /* the person editor and its save */
     document.querySelector('#view .cpPersonOpen[data-p="p2"]').click(); await __w(150); panel(); await __w(120);
     var nm=document.getElementById("cpPName"); out.editorOpen=!!nm;
-    if(nm){ nm.value="عامل النرجس محمد"; document.getElementById("cpPPhone").value="0500000000" }
+    if(nm){ nm.value="عامل النرجس محمد" } out.prevPhone=String(CP.person&&CP.person.phone||""); out.noHrFields=!document.getElementById("cpPPhone")&&!document.getElementById("cpPNational")&&!document.getElementById("cpPHire")&&!document.getElementById("cpPEmpl")&&!document.getElementById("cpPStatus");
     calls.length=0; var sv=document.getElementById("cpPSave"); if(sv) sv.click(); await __w(200);
     out.save=(calls.filter(function(c){return c[0]==="personSave"})[0]||[])[1];
     /* a new branch link for the same person */
@@ -67,7 +67,7 @@ runReal(async (ev) => {
   check('the people permissions are grantable through the same role editor', ['people.view', 'people.edit', 'people.link', 'people.supervise', 'org.view', 'org.edit'].every(k => r.permKeys.indexOf(k) >= 0), J(r.permKeys));
   check('the people list draws every person, with their direct manager', r.rows === 3 && /مدير الفرع/.test(r.firstManager), J(r));
   check('opening a person shows the editor filled from the same record', r.editorOpen === true, J(r));
-  check('saving sends the one person record (name, phone, no duplicate account fields)', r.save && r.save.person && r.save.person.id === 'p2' && r.save.person.full_name === 'عامل النرجس محمد' && r.save.person.phone === '0500000000', J(r.save));
+  check('saving sends the one person record: the new name, and the phone, ID, hiring and status kept as they were (1.7.489: those live in the HR file, not on this window)', r.save && r.save.person && r.save.person.id === 'p2' && r.save.person.full_name === 'عامل النرجس محمد' && r.save.person.phone === r.prevPhone && r.noHrFields, J([r.save, r.prevPhone, r.noHrFields]));
   check('a branch link sends the person, the branch and the job role of that branch', r.link && r.link.link && r.link.link.person_id === 'p2' && r.link.link.branch_id === 'b2' && r.link.link.role_id === 'job-cashier', J(r.link));
   check('supervision offers the other people, and sends manual, auto and clear', r.supOpts.indexOf('p1') >= 0 && J(r.sup) === J([['manual', 'p1', 'l2'], ['auto', null, 'l2'], ['clear', null, 'l2']]), J(r.sup));
   check('the management chain is drawn like the team chart: a report under its manager, and what needs review marked', r.nodes >= 2 && r.child === 'under' && r.review === true, J(r));

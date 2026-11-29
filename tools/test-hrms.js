@@ -145,14 +145,14 @@ runReal(async (ev) => {
     S.tab="hrme"; render(); await __w(400); out.cards=document.querySelectorAll("#view .hrvCard").length; out.bal=/18/.test(document.querySelector("#view .hrvCard").textContent);
     var pr=null, kpr=hrpPrint; hrpPrint=function(h){ pr=h }; document.querySelector("#view .hrvSlip").click(); await __w(50); hrpPrint=kpr; out.slip=!!pr&&/7,916\\.67/.test(pr);
     S.tab="hrteam"; render(); await __w(400); out.team=document.querySelectorAll("#view .hrT:not(.hrtWk) tbody tr").length; out.pending=/بانتظار قرارك \\(1\\)/.test(document.querySelector("#view").textContent);
-    S.tab="hralerts"; render(); await __w(400); out.first=(document.querySelector("#view .hrT tbody tr td:nth-child(5)")||{}).textContent;
+    HRAL.scope="all"; HRAL.tile=""; S.tab="hralerts"; render(); await __w(400); out.first=(document.querySelector("#view .hralT tbody tr")||{}).textContent;   /* 1.7.489: the alerts board */
     S.tab="hrreports"; HRV.rk="headcount"; render(); await __w(400); out.rep=(document.querySelector("#view .hrT tbody td:nth-child(4)")||{}).textContent; var rc=calls.filter(function(c){ return c[0]==="platform_hr_report" })[0]; out.repArgs=rc?rc[1].p_kind+"|"+!!rc[1].p_from+"|"+!!rc[1].p_to:"";
     S.tab="hraudit"; render(); await __w(400); out.audit=/اعتماد مسيرة/.test(document.querySelector("#view .hrT").textContent);
     HRM.emps=[{id:"e1",full_name:"أحمد علي",branch:"كانوليه النرجس",status:"active"}]; var P=hrvParse([["الاسم","الفرع","المسمى","تاريخ المباشرة"],["خالد","كانوليه النرجس","كاشير","2026-12-01"],["أحمد علي","كانوليه النرجس","",""],["سعيد","فرع مجهول","",""],["خالد","كانوليه النرجس","",""],["","","",""]]);
     out.imp=P.rows.map(function(r){ return r.errs.length?r.errs.join("+"):"ok" });
     HRV.imp=P; S.tab="hremps"; render(); await __w(200); hrvImportWin(); hrvPrev(); calls.length=0; document.getElementById("hrvDoImp").click(); await __w(400); out.ups=calls.filter(function(c){ return c[0]==="platform_hr_upsert" }).map(function(c){ return c[1].p_emp.full_name+"|"+c[1].p_emp.status });
     hrmRpc=function(fn,a){ if(fn==="platform_hr_insights") return Promise.resolve({ok:true,data:[{kind:"setup",seen:"7 موظف بلا مدير مباشر",why:"س",do:"حدد المدير",tab:"hremps"},{kind:"attendance",employee:"سارة",employee_id:"e2",seen:"تأخر 5 مرات",why:"نمط",do:"راجع الوردية",tab:"hratt"}]}); if(fn==="platform_hr_alerts") return Promise.resolve({ok:true,data:[]}); return keep(fn,a) };
-    hrvReset(); S.tab="hralerts"; render(); await __w(400); out.ins=document.querySelectorAll("#view .hrvInsI").length; out.insOpen=document.querySelectorAll("#view .hrvInsI [data-gotab]").length;
+    hrvReset(); HRAL.insOpen=true; S.tab="hralerts"; render(); await __w(400); out.ins=document.querySelectorAll("#view .hrvInsI").length; out.insOpen=document.querySelectorAll("#view .hrvInsI [data-gotab]").length;
     hrmRpc=keep; HRM.emps=null; return JSON.stringify(out) })()`));
   check('suggestions: each shows what was seen, why and what to do, with a link to the screen, and nothing is sent', z.ins === 2 && z.insOpen === 2, J(z));
   // 1.7.429: complete files in one table (stand-in server)
@@ -409,7 +409,7 @@ runReal(async (ev) => {
     /* the journey in the file of someone on probation */
     HRM.emp="e3"; HRM.file={}; HRM.ftab="history"; S.tab="hremps"; render(); await __w(400); out.stages=Array.prototype.map.call(document.querySelectorAll("#view .hrJrS"),function(s){ return s.querySelector(".hrJrH b").textContent+":"+(s.classList.contains("now")?"now":s.classList.contains("done")?"done":"later") }).join(",");
     /* alerts: a paper alert to whoever edits employees, once; payroll only to payroll */
-    amAdmin=function(){ return false }; S.cloud.access={perms:{"hr.view":true,"hr.edit":true}}; HRM.emp=null; S.tab="hralerts"; HRV.alerts=null; render(); await __w(300); out.alerts=document.querySelectorAll("#view .hrT tbody tr").length;
+    amAdmin=function(){ return false }; S.cloud.access={perms:{"hr.view":true,"hr.edit":true}}; HRM.emp=null; S.tab="hralerts"; HRAL.scope="all"; HRAL.tile=""; HRV.alerts=null; render(); await __w(300); var AR=Array.prototype.map.call(document.querySelectorAll("#view .hralT tbody tr.hralRow"),function(r){ return r.textContent }); out.alerts=AR.filter(function(x){ return /الإقامة تنتهي/.test(x) }).length+"|"+AR.filter(function(x){ return /مسيرة/.test(x) }).length;   /* the board also lists papers and contracts from the files: the check is on the server alerts */
     /* landing: an employee with only hr.self opening the HR front page lands on بوابتي */
     S.cloud.access={perms:{"hr.self":true}}; S.tab="hrhome"; render(); await __w(200); out.land=S.tab;
     amAdmin=adm0; S.cloud.access=acc0; hrmRpc=keep; HRM.emps=null; HRM.file={}; HRQ.list={}; HRV.alerts=null; S.tab="hrhome"; return JSON.stringify(out) })()`));
@@ -419,7 +419,7 @@ runReal(async (ev) => {
   check('one quick search finds an employee by his number, a screen by its name and a request by its number', ar.qEmp === 'emp|e1' && ar.qScr === 'hrsched' && ar.qReq === 'q2' && ar.kept, J(ar));
   check('one approvals box: a card per request, one press approves it, the ticked ones are approved together (one call each)', ar.cards === 2 && ar.one && ar.bulk === 'q1,q2', J(ar));
   check('the journey: hiring, probation now, then at work', /^التعيين:done,فترة التجربة:now,على رأس العمل:later/.test(ar.stages), J(ar));
-  check('alerts reach whoever acts on them, once: the paper alert once, no payroll alert for an account without payroll', ar.alerts === 1, J(ar));
+  check('alerts reach whoever acts on them, once: the paper alert once, no payroll alert for an account without payroll', ar.alerts === '1|0', J(ar));
   check('each account lands on its own screen: an employee opening the HR front page is on بوابتي', ar.land === 'hrme', J(ar));
   // PLAN.md stage 6: every role and every branch — where it lands, what its menu offers, and no page error anywhere
   console.log('  [time] before roles', new Date().toISOString());

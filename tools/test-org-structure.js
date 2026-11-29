@@ -41,5 +41,8 @@ runReal(async (ev, send) => {
   const ah = JSON.parse(await ev(`(async function(){ accountsOn=function(){ return true }; amAdmin=function(){ return true }; S.desktop=true; S.tab="adminhome"; render(); await __w(200);
     var c=document.querySelector('#view .admCard[data-adm="orgunits"]'), o={card:!!c&&/الهيكل التنظيمي/.test(c.textContent)}; if(c){ c.click(); await __w(300) } o.tab=S.tab; S.tab="home"; render(); return JSON.stringify(o) })()`));
   check('the الإدارة page shows a card for الهيكل التنظيمي, and a press opens it', ah.card && ah.tab === 'orgunits', JSON.stringify(ah));
-  check('الهيكل التنظيمي and مخطط الفريق sit in الإدارة after المنشأة والفروع, and not in الموارد البشرية', m.g1 === 'admin' && m.g2 === 'admin' && !m.inHr && !m.hrm && /branches,orgunits,hrorg,hrchart,admchain,admpeople,admroles,admlog,setup/.test(m.adm), JSON.stringify(m));
+  // 1.7.489 (owner edit 30): التحويلات and الأصناف والمكونات are screens of التشغيل, not sections of their own
+  const ops = JSON.parse(await ev(`(function(){ var o=MODULES.filter(function(x){ return x.k==="ops" })[0]; return JSON.stringify({s:o.screens.join(","),own:MODULES.some(function(x){ return x.k==="moves"||x.k==="cat" }),g1:NAV_GROUP.transfers,g2:NAV_GROUP.items}) })()`));
+  check('التحويلات and الأصناف والمكونات sit inside التشغيل', /store,transfers,schedule,items/.test(ops.s) && !ops.own && ops.g1 === 'ops' && ops.g2 === 'ops', JSON.stringify(ops));
+  check('الهيكل التنظيمي and مخطط الفريق sit in الإدارة after المنشأة والفروع, and not in الموارد البشرية', m.g1 === 'admin' && m.g2 === 'admin' && !m.inHr && !m.hrm && /branches,(orgdocs,)?orgunits,hrorg,hrchart,admchain,admpeople,admroles,admlog,setup/.test(m.adm), JSON.stringify(m));
 });
