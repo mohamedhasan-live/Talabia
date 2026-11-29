@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRXbuU9427olOs2nLV6VxxUzC63Fkth64OA9B+5ary4=' 'sha256-7fj4VCWuAbHd2tOBLnzthPpvBwhKvFG0vP5DbQRPMpU=' 'sha256-Ta79qS6ghuMJ/5TZcq0TmVGbZxJUpPc+Bm8pWQh38YQ=' 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src file:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRXbuU9427olOs2nLV6VxxUzC63Fkth64OA9B+5ary4=' 'sha256-7fj4VCWuAbHd2tOBLnzthPpvBwhKvFG0vP5DbQRPMpU=' 'sha256-NWi7z9xeCmu9wehlabYnoZlhjUKpi6Jw01ToKVWgmM0=' 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src file:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:light}
@@ -9305,7 +9305,7 @@ function renderHrTeam(){ if(!HRV.team) hrmLoad("team","platform_hr_team",{},func
     (T.length?T.map(function(e){ var sh=e.shift, td=e.today, tm=function(x){ return x?new Date(x).toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"}):"" }, warn=[];
       if(e.id_expiry&&e.id_expiry<=ymd(new Date(Date.now()+30*864e5))) warn.push("الهوية "+e.id_expiry); if(e.status==="probation"&&e.probation_end) warn.push("التجربة حتى "+e.probation_end);
       return '<tr><td><span class="hrbRowP">'+hrbAvatar(e.full_name,e.photo,"hrbAv hrbAvS")+'<span><b>'+esc(e.full_name)+'</b><div class="hint">'+esc(e.job_title||"")+'</div></span></span></td><td>'+esc(e.branch||HR_NOBR)+'</td>'+(HS?'<td class="num">'+(e.on_leave?'إجازة':sh?(sh.off?'راحة':tm(sh.start)+' ← '+tm(sh.end)):'-')+'</td>':'')+'<td>'+(td?esc(HRV_AT[td.state]||td.state)+(td.late?' <span class="hint">'+td.late+' د</span>':''):'<span class="hint">لم يسجل</span>')+'</td><td>'+hrbStars(e)+'</td>'+(HW?'<td class="hint">'+esc(warn.join("، "))+'</td>':'')+'</tr>' }).join(""):'')+'</tbody></table></div></div>' }
-var HRV_AL={paper:"وثيقة",contract:"عقد",probation:"تجربة",request:"طلب",payroll:"رواتب",training:"شهادة",attendance:"حضور"}, HRV_LV={high:["عاجل","#d9665f"],mid:["قريب","#e8873a"],low:["للمتابعة","#d2a62c"]};
+var HRV_AL={paper:"وثيقة",contract:"عقد",probation:"تجربة",request:"طلب",payroll:"رواتب",training:"شهادة",attendance:"حضور",orgdoc:"ترخيص منشأة"}, HRV_LV={high:["عاجل","#d9665f"],mid:["قريب","#e8873a"],low:["للمتابعة","#d2a62c"]};
 /* 1.7.428 (owner): مقترحات الموارد البشرية. Rules on the server say what they saw, why it matters and what a person might do; nothing changes by itself. */
 function hrvInsights(){ if(!HRV.ins) hrmLoad("ins","platform_hr_insights",{p_est:null},function(d){ HRV.ins=d||[] }); return HRV.ins }
 function hrvInsCard(){ var I=hrvInsights(); if(!I) return hrmLoading("ins");
@@ -9409,7 +9409,7 @@ function hrcmpAdvice(r){
 }
 
 /* Normalized & deduplicated HR alerts rows (works seamlessly with supabase-hrms-compliance.sql) */
-function hrAlertsRows(){
+function hrAlertsRows(includeOrg){
   var A = HRV.alerts || [];
   var E = HRM.emps || [];
   var O = HRM.org || {departments:[]};
@@ -9477,8 +9477,21 @@ function hrAlertsRows(){
     });
   }
 
-  if(HRAL.scope==="orgdocs" && orgDocsCan()){
-    return orgDocsRows().filter(function(r){ return r.bucket!=="ok" });
+  if(includeOrg && orgDocsCan()){
+    orgDocsRows().filter(function(r){ return r.bucket!=="ok" }).forEach(function(r){
+      var wh = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
+      rows.push({
+        id: "orgdoc:"+r.id, org_doc_id: r.id, doc_id: r.id, source: "orgdoc",
+        entity_scope: "orgdocs", kind: "orgdoc", owner_kind: r.owner_kind,
+        employee: (ORG_LVL[r.owner_kind]||"منشأة")+" — "+wh,
+        est_id: r.est_id||"est-main", brand_key: r.brand_key||"", branch: r.branch||"",
+        department: "", what: r.what, ref_no: r.ref_no||"", issuer: r.issuer||"",
+        start_date: r.issue_date||"", date: r.expiry_date||"",
+        days_left: r.days_left, alert_window: r.alert_window,
+        status: r.status_eff, bucket: r.bucket, version: r.version||1,
+        has_file: r.has_file, files: r.files||[]
+      });
+    });
   }
 
   var bOrd = { expired:0, critical:1, soon:2, renewing:3, watch:4, ok:5 };
@@ -9493,10 +9506,10 @@ function hrAlertsRows(){
 
 function hrmAlertsCount(){
   if(!HRV.alerts && hrmCan()){ hrmLoad("alerts","platform_hr_alerts",{p_est:null},function(d){ HRV.alerts=d||[] }); return 0 }
-  return hrAlertsRows().filter(function(r){ return r.bucket==="expired"||r.bucket==="critical"||r.bucket==="soon" }).length;
+  return hrAlertsRows(false).filter(function(r){ return r.bucket==="expired"||r.bucket==="critical"||r.bucket==="soon" }).length;
 }
 
-var HRAL_COLS = [["emp","الموظف",1],["kind","النوع",1],["what","العقد / المستند",1],["branch","الفرع والبراند",1],["dept","القسم",1],["ref","الرقم المرجعي",0],["start","البداية / الإصدار",0],["end","تاريخ الانتهاء",1],["bar","شريط المدة",1],["left","المتبقي",1],["st","الحالة",1],["acts","إجراء",1]];
+var HRAL_COLS = [["emp","الموظف / الجهة",1],["kind","النوع",1],["what","العقد / المستند",1],["branch","الفرع والبراند",1],["dept","القسم",1],["ref","الرقم المرجعي",0],["start","البداية / الإصدار",0],["end","تاريخ الانتهاء",1],["bar","شريط المدة",1],["left","المتبقي",1],["st","الحالة",1],["acts","إجراء",1]];
 function hralCols(){ var o={}; try{ o=JSON.parse(localStorage.getItem(HRAL.colsKey)||"{}")||{} }catch(e){} return o }
 function hralColOn(k){ var o=hralCols(); if(o[k]!=null) return o[k]!==false; var c=HRAL_COLS.filter(function(x){ return x[0]===k })[0]; return !c||c[2]!==0 }
 
@@ -9505,16 +9518,16 @@ function renderHrAlerts(){
   if(hrmCan()){ if(!HRM.emps) hrmEmps(); if(!HRM.org) hrmOrg(); if(!HRD.docs) hrdDocs(); if(!HRC.list) hrcList(); }
   if(orgDocsCan() && !ORG_DOCS.list) orgDocsList();
 
-  var h='<div class="section-head"><h2>لوحة متابعة التنبيهات والعقود والمستندات</h2><div class="note">متابعة فورية لعقود ومستندات الموظفين ضمن نطاقك وتسلسلك الإداري، مع فلترة حسب المنشأة والبراند والفرع والقسم.</div></div>';
+  var h='<div class="section-head"><h2>لوحة متابعة التنبيهات والعقود والمستندات</h2><div class="note">متابعة فورية لتنبيهات الموظفين والمنشآت والفروع ضمن نطاقك، مع فلترة حسب المنشأة والبراند والفرع والقسم.</div></div>';
   if(!HRV.alerts && HRAL.scope!=="orgdocs") return h+hrmLoading("alerts");
 
   var canOrg = orgDocsCan();
+  if(HRAL.scope!=="all" && HRAL.scope!=="employees" && (HRAL.scope!=="orgdocs" || !canOrg)) HRAL.scope = "all";
   var scopeTabs = [
     ["all","الكل"],
-    ["compliance","العقود والمستندات"],
-    ["ops","العمليات والتجربة"]
+    ["employees","الموظفين"]
   ];
-  if(canOrg) scopeTabs.push(["orgdocs","تراخيص المنشأة والفروع"]);
+  if(canOrg) scopeTabs.push(["orgdocs","المنشآت والفروع"]);
 
   h += '<div class="hrTabs" style="margin-bottom:12px">'+scopeTabs.map(function(x){
     return '<button type="button" class="hrTab'+(HRAL.scope===x[0]?' on':'')+'" data-hralsc="'+x[0]+'">'+x[1]+'</button>';
@@ -9522,12 +9535,8 @@ function renderHrAlerts(){
 
   if(HRAL.scope==="orgdocs") return h + renderOrgDocsBoard(true);
 
-  var all = hrAlertsRows();
-  var scoped = all.filter(function(r){
-    if(HRAL.scope==="compliance") return r.kind==="paper"||r.kind==="contract"||r.kind==="training";
-    if(HRAL.scope==="ops") return r.kind==="probation"||r.kind==="request"||r.kind==="payroll"||r.kind==="attendance";
-    return true;
-  });
+  var scoped = hrAlertsRows(HRAL.scope==="all");
+  var all = scoped;
 
   var ests=[], brands=[], depts=[], kinds=[];
   scoped.forEach(function(r){
@@ -9566,11 +9575,11 @@ function renderHrAlerts(){
   var cnt = { expired:0, critical:0, soon:0, watch:0, renewing:0, nofile:0 };
   list.forEach(function(r){
     if(r.bucket in cnt) cnt[r.bucket]++;
-    if(r.kind==="paper" && r.has_file===false) cnt.nofile++;
+    if((r.kind==="paper"||r.kind==="orgdoc") && r.has_file===false) cnt.nofile++;
   });
 
   var shown = HRAL.tile ? list.filter(function(r){
-    return HRAL.tile==="nofile" ? (r.kind==="paper" && r.has_file===false) : r.bucket===HRAL.tile;
+    return HRAL.tile==="nofile" ? ((r.kind==="paper"||r.kind==="orgdoc") && r.has_file===false) : r.bucket===HRAL.tile;
   }) : list;
 
   var urg = list.filter(function(r){ return r.bucket==="expired"||r.bucket==="critical" }), first = urg[0];
@@ -9604,18 +9613,18 @@ function renderHrAlerts(){
     '<button class="btn" type="button" id="hralExport">'+svgI('<path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 21h16"/>')+'تصدير</button></div></div>';
 
   HRAL.order = shown.slice(0,400).map(function(r){ return r.id });
-  var ed = hrmP("hr.edit");
+  var ed = hrmP("hr.edit"), edOrg = amAdmin()||canP("docs.edit");
   var body = !shown.length
     ? '<tr><td colspan="12" class="empty" style="padding:22px">'+(all.length?'لا نتائج مطابقة للفلتر المختار.':'لا توجد تنبيهات الآن ضمن نطاقك.')+'</td></tr>'
     : shown.slice(0,400).map(function(r){
         var col = HRCMP_COL[r.bucket] || "#8fae4a";
         var stName = HRCMP_LBL[r.bucket] || "متابعة";
         var canRenewCtr = ed && r.kind==="contract" && r.contract_id && r.status!=="renewing";
-        var canRenewDoc = ed && r.kind==="paper" && r.doc_id;
+        var canRenewDoc = (ed && r.kind==="paper" && r.doc_id) || (edOrg && r.kind==="orgdoc" && r.doc_id && r.date);
         return '<tr class="alRow hralRow" data-hralid="'+esc(r.id)+'" title="اضغط للتفاصيل والإجراءات" style="--edge:'+col+'">'+
           (C.emp?'<td><b>'+esc(r.employee||"-")+'</b></td>':'')+
           (C.kind?'<td><span class="chip">'+esc(HRV_AL[r.kind]||r.kind)+'</span></td>':'')+
-          (C.what?'<td><b>'+esc(r.what||"-")+'</b>'+(r.has_file===false&&r.kind==="paper"?' <span class="hint">· بلا مرفق</span>':'')+'</td>':'')+
+          (C.what?'<td><b>'+esc(r.what||"-")+'</b>'+(r.has_file===false&&(r.kind==="paper"||r.kind==="orgdoc")?' <span class="hint">· بلا مرفق</span>':'')+'</td>':'')+
           (C.branch?'<td>'+esc(r.branch||"-")+(r.brand_key?'<div class="hint">'+esc(hrcmpBrandLabel(r.brand_key))+'</div>':'')+'</td>':'')+
           (C.dept?'<td>'+esc(r.department||"-")+'</td>':'')+
           (C.ref?'<td class="num">'+esc(r.ref_no||"-")+'</td>':'')+
@@ -9633,7 +9642,7 @@ function renderHrAlerts(){
       }).join("");
 
   h += '<div class="card alCard">'+head+'<div class="tablewrap"><table class="expT alT hralT"><thead><tr>'+
-    th("emp","الموظف")+th("kind","النوع")+th("what","العقد / المستند")+th("branch","الفرع والبراند")+th("dept","القسم")+
+    th("emp",HRAL.scope==="all"?"الموظف / الجهة":"الموظف")+th("kind","النوع")+th("what","العقد / المستند")+th("branch","الفرع والبراند")+th("dept","القسم")+
     th("ref","الرقم المرجعي")+th("start","البداية / الإصدار")+th("end","الانتهاء")+th("bar","شريط المدة")+th("left","المتبقي")+th("st","الحالة")+th("acts","إجراء")+
     '</tr></thead><tbody>'+body+'</tbody></table></div></div>';
 
@@ -9642,7 +9651,7 @@ function renderHrAlerts(){
   return h;
 }
 
-function hralRowById(id){ return hrAlertsRows().filter(function(x){ return x.id===id })[0] }
+function hralRowById(id){ return hrAlertsRows(true).filter(function(x){ return x.id===id })[0] }
 function hralDetailHtml(r){
   var a = hrcmpAdvice(r), col = HRCMP_COL[r.bucket]||"#8fae4a", ids = HRAL.order||[], ix = ids.indexOf(r.id);
   var row = function(l,v){ return '<div class="adRow"><span>'+l+'</span><b>'+v+'</b></div>' };
@@ -9675,7 +9684,11 @@ function hralDetailHtml(r){
       (tskCan()?'<button type="button" class="btn hralAct" data-act="task" data-id="'+esc(r.id)+'">تحويل لمهمة متابعة</button>':'')+
     '</div></div>';
 }
-function hralDetail(id){ var r=hralRowById(id); if(!r) return; alOpen("تفاصيل التنبيه",hralDetailHtml(r)); var w=document.querySelector("#alModal .alWin"); if(w) w.classList.add("alWinWide") }
+function hralDetail(id){
+  var r=hralRowById(id); if(!r) return;
+  if(r.kind==="orgdoc"&&r.org_doc_id){ orgDocsDetail(r.org_doc_id); return }
+  alOpen("تفاصيل التنبيه",hralDetailHtml(r)); var w=document.querySelector("#alModal .alWin"); if(w) w.classList.add("alWinWide");
+}
 
 function hrcmpExport(tableSel, title, fname, how){
   var rows=document.querySelectorAll(tableSel+" tr");

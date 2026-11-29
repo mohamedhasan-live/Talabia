@@ -57,14 +57,22 @@ runReal(async (ev, send) => {
   check('adminhome includes branches, orgdocs, setup, finance', admCards.includes('branches') && admCards.includes('orgdocs') && admCards.includes('setup') && admCards.includes('finance'), JSON.stringify(admCards));
   await shot('shot-adminhome.png');
 
-  // 2) HR Alerts Compliance Board
+  // 2) HR Alerts Compliance Board (3 tabs: الكل | الموظفين | المنشآت والفروع)
   await ev(`(function(){ HRAL.scope="all"; HRAL.tile=""; HRAL.brand=""; HRAL.br=""; HRAL.dept=""; HRAL.kind=""; HRAL.q=""; S.tab="hralerts"; render(); return 1 })()`);
   await ev('__w(400)');
+  const scTabs = JSON.parse(await ev(`JSON.stringify(Array.prototype.map.call(document.querySelectorAll("#view [data-hralsc]"), function(b){ return b.textContent.trim() }))`));
+  check('hralerts has exact 3 tabs: الكل, الموظفين, المنشآت والفروع', scTabs.length === 3 && scTabs[0] === 'الكل' && scTabs[1] === 'الموظفين' && scTabs[2] === 'المنشآت والفروع', JSON.stringify(scTabs));
   const hrRowsAll = await ev('document.querySelectorAll("#view .hralRow").length');
-  check('hralerts renders all 5 compliance rows', hrRowsAll === 5, 'got ' + hrRowsAll);
+  check('hralerts الكل merges employees (5) + org licenses (3) = 8 rows', hrRowsAll === 8, 'got ' + hrRowsAll);
   const hasSumAndTiles = await ev('!!document.querySelector("#view .alSum.bad") && document.querySelectorAll("#view .alTile").length === 6');
   check('hralerts renders executive summary banner & 6 KPI tiles', hasSumAndTiles);
   await shot('shot-hralerts.png');
+
+  // Switch to الموظفين tab
+  await ev('(function(){ document.querySelector(\'[data-hralsc="employees"]\').click(); return 1 })()');
+  await ev('__w(200)');
+  const hrRowsEmp = await ev('document.querySelectorAll("#view .hralRow").length');
+  check('hralerts الموظفين tab filters to 5 employee rows', hrRowsEmp === 5, 'got ' + hrRowsEmp);
 
   // Brand cascading filter
   await ev('(function(){ var s=document.getElementById("hralB"); s.value="chezzz"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1 })()');
