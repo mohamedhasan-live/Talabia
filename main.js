@@ -523,7 +523,10 @@ ipcMain.handle('admin:call', async (_e, op, o) => {
   if (!mayAdmin(op)) return { ok: false, error: 'هذا الإجراء للمدير فقط' };
   const d = ADMIN_OPS[op];
   if (!d) return { ok: false, error: 'bad op' };
-  const r = await cloud.rpc(d[0], d[1](o || {}));
+  // 1.7.480 (owner: "Could not find the function talabia_people_link_save(p_link)"): the people and job-role functions
+  // take p_token first, and the writes have no default for it; the account comes from the request, so it is sent as null
+  const args = d[1](o || {}); if (/^talabia_(people|roles|org)_/.test(d[0]) && !('p_token' in args)) args.p_token = null;
+  const r = await cloud.rpc(d[0], args);
   if (r.ok && !/^(users|roles|activity)$/.test(op)) cloud.soon(500);     // our own access may have changed
   return r;
 });

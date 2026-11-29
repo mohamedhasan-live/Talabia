@@ -72,7 +72,7 @@ runReal(async (ev, send) => {
       calIn:NAV_GROUP.calendar, opsHasCal:OPS_SCREENS.indexOf("calendar")>=0, same:before===JSON.stringify(S.events)+JSON.stringify(S.cfg)}; return JSON.stringify(r) })()`));
   check('نبض السوق opens on its overview: occasions, campaigns, paydays, school holidays, weather and the branch\'s events, a countdown and the review', pl.tab === 'pulse' && pl.cards.length === 7 && pl.cd >= 1 && pl.rev, JSON.stringify(pl));
   check('the calendar lives in نبض السوق now, not in التشغيل; opening it changes nothing', pl.calIn === 'pulse' && !pl.opsHasCal && pl.same, JSON.stringify(pl));
-  // 1.7.320 (owner): the section «تتبع الصلاحية» lists the tracker's pages; a press opens that page; the path says the name once
+  // 1.7.320 (owner): the section «صلاحية المنتجات» lists the tracker's pages; a press opens that page; the path says the name once
   const qa0 = JSON.parse(await ev(`(async function(){ var t=document.querySelector('#secNav .snTab[data-g="qa"]'); if(!t) return JSON.stringify({none:1});
     var name=t.textContent.trim(); S.tab="expiry"; render(); return JSON.stringify({name:name}) })()`));
   for (let i = 0; i < 40 && !(await ev('!!(EXP.nav&&EXP.nav.tabs&&EXP.nav.tabs.length)')); i++) await ev('__w(200)');
@@ -83,8 +83,8 @@ runReal(async (ev, send) => {
     var now=(EXP.nav.tabs.filter(function(x){return x.on})[0]||{}).v, crumb=Array.prototype.map.call(document.querySelectorAll("#view > .appCrumbs ol li:not(.anSep)"),function(l){ return l.textContent.trim() });
     secNavOpen(null); S.tab="order"; render(); return JSON.stringify({subs:subs, want:want, now:now, crumb:crumb, bg:bg}) })()`)));
   const qa = qa0;
-  check('the section is named «تتبع الصلاحية» and its list holds the tracker\'s pages; a press opens that page', qa.none || (qa.name === 'تتبع الصلاحية' && qa.subs.length >= 1 && qa.now === qa.want), JSON.stringify(qa));
-  check('the path names it once, and the page you are on is only a quiet mark in the list (no accent ground)', qa.none || (qa.crumb.filter(x => x === 'تتبع الصلاحية').length === 1 && (!qa.bg || /rgba\(0, 0, 0, 0\)|transparent/.test(qa.bg))), JSON.stringify(qa));
+  check('the section is named «صلاحية المنتجات» and its list holds the tracker\'s pages; a press opens that page', qa.none || (qa.name === 'صلاحية المنتجات' && qa.subs.length >= 1 && qa.now === qa.want), JSON.stringify(qa));
+  check('the path names it once, and the page you are on is only a quiet mark in the list (no accent ground)', qa.none || (qa.crumb.filter(x => x === 'صلاحية المنتجات').length === 1 && (!qa.bg || /rgba\(0, 0, 0, 0\)|transparent/.test(qa.bg))), JSON.stringify(qa));
   // the side menu: one section open at a time
   const acc = JSON.parse(await ev(`(async function(){ if(window.sbOpen) sbOpen(true); await __w(300); var G=document.querySelectorAll("#sideTabs .sbGrp"); if(G.length<3) return JSON.stringify({few:G.length}); G[1].click(); await __w(150); G[2].click(); await __w(150);
     var open=Array.prototype.filter.call(document.querySelectorAll("#sideTabs .sbGrp"),function(g){ return g.getAttribute("aria-expanded")==="true" }).map(function(g){ return g.dataset.g }); return JSON.stringify({open:open, want:G[2].dataset.g}) })()`));

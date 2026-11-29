@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { useAuth, useActor } from '@/app/auth';
 import { useOrgLookups } from '@/app/lookups';
+import { talabiaOrg } from '@/data/supabase/talabia-bridge';
 import {
   Button,
   ErrorAlert,
@@ -142,6 +143,19 @@ export function TaskFormPage() {
     () => lookups.members.filter((member) => member.status === 'active'),
     [lookups.members],
   );
+  type TalUnit = { id: string; name: string; userIds: string[] };
+  const [talOrg, setTalOrg] = useState<{ departments: TalUnit[]; groups: TalUnit[] } | null>(null);
+  useEffect(() => { let on = true; void talabiaOrg().then((o) => { const v = o as { departments?: TalUnit[]; groups?: TalUnit[] } | null; if (on && v && Array.isArray(v.departments) && Array.isArray(v.groups)) setTalOrg({ departments: v.departments, groups: v.groups }); }); return () => { on = false; }; }, []);
+  const unitMembers = (u: TalUnit) => selectableMembers.filter((m) => u.userIds.includes(m.userId)).map((m) => m.id);
+  function toggleUnit(u: TalUnit) {
+    const ids = unitMembers(u);
+    if (ids.length === 0) return;
+    setForm((current) => {
+      const all = ids.every((id) => current.assigneeIds.includes(id));
+      const next = all ? current.assigneeIds.filter((id) => !ids.includes(id)) : Array.from(new Set([...current.assigneeIds, ...ids]));
+      return { ...current, assigneeIds: next, assignmentMode: next.length > 1 && current.assignmentMode === 'single' ? 'group' : current.assignmentMode };
+    });
+  }
 
   const update = (patch: Partial<FormState>) => setForm((current) => ({ ...current, ...patch }));
 
@@ -431,6 +445,25 @@ export function TaskFormPage() {
                 <option value="any_with_approval">أي مسؤول + اعتماد</option>
               </SelectInput>
             </div>
+
+            {talOrg && !form.isPersonal && talOrg.departments.length + talOrg.groups.length > 0 ? (
+              <div className="field" data-tal-units="">
+                <span className="label">إسناد إلى قسم أو مجموعة</span>
+                <div className="row wrap" style={{ gap: 8 }}>
+                  {[...talOrg.departments.map((u) => ({ u, k: 'قسم' })), ...talOrg.groups.map((u) => ({ u, k: 'مجموعة' }))].map(({ u, k }) => {
+                    const ids = unitMembers(u);
+                    const on = ids.length > 0 && ids.every((id) => form.assigneeIds.includes(id));
+                    const missing = u.userIds.length - ids.length;
+                    return (
+                      <Button key={k + u.id} type="button" size="sm" variant={on ? 'primary' : 'outline'} data-tal-unit={u.id} aria-pressed={on} disabled={ids.length === 0} title={missing > 0 ? `${missing} بلا حساب في المهام` : undefined} onClick={() => toggleUnit(u)}>
+                        {k} {u.name} · {ids.length}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <span className="hint">يُضاف كل من في القسم أو المجموعة وله حساب في المهام، ويمكن إزالة أي منهم من القائمة أدناه.</span>
+              </div>
+            ) : null}
 
             <div className="field">
               <span className="label">المسؤولون</span>

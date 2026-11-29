@@ -11,6 +11,8 @@ function call(m: string): Promise<unknown> {
 }
 // 1.7.293 (owner: «موظف (6614fe)» in the messages): the names Talabia knows for its accounts, by user id
 void call('people').then((m) => { if (m && typeof m === 'object') (window as unknown as { __talPeople?: Record<string, string> }).__talPeople = m as Record<string, string>; });
+// 1.7.471: the departments and groups of Talabia's structure, each with the user ids of its people (null without the right to see it)
+export function talabiaOrg(): Promise<unknown> { return call('org'); }
 export async function talabiaToken(): Promise<string | null> {
   const r = (await call('token')) as { token?: string } | null;
   return r && r.token ? r.token : null;

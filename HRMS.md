@@ -96,6 +96,107 @@ production readiness. "Later" items are listed so nothing is claimed that does n
 | Audit | 70% | every HR action logged with actor; viewer with names; sensitive fields removed filters by employee / actor and action (1.7.433) | — |
 | Settings and country rules | 60% | leave types, flows, attendance rules, holidays, dated country rules with source and verified flag | — |
 | Saudi localisation | 40% | rules as data (overtime, absence, end of service with resignation tiers, GOSI disabled), all marked unverified | legal review of every rule against the official text |
+## 4a. The map (owner, 2026-11-27/28: "a right architecture for HR") — every HR screen has one place
+
+The picture for the owner: `reports/HR-ARCHITECTURE.html` (rendered to `.png` by `tools/render-html.js`).
+
+**How HR sits on the app.** KAYO account (the only sign-in) → role and permissions (Administration → roles; the
+`hr.*` keys are granted there) → scope (establishment → brand → branch; the server limits every read and write to the
+account's branches) → person (one identity per human, Administration → people; the login is optional and linked) →
+employee (the HR record, linked to the person; kept after leaving, the login is stopped from Administration only) →
+the HR units, all through the `platform_hr_*` functions that check and write the audit. Security is the server's; the
+page only hides what an account may not open.
+
+**The eleven places, then بوابتي** (`HR_PLACES` in src/daftar.html — one list read by the side menu, the section
+panel, the HR front page and the path; a place of several screens shows them as tabs on top, `hrPlaceBar`):
+
+| # | Place | Tabs (route) | Opened by |
+|---|---|---|---|
+| 1 | الرئيسية | نظرة عامة (hrhome), التحليلات (hrdash), التنبيهات (hralerts) | hr.view |
+| 2 | الموظفون | الموظفون (hremps, the file inside it); إكمال الملفات (hrfill) from the list's filter | hr.view, hr.edit, hr.status, hr.sensitive |
+| 3 | الهيكل | الإدارات والمسميات (hrorg), مخطط الفريق (hrchart) | hr.view, hr.org |
+| 4 | الحضور والوقت | الحضور (hratt), الورديات (hrsched), الإجازات (hrleave) | hr.att.view/edit/approve, hr.leave.edit |
+| 5 | الطلبات والموافقات | الطلبات (hrreq) | hr.view, hr.self, hr.req.onbehalf |
+| 6 | العقود والمستندات | العقود (hrcontracts), مستندات الموظفين (hrdocs), مستندات الفروع والمنشأة (hr, the old frame, desktop) | hr.view, hr.edit, docs.* |
+| 7 | الرواتب | مسيرات الرواتب (hrpay), العهد (hrassets), إنهاء الخدمة (hroff) | hr.pay.*, hr.assets, hr.offboard |
+| 8 | التوظيف | hrrecruit | hr.recruit |
+| 9 | الأداء والتدريب والمخالفات | الأداء (hrperf), التدريب (hrtrain), المخالفات والمكافآت (hrcases) | hr.perf, hr.training, hr.cases |
+| 10 | التقارير | hrreports | hr.reports |
+| 11 | الإعدادات | الإعدادات (hrset), سجل التدقيق (hraudit) | hr.settings, hr.audit |
+| — | بوابتي (the employee) | بوابتي (hrme), فريقي (hrteam) | hr.self |
+
+**Merged (no data moved or deleted):** the dashboard and the alerts are tabs of the front page, whose "ما ينتظرك" is
+the one place for tasks; فريقي / الملفات الناقصة / الموقوفون are filters of the one employees list; the expiries are the
+"تنتهي قريباً" filter of contracts and documents; the audit log is a tab of the settings. The old frame page opens on its
+branch and establishment documents only (`only=docs`): its own employees list (the same records as الموظفون) is not
+shown; a document's files are added and opened in مستندات الموظفين (`hrUpload` / `hrOpenFile`: platform_file_begin,
+the doc-files signed link, platform_file_finish; the hash checked on opening).
+
+**The owner's five additions (2026-11-28).** Each account lands on its screen (`hrLanding`: HR on the front page, a
+manager on فريقي, an employee on بوابتي, read from the permissions it holds); one approvals box for every kind of request
+(بانتظار موافقتي as cards, approve in one press, reject with its reason, several approved together, one server call
+each); one quick search above HR (`hrQSFind`: an employee, a screen, a request; Ctrl+K); the employee's journey in his
+file (`hrFJourney`: hiring, probation, at work, end of service, each with its tasks read from the records and the
+recorded events in their stage); alerts to whoever acts on them, once (by permission per kind, duplicates dropped).
+The layers and the journey are drawn in `reports/HR-ARCHITECTURE-2.png`.
+
+**Rules.** One place per function; the path above every screen is the only way back (no back buttons, no context
+bar); a card or row with nothing in it is not drawn (one line with the next step instead); a title says what its number
+is made of ("7 موظفين: 4 نشط و3 موقوف"), the same number everywhere; an employee with no branch is "الإدارة العامة";
+screens are tried on owner-like data (`shot-hr.js --sparse`) before a release. A new HR screen goes into one place of
+`HR_PLACES`, never beside them.
+
+## 4b. Look and use (owner, 2026-11-27: upgrade the existing section, keep its structure)
+
+Same screens, routes, server functions and permissions; only the page code changed.
+- 1.7.451: one look for every HR screen (`#view.hrView`, set in render for HR tabs): page header, tables (one row
+  height, header band, no wrapping), figures, tabs, filter chips, loading skeleton, error and empty states
+  (`hrmState`). Dashboard redrawn from the dashboard function and the employees list only. Fixed: the old dashboard drew
+  the branch and department bars twice; the HR home's alerts tile had no counter behind it and its total counted
+  archived people; the file showed raw codes (fixed, active, assigned); retry worked on three screens only.
+- 1.7.452: dashboard icons, today's attendance ring, urgent tasks with counts, latest actions (audit), last update and
+  refresh. Employee file: fixed header and tabs (every section still in the page, hidden when not chosen; this replaces
+  1.7.445's single page at the owner's newer request). Team chart drawn as a tree with lines, fold/open, search; a row
+  that would run sideways is drawn as a framed group (`hrchFit`). Attendance: rate, state filter, days grouped. Leave
+  balance bars. Audit actions and details in Arabic (`hrvAct`).
+- 1.7.453: employees list sorts by any column, pages of 25, ticks several for an export or a state change (one
+  `platform_hr_status` call each, so the server checks every step and scope). Reports: total row, the main figure as
+  bars, Excel (CSV) export and a printable page (PDF from the print window).
+- 1.7.453 also: `admCall` unwraps the people / roles functions' inner {ok, data} (`admUnwrap`): the people and
+  organisation cards read "undefined", and a refusal inside the answer was shown as a save.
+- 1.7.454: the HR front page redrawn (quick actions, six figures, what waits, today's attendance ring, workforce ring by
+  branch / department / state, joined and left by month from the movement report, the five gates with live counts).
+  Dashboard scope bar (branch, department, brand when branch names carry one), counted from the employees list in the
+  account's scope; fixed pay stays for the whole scope and says so. No database change.
+- 1.7.455: payroll in Arabic months (Arabic month picker), net of the last 12 establishment runs, change against the
+  previous run of the same scope, a line's detail in a side drawer (`hrDrawer`), advances repaid as a bar.
+- 1.7.456: leave calendar by month; requests by state with waiting time and the detail at the side; contracts and
+  documents with the time left in words and a bar (`hrLeftCell`), and the employees missing each document type.
+- 1.7.457: recruitment overview (open jobs and seats, in progress, offer, hired), the stage funnel, seats filled per
+  job, the candidate at the side; offboarding and review progress as bars (`hrProg`).
+- 1.7.458: the file's actions row; a branch not in the device's list stays chosen (a save cleared it); attendance per
+  employee over a period, last 30 days / this month; each shift its colour.
+- 1.7.459: the departments drawn as a chart (manager, people, titles, titles without anyone); my page sized for a phone;
+  phone layout of the header, filters and figures.
+- 1.7.460: training completion as a bar; the file shows whether the employee has a login account (linked in the people
+  centre, `PEOPLE.md`).
+- Order and forecast check from 1.7.456: the published page is downloaded and both are dumped at the same moment
+  (records on this computer change during the day; sequential dumps differed for that reason only).
+- Not yet: dashboard and report filters by period on the server (a new version of `platform_hr_dashboard` /
+  `platform_hr_report`, waiting for the owner's yes); the browser's own confirm / prompt boxes are still used for
+  reasons and confirmations in older HR actions; a unified confirmation window is planned.
+- 1.7.462 (owner's eight points, 2026-11-27): the map above; the front page's four figures (الموظفون، على رأس العمل،
+  في إجازة اليوم، يحتاج إجراء) with what each is made of; the employee file as a head (photo, name, title, branch, state,
+  تعديل, one menu of actions), a read-only summary (how complete the file is and what is missing by name with أكمل, the
+  running contract, the leave balance, this month's attendance, the main facts) and the job / personal / identity forms
+  in a side drawer; a column nobody filled is left out; roles and permissions as a list of roles and the chosen role's
+  permissions in folding groups with counters, الكل, search, the key at the edge, delete / restore marked and a save bar;
+  the administrative structure as one table of job roles (level and its meaning, people counted from the links, whom it
+  reports to, edit), names in place of e-mails, a first-step line when there is no rule, the chain drawn like the team
+  chart. Permissions, their meaning, routes and data unchanged.
+- Pictures: `node tools/shot-hr.js <outdir> [tabs]` draws every HR screen against stand-in data (test data, never in the
+  app).
+
 ## 5. Tests
 
 - Database (in a transaction, rolled back, as the owner): department and position created and refused when duplicated;

@@ -226,15 +226,15 @@ async function bootWait(c, expr) {
 
   console.log('--- the owner\'s control panel: create a staff account for one branch ---');
   check('the old screen is gone', await c.ev('!document.getElementById("tabAdmin")'));
-  await c.ev('cpToSettings(); CP.loaded=false; cpLoad(); render(); 1');
-  await waitFor(c, 'document.getElementById("cpSec_users") && CP.loaded', 'the control panel');
-  check('the panel opens with its sections closed', await c.ev('!document.querySelector(".urow") && !document.getElementById("cpName") && !document.querySelector(".cpRoleEdit")'));
-  await c.ev('document.getElementById("cpSec_roles").click()');
-  check('the roles button opens the roles', (await c.ev('document.querySelectorAll(".cpRoleEdit").length')) >= 2);
-  await c.ev('document.getElementById("cpSec_users").click()');
-  check('the users button opens the users list', (await c.ev('document.querySelectorAll(".urow[data-u]").length')) >= 1);
-  check('and only the users', await c.ev('!document.querySelector(".cpRoleEdit")'));
-  check('the owner is marked as the owner', (await c.ev('document.querySelector(".urow .chip.a") && document.querySelector(".urow .chip.a").textContent')) === 'المالك');
+  /* 1.7.484 (owner): الأدوار والصلاحيات and الأشخاص والحسابات are screens of الإدارة, each on its own */
+  await c.ev('CP.sec="roles"; cpToSettings(); CP.loaded=false; cpLoad(); render(); 1');
+  await waitFor(c, 'S.tab==="admroles" && CP.loaded && document.querySelector(".rlCard[data-rsel]")', 'the roles screen');
+  check('the roles screen shows only the roles', await c.ev('!document.querySelector(".cpRow") && !document.getElementById("cpName")'));
+  check('the roles screen: the list of roles and the chosen role\'s permissions', (await c.ev('document.querySelectorAll(".rlCard[data-rsel]").length')) >= 2 && (await c.ev('(function(){ document.querySelector(".rlCard[data-rsel]").click(); var n=document.querySelectorAll("#alModal .rlP .cpPerm").length; alClose(); return n })()')) > 10);
+  await c.ev('CP.sec="users"; cpToSettings(); render(); 1');
+  check('الأشخاص والحسابات opens the users list', (await c.ev('document.querySelectorAll(".cpRow[data-u]").length')) >= 1);
+  check('and only the users', await c.ev('!document.querySelector(".rlCard")'));
+  check('the owner is marked as the owner', (await c.ev('document.querySelector(".cpRow .chip.a") && document.querySelector(".cpRow .chip.a").textContent')) === 'المالك');
   check('the new-user form is hidden until asked for', await c.ev('!document.getElementById("cpName")'));
   await c.ev('document.getElementById("cpAdd").click()');
   check('the new-user form asks for name, email, password and its confirmation', await c.ev('!!(document.getElementById("cpName") && document.getElementById("cpEmail") && document.getElementById("cpPass") && document.getElementById("cpPass2"))'));
@@ -259,7 +259,7 @@ async function bootWait(c, expr) {
   check('staff account created with one branch', JSON.stringify(made.branches) === '["caneles-1"]');
   check('and the chosen role', made.role_id === 'staff');
   check('and its name', made.name === 'سارة');
-  check('the list shows the name', (await c.ev('document.querySelector(\'.urow[data-u="' + made.user_id + '"] .unm\').textContent')) === 'سارة');
+  check('the list shows the name', (await c.ev('document.querySelector(\'.cpRow[data-u="' + made.user_id + '"] .unm\').textContent')) === 'سارة');
   check('the form closes after creating', await c.ev('!document.getElementById("cpName")'));
 
   console.log('--- signing in as that staff account ---');
@@ -282,7 +282,7 @@ async function bootWait(c, expr) {
   await waitFor(c, 'S.cloud && S.cloud.access && S.cloud.access.role==="staff" && S.ws.branches.length===1', 'the staff view', 25000);
   check('staff sees only its branch', await c.ev('S.ws.branches.map(function(b){return b.id}).join(",")') === 'caneles-1');
   check('branches tab hidden for staff', await c.ev('document.getElementById("tabBranches").hidden'));
-  check('the users section is hidden for staff', await c.ev('(function(){ S.tab="setup"; render(); return !document.querySelector(\'.paneSec[data-s="users"]\') })()'));
+  check('the accounts screen is hidden for staff', await c.ev('(function(){ return !tabAllowed("admpeople")&&!tabAllowed("admroles") })()'));
   check('a screen outside the role is hidden (items)', await c.ev('document.querySelector(\'#tabs button[data-tab="items"]\').hidden'));
   check('a screen in the role is shown (entry)', await c.ev('!document.querySelector(\'#tabs button[data-tab="entry"]\').hidden'));
   check('the header names the account and its role', (await c.ev('document.getElementById("userChip").textContent')).includes('موظف'));

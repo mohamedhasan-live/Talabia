@@ -126,35 +126,29 @@ async function waitFor(c, expr, label, ms = 25000) {
   check('the main process calls only the HR functions', JSON.parse(hrCall).code === 'invalid', hrCall);
   await c.ev('(function(){ S.tab="order"; render(); return 1 })()'); await sleep(200);
 
-  console.log('--- the owner finds the cards in the settings too (people, org, users, roles, log) ---');
-  await c.ev('(function(){ S.tab="setup"; var P=panesLoad(); P.setup="users"; localStorage.setItem("talabia.panes.v1",JSON.stringify(P)); render(); return 1 })()');
-  await waitFor(c, 'CP.loaded && document.getElementById("cpSec_roles") && document.querySelector(\'.paneSec[data-s="users"].on\')', 'the settings section');
-  const cards3 = async () => JSON.parse(await c.ev('(function(){ var L=Array.prototype.map.call(document.querySelectorAll(".cp-secs.cp-n5 .cp-sec"),function(e){ var r=e.getBoundingClientRect(); return {t:Math.round(r.top),h:Math.round(r.height),w:Math.round(r.width),s:e.querySelector("small").textContent,k:e.dataset.sec} }); return JSON.stringify({L:L, over:document.documentElement.scrollWidth-innerWidth}) })()'));
-  await c.ev('CP.users=[1,2,3,4,5,6,7].map(function(i){return (CP.users&&CP.users[0])||{}}); CP.roles=[1,2,3,4,5].map(function(){return (CP.roles&&CP.roles[0])||{id:"r",name:"r"}}); CP.activity=new Array(57).fill({}); render(); 1');
-  await sleep(300);
-  let c3 = await cards3();
-  const card = (k) => c3.L.filter(x => x.k === k)[0];
-  check('the counts agree: 7 accounts, 5 roles, 57 actions', !!card('users') && card('users').s === '7 حسابات' && !!card('roles') && card('roles').s === '5 أدوار' && !!card('log') && card('log').s === '57 عملية', JSON.stringify(c3));
-  check('all five cards are aligned, nothing to scroll sideways', c3.L.length === 5 && new Set(c3.L.map(x => x.t)).size === 1 && new Set(c3.L.map(x => x.h)).size === 1 && new Set(c3.L.map(x => x.w)).size === 1 && c3.over <= 0, JSON.stringify(c3));
-  for (const [w, rows] of [[1024, 3], [768, 5], [390, 5]]) {
+  console.log('--- 1.7.484 (owner): the accounts, roles, chain and log are cards and screens of الإدارة ---');
+  await c.ev('(function(){ S.tab="adminhome"; render(); return 1 })()');
+  await waitFor(c, 'document.querySelector(\'#view .admCard[data-adm="admpeople"]\')', 'the الإدارة page');
+  const cardsA = async () => JSON.parse(await c.ev('(function(){ var L=Array.prototype.map.call(document.querySelectorAll("#view .admCard"),function(e){ var r=e.getBoundingClientRect(); return {k:e.dataset.adm,w:Math.round(r.width)} }); return JSON.stringify({L:L, over:document.documentElement.scrollWidth-innerWidth}) })()'));
+  let ca = await cardsA();
+  check('الإدارة has a card each for الأشخاص والحسابات، الأدوار والصلاحيات and سجل النشاط, beside الهيكل التنظيمي and الإعدادات', ['admpeople', 'admroles', 'admlog', 'orgunits', 'setup'].every(k => ca.L.some(x => x.k === k)), JSON.stringify(ca));
+  for (const w of [1024, 768, 390]) {
     await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
-    await sleep(350); c3 = await cards3();
-    check('at ' + w + ': ' + rows + ' rows of cards, same width, no sideways scroll', c3.L.length === 5 && new Set(c3.L.map(x => x.t)).size === rows && new Set(c3.L.map(x => x.w)).size === 1 && c3.over <= 0, JSON.stringify(c3));
+    await sleep(350); ca = await cardsA();
+    check('at ' + w + ': the cards the same width, no sideways scroll', ca.L.length >= 5 && new Set(ca.L.map(x => x.w)).size === 1 && ca.over <= 0, JSON.stringify(ca));
   }
   await c.send('Emulation.clearDeviceMetricsOverride');
-  check('the people and org sections open with their controls', await c.ev('(function(){ var p=document.getElementById("cpSec_people"); if(!p) return false; p.click(); var ok=!!document.getElementById("cpPersonNew") && !!document.getElementById("cpPQ"); var o=document.getElementById("cpSec_org"); if(!o) return false; o.click(); ok=ok&&!!document.getElementById("cpRecompute")&&!!document.getElementById("cpRuleNew")&&!!document.getElementById("cpJobNew"); var u=document.getElementById("cpSec_users"); if(u) u.click(); return ok })()'));
-  await c.ev('CP.loaded=false; cpLoad(); 1'); await sleep(600);
-  check('the search finds the section by its words', await c.ev('(function(){ setupSearch("صلاحية"); var b=document.querySelector(\'.paneSec[data-s="users"]\'); var ok=b.style.display!=="none"; setupSearch("نشاط"); ok=ok&&b.style.display!=="none"; setupSearch(""); return ok })()'));
-  await c.ev('document.getElementById("cpSec_roles").click()');
-  await waitFor(c, 'document.getElementById("cpRoleNew")', 'the roles card, opened from the settings');
-  await c.ev('document.getElementById("cpSec_roles").click()'); await sleep(200);
-  check('the same card closes again, and the settings section stays open', await c.ev('!document.getElementById("cpRoleNew") && !!document.querySelector(\'.paneSec[data-s="users"].on\') && S.tab==="setup"'));
+  await c.ev('document.querySelector(\'#view .admCard[data-adm="admpeople"]\').click(); 1');
+  await waitFor(c, 'S.tab==="admpeople" && CP.loaded && document.getElementById("cpPersonNew")', 'الأشخاص والحسابات');
+  check('الأشخاص والحسابات opens on its own screen with its controls', await c.ev('!!document.getElementById("cpPersonNew") && !!document.getElementById("cpPQ") && !document.querySelector("#view .cp-secs")'));
+  check('التسلسل الإداري is the fourth tab of الهيكل التنظيمي, with its controls', await c.ev('(function(){ S.tab="admchain"; render(); return !!document.getElementById("cpRuleNew") && !!document.getElementById("cpJobNew") && Array.prototype.map.call(document.querySelectorAll("#view .hrPTab"),function(b){ return b.textContent }).indexOf("التسلسل الإداري")>=0 })()'));
+  await c.ev('(function(){ S.tab="admroles"; render(); return 1 })()');
+  await waitFor(c, 'document.getElementById("cpRoleNew")', 'الأدوار والصلاحيات');
+  check('the settings no longer hold المستخدمون والصلاحيات', await c.ev('(function(){ S.tab="setup"; render(); return !document.querySelector(\'.paneSec[data-s="users"]\') })()'));
 
   console.log('--- the owner builds a role: edit items, not add or delete ---');
-  await c.ev('cpToSettings(); CP.loaded=false; cpLoad(); render(); 1');
-  await waitFor(c, 'CP.loaded && document.getElementById("cpSec_roles")', 'the control panel');
-  await c.ev('document.getElementById("cpSec_roles").click()');
-  await waitFor(c, 'document.getElementById("cpRoleNew")', 'the roles section');
+  await c.ev('CP.sec="roles"; cpToSettings(); CP.loaded=false; cpLoad(); render(); 1');
+  await waitFor(c, 'CP.loaded && document.getElementById("cpRoleNew")', 'the roles section');
   await c.ev('document.getElementById("cpRoleNew").click()');
   await waitFor(c, 'document.getElementById("cpRoleName")', 'the role editor');
   await c.ev(`(function(){
@@ -173,7 +167,7 @@ async function waitFor(c, expr, label, ms = 25000) {
   check('with exactly what was ticked', role && JSON.stringify(Object.keys(role[1].perms).sort()) === JSON.stringify(['data.export', 'items.edit', 'view.items']));
 
   console.log('--- an account with that role, on one branch ---');
-  await c.ev('document.getElementById("cpSec_users").click()');
+  await c.ev('CP.sec="users"; cpToSettings(); render(); 1');
   await c.ev('document.getElementById("cpAdd").click()');
   await c.ev(`(function(){
     document.getElementById("cpName").value="خالد";
@@ -241,7 +235,7 @@ async function waitFor(c, expr, label, ms = 25000) {
   check('backup import is not (outside the role)', await c.ev('!document.getElementById("restore")'));
   check('About the App at the bottom', (await c.ev('document.querySelector(".about").textContent')).includes('Order Planning System'));
 
-  check('another role does not see the users section or the Odoo link in the settings', await c.ev('(function(){ S.tab="setup"; render(); return !document.querySelector(\'.paneSec[data-s="users"]\') && !document.querySelector(\'.paneSec[data-s="odoo"]\') })()'));
+  check('another role does not see the accounts screen or the Odoo link in the settings', await c.ev('(function(){ S.tab="setup"; render(); return !tabAllowed("admpeople") && !document.querySelector(\'.paneSec[data-s="odoo"]\') })()'));
   console.log('--- the main process refuses what the role lacks, even with the page bypassed ---');
   const imp = await c.ev('window.desktop.importFile().then(function(r){return JSON.stringify(r)})');
   check('import refused by the main process', /صلاحية/.test(imp), imp);
@@ -322,7 +316,7 @@ async function waitFor(c, expr, label, ms = 25000) {
   role[1].perms['admin.users'] = true; role[1].perms['admin.roles'] = true; role[1].perms['admin.log'] = true;
   await c.ev('cloudSyncNow()');
   await waitFor(c, 'S.cloud.access.perms && S.cloud.access.perms["admin.users"]===true && S.cloud.access.perms["admin.log"]===true', 'the delegated rights');
-  check('the users section opens for a role given إدارة المستخدمين', await c.ev('(function(){ S.tab="setup"; render(); return !!document.querySelector(\'.paneSec[data-s="users"]\') })()'));
+  check('the accounts screen opens for a role given إدارة المستخدمين', await c.ev('(function(){ return tabAllowed("admpeople") })()'));
   const ul = JSON.parse(await c.ev('window.desktop.admin("users").then(function(r){return JSON.stringify(r)})'));
   check('…it lists the accounts', ul.ok && ul.data.length >= 2, JSON.stringify(ul).slice(0, 200));
   const ownerId = ul.data.filter(function(u){ return u.owner })[0].user_id, meId = ul.data.filter(function(u){ return u.me })[0].user_id;
@@ -344,8 +338,8 @@ async function waitFor(c, expr, label, ms = 25000) {
   const r11 = JSON.parse(await c.ev('window.desktop.admin("clearActivity").then(function(r){return JSON.stringify(r)})'));
   check('the log: it may read it, never clear it', r10.ok && !r11.ok, JSON.stringify([r10, r11.error]));
   await c.ev('S.tab="admin"; CP.loaded=false; cpLoad(); 1'); await sleep(1200);
-  await c.ev('CP.sec="roles"; CP.edit={perms:{}}; render(); 1'); await sleep(300);
-  check('on screen: the sensitive rights are locked in the role editor, and there is no مسح السجلّ', await c.ev('document.querySelector(\'.cpPerm[value="data.export"]\').disabled && document.querySelector(\'.cpPerm[value="usr.view"]\').disabled && document.querySelector(\'.cpPerm[value="role.edit"]\').disabled && !document.querySelector(\'.cpPerm[value="items.edit"]\').disabled') && await c.ev('CP.edit=null; CP.sec="log"; render(); !document.getElementById("cpActClear")'));
+  await c.ev('CP.sec="roles"; render(); CP.edit={id:null,name:"",perms:{}}; cpRoleWin(null); 1'); await sleep(300);
+  check('on screen: the sensitive rights are locked in the role editor, and there is no مسح السجلّ', await c.ev('document.querySelector(\'.cpPerm[value="data.export"]\').disabled && document.querySelector(\'.cpPerm[value="usr.view"]\').disabled && document.querySelector(\'.cpPerm[value="role.edit"]\').disabled && !document.querySelector(\'.cpPerm[value="items.edit"]\').disabled') && await c.ev('CP.edit=null; alClose(); CP.sec="log"; render(); !document.getElementById("cpActClear")'));
   check('…and the owner\'s row and its own row have no تعديل', await c.ev(`CP.sec="users"; render(); !document.querySelector('.cpOpen[data-u=${JSON.stringify(ownerId)}]') && !document.querySelector('.cpOpen[data-u=${JSON.stringify(meId)}]')`));
 
   console.log('--- the owner\'s roles and accounts are the delegate\'s to manage — the sensitive rights stay as the owner set them ---');
@@ -361,12 +355,13 @@ async function waitFor(c, expr, label, ms = 25000) {
   check('an account the owner gave such a role is still the delegate\'s to edit (name, branches), keeping its role', e4.ok && mock.member('cash@shop.sa').name === 'منى علي', JSON.stringify(e4));
   await c.ev('S.tab="admin"; CP.loaded=false; cpLoad(); 1'); await sleep(1200);
   await c.ev('CP.sec="roles"; render(); 1'); await sleep(200);
-  check('on screen: تعديل الصلاحيات on the owner\'s role, none on the delegate\'s own', await c.ev(`!!document.querySelector('.cpRoleEdit[data-r="mgr-owner"]') && !document.querySelector('.cpRoleEdit[data-r=${JSON.stringify(role[0])}]')`));
+  check('on screen: the owner\'s role opens for editing, the delegate\'s own opens read-only', await c.ev(`(async function(){ CP.edit=null; cpRoleWin("mgr-owner"); await new Promise(function(r){ setTimeout(r,150) }); var a=!!document.getElementById("cpRoleName")&&!document.querySelector('.rlP input.cpPerm[value="view.order"]').disabled; alClose();
+    CP.edit=null; cpRoleWin(${JSON.stringify(role[0])}); await new Promise(function(r){ setTimeout(r,150) }); var b=!document.getElementById("cpRoleName")&&!!document.querySelector(".rlRo"); alClose(); return a&&b })()`));
 
   console.log('--- the control-panel rights, part by part ---');
-  await c.ev('S.tab="admin"; CP.sec=null; render(); 1'); await sleep(200);
-  await c.ev('document.getElementById("cpSec_roles").click(); 1'); await sleep(300);
-  check('a delegated account opens the panel\'s sections by pressing them', await c.ev('CP.sec==="roles" && !!document.querySelector(".cp-panel")'));
+  await c.ev('S.tab="adminhome"; render(); 1'); await sleep(200);
+  await c.ev('(function(){ var b=document.querySelector(\'#view .admCard[data-adm="admroles"]\'); if(b) b.click(); return 1 })()'); await sleep(300);
+  check('a delegated account opens the roles screen from its card', await c.ev('S.tab==="admroles" && CP.sec==="roles" && !!document.querySelector(".cp-panel")'));
   ['admin.users', 'admin.roles', 'admin.log'].forEach(function(k){ delete role[1].perms[k] });
   role[1].perms['usr.view'] = true; role[1].perms['usr.stop'] = true; role[1].perms['log.view'] = true;
   await c.ev('cloudSyncNow()');
@@ -381,8 +376,8 @@ async function waitFor(c, expr, label, ms = 25000) {
   check('each part works alone: عرض and إيقاف وتفعيل given — so it lists and stops accounts…', g1.ok && g2.ok && mock.member('cash@shop.sa').active === false, JSON.stringify([g1, g2]));
   check('…but cannot edit an account, change a password or create a role (not given)', !g3.ok && !g5.ok && !g4.ok, JSON.stringify([g3.error, g5.error, g4.error]));
   await c.ev('S.tab="admin"; CP.loaded=false; cpLoad(); 1'); await sleep(1200);
-  await c.ev('CP.sec="users"; render(); 1'); await sleep(200);
-  check('on screen: no + إضافة مستخدم and no roles section without their parts', await c.ev('!document.getElementById("cpAdd") && !document.getElementById("cpSec_roles") && !!document.getElementById("cpSec_log")'));
+  await c.ev('CP.sec="users"; cpToSettings(); render(); 1'); await sleep(200);
+  check('on screen: no + إضافة مستخدم and no roles screen without their parts (the log is there)', await c.ev('!document.getElementById("cpAdd") && !tabAllowed("admroles") && tabAllowed("admlog")'));
 
   console.log('--- the settings, section by section ---');
   await c.ev('S.tab="setup"; render(); 1'); await sleep(200);

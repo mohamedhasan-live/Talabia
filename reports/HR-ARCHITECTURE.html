@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>معمارية الموارد البشرية في KAYO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:32px 36px;background:#16131c;color:#ece8f4;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;width:1500px}
+h1{margin:0 0 4px;font-size:28px}h2{margin:28px 0 12px;font-size:19px;color:#cdb8f0}.sub{color:#a39db0;font-size:14px;margin:0 0 6px}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.box{border:1px solid #3a3446;background:#211c2a;border-radius:12px;padding:12px 14px}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chain .box{min-width:150px}.chain .ar{color:#8b7cf6;font-size:22px}
+.box b{display:block;font-size:14.5px}.box small{display:block;color:#a39db0;font-size:12px;margin-top:3px;line-height:1.5}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.place{border:1px solid #3a3446;border-radius:14px;background:#211c2a;padding:12px 14px;position:relative}
+.place .n{position:absolute;top:10px;left:12px;width:26px;height:26px;border-radius:8px;background:#3b2f55;color:#cdb8f0;display:grid;place-items:center;font-weight:800;font-size:13px}
+.place b{font-size:15.5px}.place ul{margin:8px 0 0;padding:0 16px 0 0;font-size:13px;line-height:1.75}.place li span{color:#8f87a0;font-size:11.5px}
+.place .perm{margin-top:6px;font-size:11.5px;color:#8fae4a;direction:ltr;text-align:right}
+.me{border-style:dashed}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #2f2a3a;padding:7px 10px;text-align:right}th{color:#a39db0;font-weight:600}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;background:#2b2538}.del{background:#3b2326;color:#f0a39e}.mv{background:#232f3b;color:#9cc7f0}.keep{background:#25321f;color:#b8d48c}
+.rules{columns:2;font-size:13.5px;line-height:1.9;margin:0;padding-right:18px}
+</style></head><body>
+<h1>معمارية قسم الموارد البشرية في KAYO</h1>
+<p class="sub">خريطة واحدة: كل وظيفة لها مكان واحد، والقسم مبني على حسابات KAYO وصلاحياتها وفروعها، بلا نظام موازٍ ولا مسح بيانات.</p>
+
+<h2>١) الربط مع التطبيق والمستخدمين والصلاحيات</h2>
+<div class="chain">
+  <div class="box"><b>حساب KAYO</b><small>تسجيل الدخول الوحيد (Supabase). لا دخول منفصل للموارد البشرية.</small></div><span class="ar">←</span>
+  <div class="box"><b>الدور والصلاحيات</b><small>أدوار KAYO نفسها (الإدارة ← الأدوار والصلاحيات). مفاتيح hr.* تُمنح من هناك.</small></div><span class="ar">←</span>
+  <div class="box"><b>النطاق</b><small>المنشأة ← البراند ← الفرع. السيرفر يقصر كل قراءة وكتابة على فروع الحساب.</small></div><span class="ar">←</span>
+  <div class="box"><b>الشخص</b><small>هوية واحدة لكل إنسان (الإدارة ← الأشخاص). الحساب اختياري ومربوط به.</small></div><span class="ar">←</span>
+  <div class="box"><b>الموظف</b><small>سجل الموارد البشرية مربوط بالشخص. يبقى بعد ترك العمل؛ الحساب يُوقف من الإدارة فقط.</small></div><span class="ar">←</span>
+  <div class="box"><b>وحدات الموارد البشرية</b><small>الحضور، الإجازات، الرواتب، العقود… كلها عبر دوال السيرفر platform_hr_* التي تتحقق وتسجّل في التدقيق.</small></div>
+</div>
+<p class="sub" style="margin-top:10px">الأمان من السيرفر، لا من إخفاء الأزرار. الواجهة تخفي ما لا يحق للحساب فتحه فقط لتبقى نظيفة.</p>
+
+<h2>٢) شجرة الموارد البشرية: 11 مكاناً + بوابتي</h2>
+<div class="tree">
+  <div class="place"><span class="n">1</span><b>الرئيسية</b><ul><li>ما ينتظرك (المكان الوحيد للمهام والتنبيهات)</li><li>4 مؤشرات: الموظفون، على رأس العمل، في إجازة اليوم، يحتاج إجراء</li><li>تبويب التحليلات <span>(لوحة الموارد البشرية سابقاً)</span></li><li>تبويب التنبيهات <span>(كل التنبيهات في قائمة واحدة)</span></li></ul><div class="perm">hr.view</div></div>
+  <div class="place"><span class="n">2</span><b>الموظفون</b><ul><li>قائمة واحدة بفلاتر: الكل، فريقي، الملفات الناقصة، الموقوفون</li><li>ملف الموظف: نظرة عامة، الحضور والإجازات، الرواتب، العقود والمستندات، العهد والأداء، السجل</li><li>التعديل في درج جانبي: وظيفي، شخصي، الهوية</li></ul><div class="perm">hr.view · hr.edit · hr.status · hr.sensitive</div></div>
+  <div class="place"><span class="n">3</span><b>الهيكل</b><ul><li>تبويب الإدارات والمسميات</li><li>تبويب مخطط الفريق (من يتبع من)</li></ul><div class="perm">hr.view · hr.org</div></div>
+  <div class="place"><span class="n">4</span><b>الحضور والوقت</b><ul><li>الحضور (اليوم، الاستثناءات، ملخص الموظف)</li><li>الورديات والجداول</li><li>الإجازات (الأرصدة والتقويم)</li></ul><div class="perm">hr.att.view · hr.att.edit · hr.att.approve · hr.leave.edit</div></div>
+  <div class="place"><span class="n">5</span><b>الطلبات والموافقات</b><ul><li>بانتظار موافقتي، طلباتي، كل الطلبات</li><li>المسار والسجل في درج جانبي</li></ul><div class="perm">hr.view · hr.self · hr.req.onbehalf</div></div>
+  <div class="place"><span class="n">6</span><b>العقود والمستندات</b><ul><li>تبويب العقود، تبويب مستندات الموظفين، تبويب مستندات الفروع والمنشأة</li><li>فلتر «تنتهي قريباً» بدل شاشات انتهاء منفصلة</li><li>رفع الملفات وفتحها من هنا</li></ul><div class="perm">hr.view · hr.edit</div></div>
+  <div class="place"><span class="n">7</span><b>الرواتب</b><ul><li>مسيرات الرواتب والسلف والبنود</li><li>العهد</li><li>إنهاء الخدمة والمخالصة</li></ul><div class="perm">hr.pay.view · hr.pay.run · hr.pay.approve · hr.assets · hr.offboard</div></div>
+  <div class="place"><span class="n">8</span><b>التوظيف</b><ul><li>الوظائف، مسار المرشحين، العرض، التعيين</li></ul><div class="perm">hr.recruit</div></div>
+  <div class="place"><span class="n">9</span><b>الأداء والتدريب والمخالفات</b><ul><li>تبويب الأداء، تبويب التدريب، تبويب المخالفات والمكافآت</li></ul><div class="perm">hr.perf · hr.training · hr.cases</div></div>
+  <div class="place"><span class="n">10</span><b>التقارير</b><ul><li>عدد، حركة، حضور، إجازات، رواتب، إضافي؛ Excel وPDF</li></ul><div class="perm">hr.reports</div></div>
+  <div class="place"><span class="n">11</span><b>الإعدادات</b><ul><li>أنواع الإجازات، المسارات، قواعد الحضور، العطلات</li><li>تبويب سجل التدقيق</li></ul><div class="perm">hr.settings · hr.audit</div></div>
+  <div class="place me"><b>بوابتي (للموظف)</b><ul><li>حضوري، رصيدي، طلباتي، قسائمي، عهدي، فريقي إن كان مديراً</li></ul><div class="perm">hr.self</div></div>
+</div>
+
+<h2>٣) ما يُدمج وما يُلغى (بلا مسح أي بيانات)</h2>
+<table><tr><th>الموجود اليوم</th><th>المكان الجديد</th><th></th></tr>
+<tr><td>لوحة الموارد البشرية</td><td>الرئيسية ← تبويب التحليلات</td><td><span class="tag mv">يُنقل</span></td></tr>
+<tr><td>التنبيهات + تنبيهات الموظفين (الصفحة القديمة)</td><td>الرئيسية ← ما ينتظرك + تبويب التنبيهات</td><td><span class="tag mv">يُدمج</span></td></tr>
+<tr><td>صفحة «المستندات والعقود» القديمة (لوحة/موظفون/تنبيهات)</td><td>قائمة موظفينها اتشالت؛ رفع الملفات بقى في مستندات الموظفين، ومستندات الفروع تبويب في مكان 6</td><td><span class="tag del">تُلغى الواجهة فقط</span></td></tr>
+<tr><td>فريقي، إكمال الملفات</td><td>الموظفون ← فلاتر</td><td><span class="tag mv">يُدمج</span></td></tr>
+<tr><td>مخطط الفريق</td><td>الهيكل ← تبويب</td><td><span class="tag mv">يُدمج</span></td></tr>
+<tr><td>العقود، مستندات الموظفين</td><td>العقود والمستندات ← تبويبان</td><td><span class="tag mv">يُدمج</span></td></tr>
+<tr><td>سجل التدقيق</td><td>الإعدادات ← تبويب</td><td><span class="tag mv">يُنقل</span></td></tr>
+<tr><td>الإدارة ← الهيكل الإداري (الأدوار الوظيفية وقواعد التبعية)</td><td>يبقى في الإدارة؛ يعرض نفس شكل شجرة الهيكل، وأسماء لا إيميلات، وعدد صحيح</td><td><span class="tag keep">يُنظم</span></td></tr>
+<tr><td>الإدارة ← الأدوار والصلاحيات</td><td>يبقى في الإدارة: الأدوار يميناً، صلاحيات الدور يساراً بمجموعات وبحث وشريط حفظ</td><td><span class="tag keep">يُنظم</span></td></tr>
+</table>
+
+<h2>٤) قواعد ثابتة</h2>
+<ul class="rules"><li>كل وظيفة لها مكان واحد؛ لا شاشة مكررة.</li><li>المسار فوق كل شاشة هو طريق الرجوع الوحيد.</li><li>كارت أو صف بلا بيانات لا يظهر؛ مكانه سطر بالخطوة التالية.</li><li>العنوان يطابق الرقم، والرقم واحد في كل مكان.</li><li>التصميم يُجرَّب على بيانات مثل بياناتك الحقيقية قبل النشر.</li><li>لا مسح بيانات، ولا تغيير معنى أي صلاحية أو صلاحيات أي حساب.</li></ul>
+</body></html>

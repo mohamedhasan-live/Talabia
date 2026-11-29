@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الهيكل التنظيمي في KAYO: الأقسام والمجموعات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:34px 38px;background:#16131c;color:#ece8f4;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;width:1500px;line-height:1.7}
+h1{margin:0 0 6px;font-size:28px}h2{margin:26px 0 10px;font-size:19px;color:#cdb8f0}.sub{color:#a39db0;font-size:14px;margin:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.b{border:1px solid #3a3446;background:#211c2a;border-radius:14px;padding:14px 16px}.b b{display:block;font-size:15.5px;margin-bottom:4px}.b small{color:#a39db0;font-size:12.5px}
+.b ul{margin:6px 0 0;padding-right:18px;font-size:13px;color:#d6d0e2}
+.k{direction:ltr;display:inline-block;font-size:11.5px;color:#8fae4a}
+.chain{display:flex;gap:8px;align-items:stretch}.chain .b{flex:1}.ar{align-self:center;color:#8b7cf6;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #2f2a3a;padding:7px 10px;text-align:right;vertical-align:top}th{color:#a39db0;font-weight:600}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:11.5px;background:#2b2538}.new{background:#25321f;color:#b8d48c}.chg{background:#232f3b;color:#9cc7f0}
+.ex{font-size:12.5px;color:#cfc9da}
+</style></head><body>
+<h1>الهيكل التنظيمي: أقسام وظيفية ومجموعات وظيفية</h1>
+<p class="sub">مكان واحد للهيكل كله، جوه الإدارة ← المنشأة والفروع، بنفس شكلها وخريطتها. الموارد البشرية والفروع والبراندات والمهام كلهم بيقروا منه. بيتعمل تلقائي من البيانات، وبيتعدل يدوي، واليدوي ليه الأولوية دايماً.</p>
+
+<h2>١) الطبقات</h2>
+<div class="chain">
+  <div class="b"><b>المنشأة ← البراند ← الفرع</b><small>زي ما هي النهارده. ده المكان.</small></div><span class="ar">←</span>
+  <div class="b"><b>القسم الوظيفي</b><small>المطبخ، الصالة والكاشير، المخازن، الصيانة، الإدارة، المالية… القسم إما مركزي، أو موجود في كل الفروع، أو في فروع مختارة. وممكن يكون له أقسام فرعية تحته.</small></div><span class="ar">←</span>
+  <div class="b"><b>رئيس القسم</b><small>لكل قسم رئيس. ولو القسم موجود في كذا فرع، يبقى له رئيس في كل فرع. مثال: رئيس المطبخ في فرع الحمراء.</small></div><span class="ar">←</span>
+  <div class="b"><b>الموظف</b><small>في قسم واحد بس. ومن قسمه وفرعه بيتعرف مديره ومين بيوافق على طلباته.</small></div>
+</div>
+<div class="two" style="margin-top:12px">
+  <div class="b"><b>المجموعة الوظيفية</b><small>جنب الأقسام، مش جواها. الشخص ممكن يبقى في أكتر من مجموعة، زي: الشيفات، ومساعدين الشيفات، والكاشير، والسواقين، والمشرفين، وفريق الافتتاح.</small>
+    <ul><li>يدوي: تضيف الشخص للمجموعة، أو تشيله منها.</li><li>بقاعدة: زي "كل اللي مسماه شيف"، أو "كل قسم المطبخ في البراند ده"، أو "كل اللي دوره مشرف".</li><li>اليدوي بيكسب: لو شلت حد يدوي، القاعدة متقدرش ترجّعه.</li></ul></div>
+  <div class="b"><b>التلقائي واليدوي</b><small>كل سطر في الهيكل عليه علامة: "تلقائي" أو "يدوي".</small>
+    <ul><li>التلقائي بيتحسب من البيانات الموجودة: مسمى الموظف، وفرعه، ودوره الوظيفي، ومديره. بيظهر كـ"اقتراح"، وإنت تعتمده بضغطة.</li><li>أي حاجة بتعدلها إيدك بتبقى "يدوي"، والحساب التلقائي مبيغيرهاش تاني.</li><li>زرار "أعد الحساب" بيحدّث التلقائي بس.</li></ul></div>
+</div>
+
+<h2>٢) مثال من شغلك</h2>
+<table><tr><th>القسم</th><th>النطاق</th><th>الرئيس</th><th>مين جواه (أمثلة)</th><th>المجموعات اللي بيقطعها</th></tr>
+<tr><td>الإدارة</td><td>مركزي</td><td>المدير العام</td><td>المدير العام، والمحاسب، والموارد البشرية</td><td>الإدارة العليا</td></tr>
+<tr><td>المخازن والتوريد</td><td>مركزي</td><td>مدير المخازن</td><td>أمناء المخازن، والسواقين</td><td>السواقين</td></tr>
+<tr><td>المطبخ المركزي</td><td>مركزي</td><td>الشيف التنفيذي</td><td>الشيفات، ومساعدين الشيفات</td><td>الشيفات، ومساعدين الشيفات</td></tr>
+<tr><td>الصيانة</td><td>مركزي</td><td>مسؤول الصيانة</td><td>الفنيين</td><td></td></tr>
+<tr><td>تشغيل الفرع (الصالة والكاشير)</td><td>كل الفروع</td><td>مدير كل فرع</td><td>الكاشير، والباريستا، والعاملين</td><td>الكاشير، وفريق الافتتاح</td></tr>
+<tr><td>مطبخ الفرع</td><td>فروع مختارة</td><td>رئيس مطبخ كل فرع</td><td>شيفات الفرع</td><td>الشيفات</td></tr>
+</table>
+
+<h2>٣) مين بيقرا منه</h2>
+<div class="row">
+  <div class="b"><b>الموارد البشرية</b><small>الموظف ← قسمه ← مديره، وده اللي بيحدد خطوة "المدير المباشر" في كل طلب. فلاتر الموظفين بالقسم والمجموعة. ومخطط الفريق بيترسم من الهيكل.</small></div>
+  <div class="b"><b>المهام</b><small>تسند مهمة لقسم أو لمجموعة، زي "كل الشيفات" أو "مطبخ فرع الحمراء". الاعتماد بيروح لرئيس القسم.</small></div>
+  <div class="b"><b>الفروع والبراندات</b><small>صفحة الفرع بتعرض أقسامه ورؤسائها وعدد ناس كل قسم. والبراند بيعرض أقسامه المشتركة.</small></div>
+</div>
+
+<h2>٤) اللي هيتدمج (من غير ما حاجة تتمسح)</h2>
+<table><tr><th>الموجود</th><th>هيبقى</th></tr>
+<tr><td>الموارد البشرية ← الهيكل (الإدارات والأقسام)</td><td>نفس البيانات بالظبط، بس بقت هي "الأقسام الوظيفية"، وتتعدّل من الإدارة ← المنشأة والفروع. الموارد البشرية بتعرضها للقراءة، ومعاها رابط للتعديل.</td></tr>
+<tr><td>الموارد البشرية ← المسميات الوظيفية</td><td>زي ما هي، والمسمى مربوط بقسم. والمسمى مدخل من مداخل القواعد، زي "كل الشيفات".</td></tr>
+<tr><td>الإدارة ← التسلسل الإداري (الأدوار الوظيفية وقواعد التبعية)</td><td>بيفضل للحسابات والمهام. لكن لو الموظف ليه قسم، مديره بيتاخد من رئيس قسمه. ولو القسم ملوش رئيس، بيرجع للقاعدة القديمة.</td></tr>
+<tr><td>مخطط الفريق</td><td>بيترسم من الهيكل الجديد: القسم، ثم رئيسه، ثم ناسه.</td></tr>
+</table>
+
+<h2>٥) ترتيب الشغل</h2>
+<div class="row">
+  <div class="b"><b>أ. قاعدة البيانات</b><small>إضافات بس، من غير مسح ولا تغيير لأي بيانات موجودة. هتتبعتلك بالظبط قبل ما تتنفذ.</small></div>
+  <div class="b"><b>ب. شاشة الهيكل</b><small>في الإدارة ← المنشأة والفروع. القسم بطاقة، وبتفتح نافذة في نص الشاشة فيها النطاق والرئيس في كل فرع والناس. والمجموعات بطاقات جنبها.</small></div>
+  <div class="b"><b>ج. الربط</b><small>الموارد البشرية (المدير والموافقات والفلاتر)، والمهام (الإسناد لقسم أو مجموعة)، والفروع. وبعدها اختبار كل دور وكل فرع، والطلبية لازم تفضل صفر فرق.</small></div>
+</div>
+<p class="sub" style="margin-top:14px">الصلاحيات: من غير مفاتيح جديدة. التعديل بصلاحية "إدارة الهيكل" (<span class="k">hr.org</span> أو <span class="k">org.edit</span>)، والقراءة بصلاحية "عرض الموظفين" أو "عرض الهيكل" (<span class="k">hr.view</span> أو <span class="k">org.view</span>).</p>
+</body></html>

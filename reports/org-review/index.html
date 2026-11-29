@@ -1,0 +1,32 @@
+<title>الهيكل التنظيمي KAYO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+/* layout: the architecture picture, then the database additions as a short list to approve */
+:root{--bg:#16131c;--card:#211c2a;--line:#3a3446;--fg:#ece8f4;--muted:#a39db0;--plum:#cdb8f0;--ok:#8fae4a;color-scheme:dark;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);line-height:1.75}
+.wrap{max-width:1500px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:26px;text-wrap:balance}h2{margin:30px 0 10px;font-size:19px;color:var(--plum)}
+p{max-width:75ch}.muted{color:var(--muted)}
+img{display:block;width:100%;max-width:100%;border:1px solid var(--line);border-radius:10px}
+ol{margin:0;padding-right:20px;max-width:90ch}ol li{margin:6px 0}
+code{direction:ltr;unicode-bidi:isolate;font-size:12.5px;color:var(--ok)}
+.ask{margin-top:30px;padding:18px 20px;border:1px solid var(--plum);border-radius:14px;background:var(--card);max-width:80ch}
+.ask b{display:block;font-size:17px;margin-bottom:4px}
+</style>
+<div class="wrap" dir="rtl" lang="ar">
+  <h1>الهيكل التنظيمي: أقسام وظيفية ومجموعات وظيفية</h1>
+  <p class="muted">ده التعديل 7. المعمارية أولاً، وتغييرات قاعدة البيانات تحتها. مفيش أي حاجة اتنفذت في قاعدة البيانات لسه.</p>
+  <img src="ORG-STRUCTURE.png" alt="معمارية الهيكل التنظيمي">
+  <h2>تغييرات قاعدة البيانات اللي محتاج موافقتك عليها</h2>
+  <p>كلها إضافات بس. مفيش جدول هيتمسح، ولا عمود هيتشال، ولا بيانات موجودة هتتغير.</p>
+  <ol>
+    <li><b>الأقسام الموجودة في الموارد البشرية</b> (<code>hr_departments</code>): هيتضاف لها النطاق، يعني مركزي أو كل الفروع أو فروع مختارة، ومعاه الفروع المختارة، وعلامة "تلقائي/يدوي"، والترتيب. الأقسام الموجودة هتبقى "مركزي" زي ما هي.</li>
+    <li><b>جدول جديد لرؤساء الأقسام</b> (<code>org_department_heads</code>): رئيس لكل قسم في كل فرع، أو رئيس مركزي واحد.</li>
+    <li><b>جدول جديد للمجموعات</b> (<code>org_groups</code>): اسم المجموعة وقاعدتها، زي مسميات أو أقسام أو أدوار أو فروع أو براندات.</li>
+    <li><b>جدول جديد لأعضاء المجموعات</b> (<code>org_group_members</code>): الشخص في المجموعة، وهل اتضاف يدوي ولا بالقاعدة، وهل اتشال يدوي. اللي اتشال يدوي القاعدة متقدرش ترجّعه.</li>
+    <li><b>دوال السيرفر</b>: قراءة الهيكل، وحفظ القسم ورئيسه، وحفظ المجموعة وأعضائها، وإعادة حساب الجزء التلقائي بس، و"مين مدير الموظف ده". كل واحدة فيها نفس فحص الصلاحيات والنطاق والتدقيق اللي في الموارد البشرية.</li>
+  </ol>
+  <p class="muted">الصلاحيات: مفيش مفاتيح جديدة. التعديل بـ <code>hr.org</code> أو <code>org.edit</code>، والقراءة بـ <code>hr.view</code> أو <code>org.view</code>.</p>
+  <div class="ask"><b>لو موافق، اكتب "نفّذ الهيكل"</b>وأنا أضيف التغييرات دي لقاعدة البيانات، وبعدها أبني الشاشة والربط وأختبرهم وأنزّلهم. ولو عايز تغيّر حاجة في المعمارية، قولّي رقم الجزء.</div>
+</div>

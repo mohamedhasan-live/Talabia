@@ -1,13 +1,13 @@
 {
- "version": "1.7.450",
+ "version": "1.7.488",
  "minShell": "1.7.139",
- "at": "2026-11-25T23:31:27.413Z",
- "notes": "الموارد البشرية تعمل في نسخة المتصفح: شاشات HRMS تقرأ وتكتب عبر دوال السيرفر بنفس صلاحيات الحساب، مع بقاء صفحة المستندات القديمة على الديسكتوب",
+ "at": "2026-11-29T00:34:36.338Z",
+ "notes": "الأشخاص والحسابات: زر «فتح» واحد لكل سطر بدل «التفاصيل» و«الحساب». نافذة الشخص فيها ثلاثة تبويبات: البيانات، وأين يعمل، وحساب الدخول (أو إنشاؤه)، دون تكرار الاسم.",
  "files": [
   {
    "path": "ai.js",
-   "size": 85900,
-   "sha256": "6367741031d09b7aef079b86716a81e266e77e1e8863fb0ed450cd6461bc5b11"
+   "size": 86901,
+   "sha256": "bb03400cbcaf61c772816ff5e12ee8f824872bc44c739b2686cd52bb497ccb9b"
   },
   {
    "path": "app/expiry/icons/apple-touch-icon.png",
@@ -31,8 +31,8 @@
   },
   {
    "path": "app/expiry/icons/icon.svg",
-   "size": 1317,
-   "sha256": "6c8f689462628bf370a1551a27325417928febb6eccb00cad7d9f26a44f17cd3"
+   "size": 1332,
+   "sha256": "b122cac9b120be8f64393c57633e47f123511d50a6ebafc5b5631d53ccfb8bd1"
   },
   {
    "path": "app/expiry/index.html",
@@ -56,8 +56,8 @@
   },
   {
    "path": "app/expiry/print-preload.js",
-   "size": 715,
-   "sha256": "f47709385e630b4bf79243132eea35ff1da1529380284431b10a2554731926c8"
+   "size": 727,
+   "sha256": "bffdb22ce9bdc7e01a5168c6368dda6bad49dfad4d6ea1f5e4310c5f57e7f8df"
   },
   {
    "path": "app/expiry/print.html",
@@ -66,18 +66,18 @@
   },
   {
    "path": "app/expiry/print.js",
-   "size": 7563,
-   "sha256": "90f98c779455d606640cdac4015c67176adb0c317e6ced766ca43766c9abc429"
+   "size": 7662,
+   "sha256": "4f41f390266d5fbdfc1c1e7bee2a89044335e345677f5ccf87315ec1fd065066"
   },
   {
    "path": "app/expiry/talabia-host.js",
-   "size": 9306,
-   "sha256": "dbf57a28726a141dda3db755f23a2a62c69a92612cb4b735aff22c1c53adb799"
+   "size": 9407,
+   "sha256": "5e9b0043df528a93c9e779d5ed7d86340849394b27bcfcd24dc9c40450b8dc61"
   },
   {
    "path": "app/expiry/vendor/exceljs.min.js",
-   "size": 947702,
-   "sha256": "7e49da68588e250dbb8bba190d2caa8ab3787cc0284bda1d8b2f805c4df742c9"
+   "size": 947746,
+   "sha256": "9c1e565dbd15b28dfd9546271e46f86b17128c9e4d0b65aa9abb6dae734cdf1a"
   },
   {
    "path": "app/expiry/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgtIU.woff2",
@@ -236,23 +236,23 @@
   },
   {
    "path": "app/expiry/vendor/fonts/fonts.css",
-   "size": 12359,
-   "sha256": "c899f0362b612e50e02915b9d3cceeb8cbe3f8100e9afff8b8fabb80c0bb7145"
+   "size": 12612,
+   "sha256": "da4e0dca341fc0d73646fe22731dced087dd63d1dffd54050eee2cd939012d31"
   },
   {
    "path": "app/expiry/web-host.js",
-   "size": 17724,
-   "sha256": "e0751e27248b5e7e64e5c0afa5ff35e5b7a825ae8c64e5918db7ff0835c9cdc3"
+   "size": 18082,
+   "sha256": "469d28db86d583ab9387952e4074ca0a4d462eaf9b64b27d317c8151f198afc2"
   },
   {
    "path": "app/index.html",
-   "size": 3211384,
-   "sha256": "127b71827e5d2c321cb1f9d1504f7297c7488047ea5936c48024d9d86a1692a9"
+   "size": 3503632,
+   "sha256": "49810a7708f8d3239bcc927f440542128f1bb56aaf8c4a567e1add72643217bd"
   },
   {
    "path": "app/print-preload.js",
-   "size": 715,
-   "sha256": "f47709385e630b4bf79243132eea35ff1da1529380284431b10a2554731926c8"
+   "size": 727,
+   "sha256": "bffdb22ce9bdc7e01a5168c6368dda6bad49dfad4d6ea1f5e4310c5f57e7f8df"
   },
   {
    "path": "app/print.html",
@@ -261,13 +261,13 @@
   },
   {
    "path": "app/print.js",
-   "size": 7472,
-   "sha256": "ee6f671223b4a9a4c36fcd8f54720963d1a888556b8017e0a4609ebcbfd78f63"
+   "size": 7571,
+   "sha256": "03fa7b027c06ce6ce9736757a4c93b6093d66bf2f1791ed7476d3b74c24bfa05"
   },
   {
-   "path": "app/tasks/assets/index-P127D5OA.js",
-   "size": 3150966,
-   "sha256": "b35b3645d04f6b27a0327ed5db6ad3527e9d70107036ee87679015d440fa752a"
+   "path": "app/tasks/assets/index-CnV6VnHk.js",
+   "size": 3152531,
+   "sha256": "e96f147e06dae6273681d861e4c558b043ec1c8e1b1596957c39578f978e33c7"
   },
   {
    "path": "app/tasks/assets/pdf.worker.min-CjEcRF4W.mjs",
@@ -297,7 +297,7 @@
   {
    "path": "app/tasks/index.html",
    "size": 4180,
-   "sha256": "e03118018f6679663050ba81c238ffbdd23e7da68f747720cba6d58a744c9456"
+   "sha256": "0454565d7785a6573f80cbd7d8296c691c3903b34aba97a97632512157deac22"
   },
   {
    "path": "app/tasks/sounds/alarm.wav",
@@ -331,18 +331,18 @@
   },
   {
    "path": "app/vendor/face/LICENSE",
-   "size": 1067,
-   "sha256": "9a3442b79acaf4fbc7c2e07b7e2d8f84af9bb3871bf08a69d80304ab00640e9a"
+   "size": 1088,
+   "sha256": "d645d215512567931b568d30dcc5e3c5255f1b9dca8c3e4d1cc4c0aa3c318bfa"
   },
   {
    "path": "app/vendor/face/face-api.js",
-   "size": 1333943,
-   "sha256": "0160f7af3a8c78cece45c7ecc765383bad74becfd438bb787cdd627b2d6f2cf6"
+   "size": 1338952,
+   "sha256": "3601cff694ff956c47ed21eb1d455f07a004591051361cf436a89eb98eb4747e"
   },
   {
    "path": "app/vendor/face/face-models.js",
-   "size": 8978472,
-   "sha256": "be6034aa36439022f016fc92700d53b13b0b472671caab52a70f234b998f7efe"
+   "size": 8978474,
+   "sha256": "6bb804a5c0bdf57e7fd4ff358934a5da93b7f5b40f6fdb3c0179253c3a7be499"
   },
   {
    "path": "app/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgtIU.woff2",
@@ -501,18 +501,18 @@
   },
   {
    "path": "app/vendor/fonts/fonts.css",
-   "size": 12359,
-   "sha256": "c899f0362b612e50e02915b9d3cceeb8cbe3f8100e9afff8b8fabb80c0bb7145"
+   "size": 12612,
+   "sha256": "da4e0dca341fc0d73646fe22731dced087dd63d1dffd54050eee2cd939012d31"
   },
   {
    "path": "app/vendor/xlsx.js",
-   "size": 881727,
-   "sha256": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99"
+   "size": 881749,
+   "sha256": "06b0589566e576e48d0da0c357c804bef26fd09f7e7e8e9fee3ee2d582a51b48"
   },
   {
    "path": "auth.js",
-   "size": 6629,
-   "sha256": "0f45f3c78508646b37c2c831d7ee7503f87b3ac4d6e34137e65c6305d90bd876"
+   "size": 6777,
+   "sha256": "6f3b28ed984debb9c8d6d4aa9a914a954ac0e0a470616b686fa87184d7029e13"
   },
   {
    "path": "brand.js",
@@ -526,58 +526,58 @@
   },
   {
    "path": "catalog.js",
-   "size": 3650,
-   "sha256": "2b56a700c7047385ac3e453b11d974fba6850a0acba6dca5e623ba1b9d8d8e35"
+   "size": 3719,
+   "sha256": "246d8312d992841c377b6592564e6a74e93d6c4cd4a9973bbae0fab781eaf6e5"
   },
   {
    "path": "cloud.js",
-   "size": 20856,
-   "sha256": "e6d5b3f02909b6f3f5a4a8ede1c2666d8d1efee63053d36da8fb98014503bd73"
+   "size": 21287,
+   "sha256": "40706d7b1c2be8df3ba25ddf9d9da5cdd831bd3f0c604857df26fee95488f44f"
   },
   {
    "path": "cloud.json",
-   "size": 352,
-   "sha256": "85e1f3dc54addbd28f30f20634e81dfb770072f2d70673cb37b54f5801915d40"
+   "size": 359,
+   "sha256": "d71cb61883699488e6815c9073a71affb6f54bb0b7ebc80e77c2b37ed80d8d7e"
   },
   {
    "path": "main.js",
-   "size": 71005,
-   "sha256": "ee1c62bfd303a1de8b8ad6195d83edde99dea32c3359bbbd9635a56827ab61e1"
+   "size": 72362,
+   "sha256": "867668c5f83921578a8a6f1017e3fb6c1c56cc7d3c673bd6b697cfbfb3153af6"
   },
   {
    "path": "odoo.js",
-   "size": 11469,
-   "sha256": "812d17521eab332c80279f5e7126e0124e68826ebad4c6639e2f3d90f12cdba2"
+   "size": 11658,
+   "sha256": "bb6b913bbc3c3da8c8fc8e62b0569c1842b9869d657163a0469c0d167027ff9c"
   },
   {
    "path": "prebackup.js",
-   "size": 3515,
-   "sha256": "1314d63ee362de8e51a451661ade085a48f05489e2abf159445764a2e5b54422"
+   "size": 3577,
+   "sha256": "cf17865b696fd05756e15c8f9b7198618584a10df5a8389b9d9d2c592744a14d"
   },
   {
    "path": "preload.js",
-   "size": 5859,
-   "sha256": "ac174754438c25cb68dc686dcf7f25068793ac49e6444755f1d840ab6bcf5349"
+   "size": 5951,
+   "sha256": "a49b97f49d12d2dbdca7081e0be9266c8304ac3d2c736f1a1d763e069b7b963c"
   },
   {
    "path": "store.js",
-   "size": 2788,
-   "sha256": "4780b7c995095d633d63d10b754f2bb60c0bef68b121d0ee7f671956f16faf7d"
+   "size": 2873,
+   "sha256": "27867f7481dd929918fc920b68561bf98cbeaec75533cfd74cec82754a94d688"
   },
   {
    "path": "updater.js",
-   "size": 5258,
-   "sha256": "0e35112169a3b2bfab3823f8ce0af4bcc9c809934d051b40dbb0f44f60574d14"
+   "size": 5335,
+   "sha256": "784ff5f8f9c00b2294d0a4eb20b57ad1e4191d0a00e13735185318079417f326"
   },
   {
    "path": "web.js",
-   "size": 24622,
-   "sha256": "9bbca29cb54d19691a924929f43b75764be666f1c677c5906216ca884243c2dc"
+   "size": 24925,
+   "sha256": "511b9f23398e155eda68d4d15f4914cced87a62b00e0e019216049100a0392fd"
   },
   {
    "path": "workspace.js",
-   "size": 22893,
-   "sha256": "f946514e126ee5ba1eff967ee715e9dcfd7cb575ee1b6d3d9298fdbd74223a8f"
+   "size": 23391,
+   "sha256": "b0f902584f006e34c77f1d697a3c4b2722ad929e1772c9e718ee724e677966c8"
   }
  ]
 }

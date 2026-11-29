@@ -17,20 +17,22 @@ runReal(async (ev) => {
     var out={};
     S.tab="hrdash"; render(); await __w(400); out.tiles=document.querySelectorAll("#view .hrTile").length; out.payCard=!!document.querySelector("#view .hrPayKpi");
     S.tab="hremps"; HRM.st=""; render(); await __w(300); out.rows=document.querySelectorAll("#view .hrRow").length;
-    document.querySelector('#view .hrRow[data-hremp="e1"] td:nth-child(2)').click(); await __w(300); out.tabs=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump });
-    document.querySelector('#view .hrJumpB[data-hrjump="job"]').click(); await __w(200); calls.length=0; document.querySelector('#view .hrSave').click(); await __w(300);
+    document.querySelector('#view .hrRow[data-hremp="e1"] td:nth-child(2)').click(); await __w(300); out.tabs=Array.prototype.map.call(document.querySelectorAll("#view .hrSec"),function(b){ return b.id.slice(4) }); out.ftabs=document.querySelectorAll("#view .hrFTab").length; out.shown=document.querySelectorAll("#view .hrSec:not([hidden])").length;
+    document.querySelector('#view .hrFHero [data-hrfe="job"]').click(); await __w(200); out.forms=Array.prototype.map.call(document.querySelectorAll('#alModal .hrForm[data-part]'),function(f){ return f.dataset.part }); out.drawer=!!document.querySelector('#alModal.hrDrawer');
+    document.querySelector('#alModal [data-hrfe2="personal"]').click(); await __w(100); calls.length=0; document.querySelector('#alModal .hrForm[data-part="personal"] .hrSave').click(); await __w(300);
     out.saveFns=calls.map(function(c){ return c[0] }); var prof=(calls.filter(function(c){ return c[0]==="platform_hr_profile_save" })[0]||[])[1]; out.kept=prof?prof.p_d.birth_date+"|"+prof.p_d.address+"|"+prof.p_d.gender:"";
     document.getElementById("hrStatusBtn").click(); await __w(200); out.next=Array.prototype.map.call(document.querySelectorAll('#alModal select[data-f="to"] option'),function(o){ return o.value }); alClose();
-    window.__payNone=true; HRM.file={}; HRM.tab="over"; render(); await __w(300); out.tabsNoPay=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump });
-    HRM.emp=null; S.tab="hrorg"; render(); await __w(300); out.nodes=document.querySelectorAll("#view .hrNode").length;
+    window.__payNone=true; HRM.file={}; HRM.tab="over"; render(); await __w(300); out.tabsNoPay=Array.prototype.map.call(document.querySelectorAll("#view .hrSec"),function(b){ return b.id.slice(4) });
+    HRM.emp=null; S.tab="hrorg"; render(); await __w(300); out.nodes=document.querySelectorAll("#view table.hrT tbody tr").length+"|"+(HRM.org&&HRM.org.positions||[]).length;
     return JSON.stringify(out) })()`));
-  check('the dashboard draws six tiles from the server, and no pay card when the server sends no pay figures', r.tiles === 6 && !r.payCard, J(r));
+  check('the dashboard draws its figures from the server (a figure of 0 is left out: total, working, new and on probation here), and no pay card when the server sends no pay figures', r.tiles === 4 && !r.payCard, J(r));
   check('the employees list hides the archived unless asked', r.rows === 2, J(r));
-  check('the file has its jumps, pay among them when the server sends pay', ['personal','official','job','pay','contracts','docs','history'].every(k => r.tabs.indexOf(k) >= 0), J(r.tabs));
+  check('the file: a read-only summary, pay when the server sends pay, one tab at a time; the job, personal and identity forms in a side drawer', ['sum','pay','contracts','docs','history'].every(k => r.tabs.indexOf(k) >= 0) && r.tabs.indexOf('personal') < 0 && r.ftabs >= 5 && r.shown < r.tabs.length && J(r.forms) === J(['job','personal','official']) && r.drawer, J(r));
   check('saving a tab sends the base record and the whole profile, keeping what other tabs hold', r.saveFns[0] === 'platform_hr_upsert' && r.saveFns.indexOf('platform_hr_profile_save') > 0 && r.kept === '1995-04-02|الرياض|m', J(r));
   check('a state change offers only the allowed steps from نشط', J(r.next) === J(['on_leave','suspended','resigned','terminated']), J(r.next));
   check('no pay tab when the server sends no pay', r.tabsNoPay.indexOf('pay') < 0, J(r.tabsNoPay));
-  check('the organisation draws its tree', r.nodes === 2, J(r));
+  // 1.7.473 (owner edit 9): the departments are in الأقسام والمجموعات; this screen is المسميات الوظيفية, a line per title
+  check('المسميات الوظيفية lists every title, a line each', /^(\d+)\|\1$/.test(r.nodes) && r.nodes !== '0|0', J(r));
   // phase 3: attendance and the weekly schedule (stand-in server)
   const a = JSON.parse(await ev(`(async function(){ var calls=window.__calls; var day=ymd(today());
     var att={days:[{employee_id:"e1",work_date:day,branch:"كانوليه النرجس",state:"late",scheduled_min:420,worked_min:495,late_min:25,early_min:0,overtime_min:75,short_min:0,first_in:new Date().toISOString(),last_out:null,flags:[],approved:false},{employee_id:"e2",work_date:day,branch:"كانوليه الحمراء",state:"incomplete",scheduled_min:420,worked_min:0,flags:["missing_out"],approved:false}],schedules:[{employee_id:"e1",work_date:day,shift_id:"s1",off:false,start_at:new Date().toISOString(),end_at:new Date().toISOString(),break_minutes:60}],punches:[]};
@@ -53,7 +55,7 @@ runReal(async (ev) => {
     hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_requests:reqs,platform_hr_leave_types:[{id:"t1",name:"سنوية",paid:true,pay_pct:100,annual_days:21,uses_balance:true,source_note:"نظام العمل"}],platform_hr_balances:[{employee_id:"e1",type_id:"t1",opening:21,adjust:0,taken:3,balance:18}],platform_hr_flows:[{kind:"leave",name:"الإجازات",steps:[{who:"manager"},{who:"hr"}],escalate_days:3}],
       platform_hr_shifts:{shifts:[],holidays:[{day:"2026-12-02",name:"اليوم الوطني"}],settings:[]},platform_hr_request_decide:{status:"approved"}}; return R[fn]!==undefined?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
     HRQ.list={}; HRQ.types=null; HRQ.bal=null; HRQ.flows=null; HRA.shifts=null; var out={};
-    HRQ.view="todo"; S.tab="hrreq"; render(); await __w(400); out.rows=document.querySelectorAll("#view .hrqRow").length; out.late=!!document.querySelector("#view .hrqLate"); out.btns=document.querySelectorAll("#view .hrqDo").length;
+    HRQ.view="todo"; S.tab="hrreq"; render(); await __w(400); out.rows=document.querySelectorAll("#view .hrInboxI").length; out.late=!!document.querySelector("#view .hrqLate"); out.btns=document.querySelectorAll("#view .hrqDo").length;
     calls.length=0; document.querySelector('#view .hrqDo[data-d="approved"]').click(); await __w(300); out.decide=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" }).map(function(c){ return c[1].p_decision });
     var kp=window.prompt; window.prompt=function(){ return "" }; calls.length=0; HRQ.list={}; render(); await __w(300); document.querySelector('#view .hrqDo[data-d="rejected"]').click(); await __w(200); out.rejectNoReason=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" }).length; window.prompt=kp;
     S.tab="hrleave"; render(); await __w(400); out.bal=(document.querySelector("#view .hrT tbody td b.num")||{}).textContent;
@@ -169,7 +171,7 @@ runReal(async (ev) => {
     hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_contracts:[{id:"c1",employee:"أحمد",nationality:"سعودي",branch:"ب1",contract_no:"C-2026-0001",contract_type:"fixed",start_date:"2026-01-01",end_date:"2026-12-31",state:"active",status:"active",days_left:39,salary:5000,version:1,job_title:"كاشير",hours_week:48,probation_days:90},{id:"c2",employee:"سارة",contract_no:"C-2026-0002",start_date:"2026-02-01",state:"draft",status:"draft",version:1}],
       platform_hr_templates:[{id:"t1",name:"قالبنا",active:true,body:"العقد {{رقم_العقد}} للموظف {{الاسم}} براتب {{الراتب}} و{{حقل_مجهول}}"}],platform_hr_contract_step:{}}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
     hrcReset(); HRC.tab="list"; HRC.st=""; var out={}; S.tab="hrcontracts"; render(); await __w(400);
-    out.rows=document.querySelectorAll("#view .hrT tbody tr").length; out.soon=/ينتهي خلال 60 يوما?ً? <b class="num">1/.test(document.querySelector("#view .alChips").innerHTML);
+    out.rows=document.querySelectorAll("#view .hrT tbody tr").length; var sc=document.querySelector('#view [data-hrcst="soon"]'); out.soon=!!sc&&/تنتهي قريبا/.test(sc.textContent)&&sc.querySelector("b").textContent==="1"; out.soonT=sc?sc.textContent:"";
     out.draftBtns=document.querySelectorAll('#view [data-hrcs="activate"]').length; out.renew=document.querySelectorAll('#view [data-hrcs="renew"]').length;
     calls.length=0; document.querySelector('#view [data-hrcs="end"]').click(); await __w(100); out.endNoReason=calls.filter(function(c){ return c[0]==="platform_hr_contract_step" }).length;
     var pr=null, kpr=hrpPrint; hrpPrint=function(h){ pr=h }; document.querySelector('#view .hrcPr[data-id="c1"]').click(); await __w(50); hrpPrint=kpr; out.print=pr&&/C-2026-0001/.test(pr)&&/أحمد/.test(pr)&&/5,000\\.00/.test(pr)&&/\\{\\{حقل_مجهول\\}\\}/.test(pr);
@@ -187,7 +189,7 @@ runReal(async (ev) => {
     calls.length=0; document.querySelector("#alModal #hrdF button[type=submit]").click(); await __w(200); var u=calls.filter(function(c){ return c[0]==="platform_doc_upsert" })[0]; out.up=u?(u[1].p_d.id+"|"+u[1].p_d.owner_kind+"|"+u[1].p_d.renewal_date+"|"+J(u[1].p_d.alert_days)):"";
     document.querySelector('#view .hrdRen[data-id="d1"]').click(); await __w(100); calls.length=0; document.querySelector("#alModal #hrdRF button[type=submit]").click(); await __w(100); out.renNoDate=calls.length===0&&!document.querySelector("#alModal .plErr").hidden; alClose();
     function J(o){ return JSON.stringify(o) } hrmRpc=keep; HRM.emps=null; return JSON.stringify(out) })()`));
-  check('documents: all employee documents, counts for expired / 30 / 60 days / without a file; only employee types offered', dd.rows === 3 && dd.chips === '3,1,1,1,2' && dd.types === 3, J(dd));
+  check('documents: all employee documents, counts for expired / ending soon (60 days) / without a file; only employee types offered', dd.rows === 3 && dd.chips === '3,1,1,2' && dd.types === 3, J(dd));
   check('documents: editing keeps the owner kind, the renewal date and the alert days; renewing needs the new date', dd.up === 'd1|employee|2025-01-01|[60,30,7]' && dd.renNoDate, J(dd));
   // 1.7.432: closing a leave year (stand-in server)
   const ye = JSON.parse(await ev(`(async function(){ var calls=[]; var keep=hrmRpc, kc=window.confirm; window.confirm=function(){ return true };
@@ -202,7 +204,7 @@ runReal(async (ev) => {
       platform_hr_audit:[{at:"2026-11-22T08:00:00Z",actor:"المالك",action:"status",employee:"أحمد"},{at:"2026-11-22T08:00:00Z",actor:"سارة",action:"pay",employee:"خالد"}],platform_hr_templates:[]}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
     var out={}; hrvReset(); S.tab="hrme"; render(); await __w(400); out.pk=document.querySelectorAll("#view [data-hrvpk]").length; calls.length=0; document.querySelector('#view [data-hrvpk="in"]').click(); await __w(200);
     var p=calls.filter(function(c){ return c[0]==="platform_hr_punch" })[0]; out.punch=p?p[1].p_employee+"|"+p[1].p_kind+"|"+p[1].p_at+"|"+p[1].p_source+"|"+p[1].p_lat:"";
-    HRM.emps=null; S.tab="hrchart"; render(); await __w(400); out.tree=document.querySelectorAll("#view .hrch .hrchN").length; out.flat=document.querySelectorAll("#view .hrchFlat .hrchN").length; out.nested=document.querySelectorAll("#view .hrch ul ul .hrchN").length;
+    HRM.emps=null; S.tab="hrchart"; render(); await __w(400); out.tree=document.querySelectorAll("#view .hrch .hrchN").length; out.flat=document.querySelectorAll("#view .hrchFlat .hrchN").length; out.nested=document.querySelectorAll("#view .hrch .hrchKids .hrchKids .hrchN").length;
     S.tab="hraudit"; HRV.aa=""; HRV.aq=""; render(); await __w(400); out.all=document.querySelectorAll("#view .hrT tbody tr").length; HRV.aq="خالد"; render(); await __w(50); out.byEmp=document.querySelectorAll("#view .hrT tbody tr").length; HRV.aq=""; HRV.aa="status"; render(); await __w(50); out.byAct=document.querySelectorAll("#view .hrT tbody tr").length; HRV.aa="";
     HRT.jobs=[{id:"j1",title:"كاشير",branch:"ب1",salary_from:4000}]; HRT.cands={j1:[{id:"k1",job_id:"j1",full_name:"مرشح",stage:"offer",events:[]}]}; HRC.tpl=null; var pr=null, kpr=hrpPrint; hrpPrint=function(h){ pr=h };
     hrtCandWin(HRT.cands.j1[0]); document.querySelector("#alModal [data-hrtoffer]").click(); await __w(50); document.querySelector("#alModal #hrtOF button[type=submit]").click(); await __w(300); hrpPrint=kpr; out.offer=!!pr&&/مرشح/.test(pr)&&/كاشير/.test(pr)&&/4,000\\.00/.test(pr);
@@ -229,7 +231,7 @@ runReal(async (ev) => {
   const cc = JSON.parse(await ev(`(async function(){ var calls=[]; var keep=hrmRpc, kp=window.prompt;
     var me={linked:true,in_today:true,photo:"data:image/png;base64,iVBORw0KGgo=",month:{},employee:{id:"e1",full_name:"أحمد علي",status:"active",job_title:"كاشير",start_date:"2025-01-01"},balances:[],payslips:[{run:{period:"2026-10"},line:{earnings:8450}}],custody:[],cases:[],reviews:[],trainings:[],days:[],requests:[{id:"r9",no:9,kind:"letter",status:"approved",payload:{to:"البنك",include_salary:"yes"}}]};
     hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_me:me,platform_hr_templates:[],platform_hr_team:{linked:true,team:[{id:"e2",full_name:"سارة",status:"active",rated_today:3}],pending:[],reviews:[]},platform_hr_rate_day:null,platform_hr_leave_types:[],platform_hr_list:[]}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
-    var out={}; hrvReset(); S.tab="hrme"; render(); await __w(400); out.reqBtns=Array.prototype.map.call(document.querySelectorAll("#view .hrvReqs [data-hrqnew]"),function(b){ return b.dataset.hrqnew }).join(","); out.photo=!!document.querySelector("#view .hrvReqs img.hrbAv");
+    var out={}; hrvReset(); S.tab="hrme"; render(); await __w(400); out.reqBtns=Array.prototype.map.call(document.querySelectorAll("#view .hrvReqs [data-hrqnew]"),function(b){ return b.dataset.hrqnew }).join(","); out.photo=!!document.querySelector("#view .hrMeHead img.hrbAv");
     var pr=null, kpr=hrpPrint; hrpPrint=function(h){ pr=h }; document.querySelector('#view [data-hrvletter="r9"]').click(); await __w(300); hrpPrint=kpr; out.letter=!!pr&&/البنك/.test(pr)&&/أحمد علي/.test(pr)&&/8,450\\.00/.test(pr);
     hrqNewWin("encash"); await __w(50); out.encash=!!document.querySelector('#alModal input[data-f="days"]'); alClose(); hrqNewWin("raise"); await __w(50); out.raise=!!document.querySelector('#alModal input[data-f="new_basic"]'); alClose();
     hrqNewWin("ticket"); await __w(50); out.ticket=!!document.querySelector('#alModal input[data-f="travel_date"]'); alClose(); hrqNewWin("letter"); await __w(50); out.letterF=!!document.querySelector('#alModal input[data-f="to"]'); alClose();
@@ -237,7 +239,7 @@ runReal(async (ev) => {
     window.prompt=function(){ return "" }; calls.length=0; document.querySelector('#view [data-hrbrate="2"]').click(); await __w(100); out.lowNoReason=calls.filter(function(c){ return c[0]==="platform_hr_rate_day" }).length;
     window.prompt=function(){ return "ممتاز" }; document.querySelector('#view [data-hrbrate="5"]').click(); await __w(200); var rr=calls.filter(function(c){ return c[0]==="platform_hr_rate_day" })[0]; out.rate=rr?rr[1].p_emp+"|"+rr[1].p_stars+"|"+rr[1].p_note:"";
     window.prompt=kp; hrmRpc=keep; return JSON.stringify(out) })()`));
-  check('my page: request buttons for ticket, encashment, raise, letter and fix; my photo; an approved letter prints with the addressee and the last salary', cc.reqBtns === 'ticket,encash,raise,letter,att_fix,shift_swap,exit' && cc.photo && cc.letter, J(cc));
+  check('my page: request buttons for ticket, encashment, raise, letter and fix; my photo; an approved letter prints with the addressee and the last salary', cc.reqBtns === 'leave,advance,ticket,encash,raise,letter,att_fix,shift_swap,exit' && cc.photo && cc.letter, J(cc));
   check('new request forms ask for days, the new basic, the travel date and the addressee', cc.encash && cc.raise && cc.ticket && cc.letterF, J(cc));
   check('daily rating: five stars per person with today shown; a low rating needs a reason; a rating sends employee, stars and note', cc.stars === 5 && cc.on === 3 && cc.lowNoReason === 0 && cc.rate === 'e2|5|ممتاز', J(cc));
   // 1.7.436: half-and-half score, people not rated today, face photos and their review, salary certificate (stand-in server)
@@ -312,7 +314,7 @@ runReal(async (ev) => {
       platform_hr_trainings:[{id:"tr1",title:"سلامة الغذاء",provider:"داخلي",enrolled:[{employee_id:"e1",status:"completed",score:90,completed_on:"2026-05-01",expires_on:"2027-05-01"}]}]}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
     HRM.file={}; HRM.emp="e1"; HRFB.att={}; HRQ.list={}; HRQ.types=null; HRQ.bal=null; HRP.runs=null; HRP.lines={}; HRX.assets=null; HRX.cases=null; HRT.cycles=null; HRT.revs={}; HRT.trains=null;
     var out={}; S.tab="hremps"; render(); await __w(900);
-    out.jump=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump });
+    out.jump=Array.prototype.map.call(document.querySelectorAll("#view .hrSec"),function(b){ return b.id.slice(4) });
     var txt=function(id){ return (document.getElementById(id)||{}).textContent||"" };
     out.att=document.querySelectorAll("#view #hrS_att .hrT tbody tr").length===1&&/متأخر/.test(txt("hrS_att"));
     out.leave=/سنوية/.test(txt("hrS_leave"))&&/18/.test(txt("hrS_leave"));
@@ -323,9 +325,117 @@ runReal(async (ev) => {
     out.rev=/4.2/.test(txt("hrS_reviews"));
     out.train=/سلامة الغذاء/.test(txt("hrS_train"));
     var adm0=amAdmin; amAdmin=function(){ return false }; S.cloud.access={perms:{"hr.view":true,"hr.att.view":true}}; HRM.file={}; render(); await __w(500);
-    out.noPay=Array.prototype.map.call(document.querySelectorAll("#view .hrJumpB"),function(b){ return b.dataset.hrjump }).indexOf("payslips")<0&&!document.getElementById("hrS_payslips");
+    out.noPay=!document.getElementById("hrS_payslips");
     amAdmin=adm0; S.cloud.access=acc0; hrmRpc=keep; HRM.file={}; HRM.emp=null; return JSON.stringify(out) })()`));
-  check('the file carries the person\'s whole working life: attendance, balances, requests, payslips, custody, cases, reviews, training — in that order', J(ff.jump) === J(['personal','official','job','att','leave','requests','payslips','custody','cases','reviews','train','contracts','docs','history']), J(ff.jump));
+  check('the file carries the person\'s whole working life: attendance, balances, requests, payslips, custody, cases, reviews, training — in that order', J(ff.jump) === J(['sum','att','leave','requests','payslips','custody','cases','reviews','train','contracts','docs','history']), J(ff.jump));
   check('each part shows only his own rows, from the same function its screen reads', ff.att && ff.leave && ff.req && ff.pay && ff.cust && ff.case && ff.rev && ff.train, J(ff));
   check('payslips are not offered to whoever may not see pay', ff.noPay, J(ff));
+  // 1.7.453: the employees list sorts, pages and acts on several at once (stand-in server)
+  const sp = JSON.parse(await ev(`(async function(){ var calls=[]; var keep=hrmRpc; var E=[]; for(var i=1;i<=30;i++) E.push({id:"x"+i,est_id:"est-main",full_name:"موظف "+i,employee_no:"E"+(1000+i),branch:"ب1",status:"active"});
+    hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_list:E,platform_hr_org:{departments:[],positions:[]},platform_hr_status:{ok:1}}; return fn in R?Promise.resolve({ok:true,data:R[fn]}):keep(fn,a) };
+    var out={}; HRM.emps=null; HRM.emp=null; HRM.st=""; HRM.br=""; HRM.q=""; HRM.sel={}; HRM.page=1; HRM.sk=null; HRB.view="table"; S.tab="hremps"; render(); await __w(400);
+    out.rows=document.querySelectorAll("#view .hrRow").length; out.pager=!!document.querySelector("#view .hrPager");
+    document.querySelector('#view [data-hrsort="no"]').click(); await __w(50); document.querySelector('#view [data-hrsort="no"]').click(); await __w(50); out.first=(document.querySelector("#view .hrRow td:nth-child(2)")||{}).textContent;
+    document.querySelector('#view [data-hrpage="2"]').click(); await __w(50); out.p2=document.querySelectorAll("#view .hrRow").length;
+    var c=document.querySelectorAll("#view .hrSel"); c[0].click(); await __w(50); document.querySelectorAll("#view .hrSel")[1].click(); await __w(50); out.stillList=!HRM.emp; out.bulk=!!document.getElementById("hrBulkSt");
+    document.getElementById("hrBulkSt").click(); await __w(50); document.querySelector('#alModal select[data-f="to"]').value="on_leave"; calls.length=0; document.querySelector("#alModal #hrBulkF button[type=submit]").click(); await __w(300);
+    out.sent=calls.filter(function(x){ return x[0]==="platform_hr_status" }).map(function(x){ return x[1].p_to }).join(",");
+    hrmRpc=keep; HRM.emps=null; HRM.sel={}; HRM.page=1; HRM.sk=null; return JSON.stringify(out) })()`));
+  check('employees: 25 a page with a pager; sorting by number both ways; page 2 holds the rest', sp.rows === 25 && sp.pager && sp.first === 'E1030' && sp.p2 === 5, J(sp));
+  check('employees: ticking rows does not open a file; a state change for the chosen sends one call per employee', sp.stillList && sp.bulk && sp.sent === 'on_leave,on_leave', J(sp));
+  // 1.7.454: the dashboard's scope narrows every figure from the same records; the movement report draws joined / left
+  const ds = JSON.parse(await ev(`(async function(){ var keep=hrmRpc; var E=[{id:"a",full_name:"أ",branch:"ب1",status:"active",start_date:"2020-01-01"},{id:"b",full_name:"ب",branch:"ب1",status:"probation",start_date:"2020-01-01"},{id:"c",full_name:"ج",branch:"ب2",status:"active",start_date:"2020-01-01"}];
+    hrmRpc=function(fn,a){ var R={platform_hr_list:E,platform_hr_org:{departments:[],positions:[]},platform_hr_dashboard:{total:3,new_30:0,by_status:{active:2,probation:1},by_branch:{"ب1":2,"ب2":1},by_department:{},by_position:{},probation_ending:[],contracts_ending:[],ids_ending:[{id:"c",name:"ج",kind:"id",date:ymd(today())}]},platform_hr_requests:[],platform_hr_report:[{branch:"ب1",joined:1,left:1,headcount_end:2}]}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    var out={}; HRM.dash=null; HRM.emps=null; HRDB.f={br:"",dep:"",brand:""}; Object.keys(HRDB).forEach(function(k){ if(/^mvp?\|/.test(k)) delete HRDB[k] }); S.tab="hrdash"; render(); await __w(700); render(); await __w(300);
+    out.all=(document.querySelector('#view .hrTile[data-hrgo="all"] b')||{}).textContent; out.trend=/الالتحاق والترك/.test(document.getElementById("view").textContent);
+    var s=document.getElementById("hrdFBr"); s.value="ب1"; s.dispatchEvent(new Event("change",{bubbles:true})); await __w(300);
+    out.scoped=(document.querySelector('#view .hrTile[data-hrgo="all"] b')||{}).textContent; out.docs=document.querySelectorAll("#view .hrdAttI").length;
+    document.querySelector('#view .hrTile[data-hrgo="all"]').click(); await __w(300); out.listBr=HRM.br; out.tab=S.tab;
+    hrmRpc=keep; HRM.dash=null; HRM.emps=null; HRDB.f={br:"",dep:"",brand:""}; HRM.br=""; return JSON.stringify(out) })()`));
+  check('dashboard scope: a branch narrows the figures and the list it opens; the year shows joined and left', ds.all === '3' && ds.scoped === '2' && ds.docs === 0 && ds.listBr === 'ب1' && ds.tab === 'hremps' && ds.trend, J(ds));
+  // 1.7.455: payroll reads months in Arabic, compares with the previous run, and opens a line in a side drawer
+  const pr = JSON.parse(await ev(`(async function(){ var keep=hrmRpc; var r1={id:"r1",no:2,period:"2026-10",branch:null,status:"draft",totals:{employees:1,earnings:5000,deductions:0,net:5000}}, r0={id:"r0",no:1,period:"2026-09",branch:null,status:"paid",totals:{employees:1,earnings:4000,deductions:0,net:4000}};
+    hrmRpc=function(fn,a){ var R={platform_hr_payroll_runs:[r1,r0],platform_hr_payroll_lines:{run:r1,lines:[{id:"l1",employee:"أحمد",basic:4000,earnings:5000,deductions:0,net:5000,items:[{kind:"earning",label:"الراتب الأساسي",amount:4000},{kind:"earning",label:"بدل السكن",amount:1000}],inputs:{notes:[]}}]}}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    hrpReset(); HRP.tab="runs"; HRP.run=null; var out={}; S.tab="hrpay"; render(); await __w(400);
+    out.month=/أكتوبر 2026/.test(document.getElementById("view").textContent); out.picker=!!document.getElementById("hrpPerM");
+    HRP.run="r1"; render(); await __w(400); out.delta=/25% عن الشهر السابق/.test(document.getElementById("view").textContent.replace(/\s+/g," "));
+    document.querySelector("#view .hrpLine td").click(); await __w(100); var m=document.getElementById("alModal"); out.drawer=!!m&&m.classList.contains("hrDrawer")&&/بدل السكن/.test(m.textContent); alClose();
+    hrmRpc=keep; hrpReset(); HRP.run=null; return JSON.stringify(out) })()`));
+  check('payroll: months in Arabic with an Arabic month picker; the change against the previous run; a line opens its detail at the side', pr.month && pr.picker && pr.delta && pr.drawer, J(pr));
+  // 1.7.458: the file's actions row; a branch missing from this device's list stays chosen (a save never clears it); attendance per employee
+  const fa = JSON.parse(await ev(`(async function(){ var keep=hrmRpc; var e1={id:"e1",est_id:"est-main",branch:"فرع ليس في القائمة",full_name:"أحمد",status:"active"};
+    hrmRpc=function(fn,a){ var R={platform_hr_list:[e1],platform_hr_org:{departments:[],positions:[]},platform_hr_file:{employee:e1,pay:null,contracts:[],assignments:[],status_log:[],documents:[],reports:[]},
+      platform_hr_attendance:{days:[{employee_id:"e1",work_date:ymd(today()),state:"late",late_min:10,worked_min:400},{employee_id:"e1",work_date:ymd(addDays(today(),-1)),state:"present",worked_min:480}],schedules:[],punches:[]}}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    var out={}; HRM.emps=null; HRM.file={}; HRM.emp="e1"; HRM.ftab="over"; S.tab="hremps"; render(); await __w(500);
+    out.acts=document.querySelectorAll("#view .hrFHero .hrMenuL > *").length; hrFEditWin("job"); await __w(100); out.branch=(document.querySelector('#alModal .hrForm[data-part="job"] [data-f="branch"]')||{}).value; alClose();
+    HRM.emp=null; HRA.from=ymd(addDays(today(),-6)); HRA.to=ymd(today()); HRA.view="emp"; HRA.data=null; S.tab="hratt"; render(); await __w(500);
+    var row=document.querySelector("#view .hrT tbody tr"); out.sum=row?row.textContent.replace(/\s+/g," "):"";
+    HRA.view="days"; HRA.from=HRA.to=ymd(today()); hrmRpc=keep; HRM.emps=null; HRM.file={}; return JSON.stringify(out) })()`));
+  check('file: one menu of actions; an unknown branch stays chosen in the edit drawer; attendance sums each employee over a period', fa.acts >= 3 && fa.branch === 'فرع ليس في القائمة' && /أحمد/.test(fa.sum) && /2 من 2/.test(fa.sum), J(fa));
+  // 1.7.461: KAYO's own confirmation window in place of the browser's — a reason is asked in the page and the action runs with it
+  const ak = JSON.parse(await ev(`(async function(){ var calls=[]; var keep=hrmRpc;
+    var reqs=[{id:"r1",no:7,kind:"leave",employee_id:"e2",employee:"سارة",status:"pending",step:0,steps:[{who:"hr"}],payload:{type_name:"سنوية",from:"2026-12-01",to:"2026-12-02",days:2},submitted_at:new Date().toISOString(),can_decide:true,trail:[]}];
+    hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_requests:reqs,platform_hr_request_decide:{status:"rejected"},platform_hr_list:[],platform_hr_leave_types:[]}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    var out={native:/native code/.test(Function.prototype.toString.call(window.prompt))}; HRQ.list={}; HRQ.view="todo"; HRQ.st=""; S.tab="hrreq"; render(); await __w(400);
+    document.querySelector('#view .hrqDo[data-d="rejected"]').click(); await __w(80); out.win=!!document.getElementById("hrAskM"); out.before=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" }).length;
+    var inp=document.querySelector("#hrAskM .hrAskIn"); inp.value="رصيد غير كاف"; document.querySelector("#hrAskM form").dispatchEvent(new Event("submit",{cancelable:true})); await __w(300);
+    var d=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" })[0]; out.sent=d?d[1].p_decision+"|"+d[1].p_note:""; out.closed=!document.getElementById("hrAskM");
+    hrmRpc=keep; HRQ.list={}; return JSON.stringify(out) })()`));
+  check('confirmation window: a reject asks for the reason in KAYO\'s own window, then sends it once', ak.native && ak.win && ak.before === 0 && ak.sent === 'rejected|رصيد غير كاف' && ak.closed, J(ak));
+  // 1.7.462: the architecture — one map of places; each account lands on its screen; one approvals box; one quick search;
+  // the journey in the file; alerts to whoever acts on them, once
+  console.log('  [time] before architecture', new Date().toISOString());
+  const ar = JSON.parse(await ev(`(async function(){ var calls=[]; var keep=hrmRpc, adm0=amAdmin, acc0=S.cloud.access;
+    var emps=[{id:"e1",est_id:"est-main",branch:"كانوليه النرجس",full_name:"أحمد علي",employee_no:"E1001",status:"active",hire_date:"2025-03-01",start_date:"2025-03-01"},{id:"e2",est_id:"est-main",branch:null,full_name:"سارة محمد",status:"suspended",hire_date:"2026-01-10"},{id:"e3",est_id:"est-main",branch:"كانوليه الحمراء",full_name:"خالد",status:"probation",hire_date:"2026-11-01",probation_end:"2027-02-01"}];
+    var reqs=[{id:"q1",no:11,kind:"leave",employee_id:"e1",employee:"أحمد علي",status:"pending",step:0,steps:[{who:"hr"}],payload:{type_name:"سنوية",from:"2026-12-01",to:"2026-12-01",days:1},submitted_at:new Date().toISOString(),can_decide:true,trail:[]},{id:"q2",no:12,kind:"advance",employee_id:"e3",employee:"خالد",status:"pending",step:0,steps:[{who:"hr"}],amount:500,payload:{installments:2},submitted_at:new Date().toISOString(),can_decide:true,trail:[]}];
+    var alerts=[{kind:"paper",level:"high",employee_id:"e1",employee:"أحمد علي",what:"الإقامة تنتهي",date:"2026-12-05"},{kind:"paper",level:"high",employee_id:"e1",employee:"أحمد علي",what:"الإقامة تنتهي",date:"2026-12-05"},{kind:"payroll",level:"mid",what:"مسيرة مفتوحة",date:"2026-11-30"}];
+    hrmRpc=function(fn,a){ calls.push([fn,a]); var R={platform_hr_list:emps,platform_hr_org:{departments:[],positions:[]},platform_hr_requests:reqs,platform_hr_request_decide:{status:"approved"},platform_hr_alerts:alerts,platform_hr_team:{linked:false,team:[]},
+      platform_hr_file:{employee:emps[2],pay:null,contracts:[],assignments:[],status_log:[],documents:[],reports:[]},platform_hr_gaps:[]}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    var out={}; HRM.emps=null; HRM.emp=null; HRQ.list={}; HRV.alerts=null; HRV.team=null; S.tab="hremps"; render(); await __w(400);
+    out.places=Array.prototype.map.call(document.querySelectorAll('#sideTabs .sbGrp[data-g="hrm"] + .sbGrpBody .sbTab span'),function(s){ return s.textContent }).length;
+    out.count=(document.querySelector("#view .hrCountT")||{}).textContent||"";
+    out.nobr=/الإدارة العامة/.test(document.getElementById("view").textContent);
+    /* the quick search: an employee by his number, a screen by its name, a request by its number */
+    HRQ.list={todo:reqs}; var Q=function(){ return document.getElementById("hrQS") }; Q().focus(); await __w(400);
+    var typ=async function(x){ var q=Q(); q.value=x; q.dispatchEvent(new Event("input",{bubbles:true})); await __w(60) };
+    await typ("E1001"); out.qEmp=(HRQS.res[0]||{}).k+"|"+(HRQS.res[0]||{}).v; out.kept=document.activeElement===Q();
+    await typ("الورديات"); out.qScr=(HRQS.res[0]||{}).v;
+    await typ("#12"); out.qReq=(HRQS.res[0]||{}).v; await typ(""); Q().blur();
+    /* one approvals box: one press approves; ticked ones approved together */
+    HRQ.view="todo"; HRQ.sel={}; S.tab="hrreq"; render(); await __w(300); out.cards=document.querySelectorAll("#view .hrInboxI").length;
+    calls.length=0; document.querySelector('#view .hrInboxI[data-id="q1"] .hrqDo[data-d="approved"]').click(); await __w(200); var dd=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" }); out.one=dd.length===1&&dd[0][1].p_id==="q1"&&dd[0][1].p_decision==="approved";
+    HRQ.list={todo:reqs}; HRQ.sel={q1:true,q2:true}; render(); await __w(100); var kc=window.confirm; window.confirm=function(){ return true }; calls.length=0; document.getElementById("hrqApproveSel").click(); await __w(300); window.confirm=kc;
+    out.bulk=calls.filter(function(c){ return c[0]==="platform_hr_request_decide" }).map(function(c){ return c[1].p_id }).join(",");
+    /* the journey in the file of someone on probation */
+    HRM.emp="e3"; HRM.file={}; HRM.ftab="history"; S.tab="hremps"; render(); await __w(400); out.stages=Array.prototype.map.call(document.querySelectorAll("#view .hrJrS"),function(s){ return s.querySelector(".hrJrH b").textContent+":"+(s.classList.contains("now")?"now":s.classList.contains("done")?"done":"later") }).join(",");
+    /* alerts: a paper alert to whoever edits employees, once; payroll only to payroll */
+    amAdmin=function(){ return false }; S.cloud.access={perms:{"hr.view":true,"hr.edit":true}}; HRM.emp=null; S.tab="hralerts"; HRV.alerts=null; render(); await __w(300); out.alerts=document.querySelectorAll("#view .hrT tbody tr").length;
+    /* landing: an employee with only hr.self opening the HR front page lands on بوابتي */
+    S.cloud.access={perms:{"hr.self":true}}; S.tab="hrhome"; render(); await __w(200); out.land=S.tab;
+    amAdmin=adm0; S.cloud.access=acc0; hrmRpc=keep; HRM.emps=null; HRM.file={}; HRQ.list={}; HRV.alerts=null; S.tab="hrhome"; return JSON.stringify(out) })()`));
+  // 1.7.472 (owner edit 8): الهيكل moved to الإدارة, so HR is ten places and بوابتي
+  check('the map: HR is ten places and بوابتي in the side menu, one line each (الهيكل is in الإدارة)', ar.places === 11, J(ar));
+  check('titles say what a number is made of, and no branch reads الإدارة العامة', /^3 موظفين: 1 نشط/.test(ar.count) && /موقوف/.test(ar.count) && ar.nobr, J(ar));
+  check('one quick search finds an employee by his number, a screen by its name and a request by its number', ar.qEmp === 'emp|e1' && ar.qScr === 'hrsched' && ar.qReq === 'q2' && ar.kept, J(ar));
+  check('one approvals box: a card per request, one press approves it, the ticked ones are approved together (one call each)', ar.cards === 2 && ar.one && ar.bulk === 'q1,q2', J(ar));
+  check('the journey: hiring, probation now, then at work', /^التعيين:done,فترة التجربة:now,على رأس العمل:later/.test(ar.stages), J(ar));
+  check('alerts reach whoever acts on them, once: the paper alert once, no payroll alert for an account without payroll', ar.alerts === 1, J(ar));
+  check('each account lands on its own screen: an employee opening the HR front page is on بوابتي', ar.land === 'hrme', J(ar));
+  // PLAN.md stage 6: every role and every branch — where it lands, what its menu offers, and no page error anywhere
+  console.log('  [time] before roles', new Date().toISOString());
+  const rm = JSON.parse(await ev(`(async function(){ var adm0=amAdmin, acc0=S.cloud.access, br0=S.branchId, keep=hrmRpc, errs=[]; var onErr=function(e){ errs.push(String(e.message||e)) }; window.addEventListener("error",onErr);
+    hrmRpc=function(fn,a){ var R={platform_hr_list:[{id:"e1",est_id:"est-main",branch:"كانوليه النرجس",full_name:"أحمد",status:"active"}],platform_hr_org:{departments:[],positions:[]},platform_hr_team:{linked:true,team:[{id:"e1",full_name:"أحمد",status:"active"}],pending:[],reviews:[]},platform_hr_me:{linked:true,employee:{id:"e1",full_name:"أحمد",status:"active"}},platform_hr_requests:[],platform_hr_alerts:[],platform_hr_gaps:[]}; return Promise.resolve({ok:true,data:fn in R?R[fn]:null}) };
+    var ROLES={hr:{"hr.view":true,"hr.edit":true,"hr.self":true},manager:{"hr.self":true,"hr.approve.branch":true},employee:{"hr.self":true}}, out={};
+    amAdmin=function(){ return false };
+    /* waits without timers: past five minutes a hidden window runs a chain of timers once a minute, the stand-in server answers in microtasks */
+    var tick=async function(){ for(var i=0;i<30;i++) await null };
+    for(var k in ROLES){ S.cloud.access={perms:ROLES[k]}; HRV.team=null; HRV.me=null; S.tab="hrhome"; render(); await tick(); render(); await tick();
+      out[k]=S.tab+"|"+Array.prototype.filter.call(document.querySelectorAll('#sideTabs .sbGrp[data-g="hrm"] + .sbGrpBody .sbTab'),function(b){ return true }).length }
+    amAdmin=adm0; S.cloud.access=acc0; var seen=1;   /* every branch one by one: tools/test-branches-hr.js (slow: a branch change redraws its forecasts), and the order of every branch: tools/diff-orders.js */
+    window.removeEventListener("error",onErr); hrmRpc=keep; HRV.team=null; HRV.me=null; HRM.emps=null; S.tab="home"; render();   /* leave the app as it opens */
+    out.branches=seen; out.errs=errs; return JSON.stringify(out) })()`));
+  check('every role lands on its screen: HR on the front page, a manager on فريقي, an employee on بوابتي', /^hrhome\|/.test(rm.hr) && /^hrteam\|/.test(rm.manager) && /^hrme\|/.test(rm.employee), J(rm));
+  check('a manager and an employee are not offered the HR front page; HR is', +rm.hr.split('|')[1] > +rm.manager.split('|')[1] && +rm.manager.split('|')[1] >= 1 && +rm.employee.split('|')[1] >= 1, J(rm));
+  check('no page error for any role (every branch: tools/test-branches-hr.js)', rm.errs.length === 0, J(rm));
+  console.log('  [time] end of checks', new Date().toISOString());
 });

@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var CFG = {"version":"1.7.450","notes":"الموارد البشرية تعمل في نسخة المتصفح: شاشات HRMS تقرأ وتكتب عبر دوال السيرفر بنفس صلاحيات الحساب، مع بقاء صفحة المستندات القديمة على الديسكتوب","cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
+  var CFG = {"version":"1.7.488","notes":"الأشخاص والحسابات: زر «فتح» واحد لكل سطر بدل «التفاصيل» و«الحساب». نافذة الشخص فيها ثلاثة تبويبات: البيانات، وأين يعمل، وحساب الدخول (أو إنشاؤه)، دون تكرار الاسم.","cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
   var ROOT = '/talabia';
 
   /* ---------- the browser's file system: every file in memory, each change saved to IndexedDB a moment later ---------- */
@@ -2378,7 +2378,16 @@ module.exports = { makeAi, MODEL, SYSTEM, PROVIDERS, DEFAULT_ORDER, AI_ERRORS, r
   function company() {
     var c = null; try { c = JSON.parse(localStorage.getItem(COMPANY_KEY) || 'null'); } catch (e) { c = null; }
     var d = CFG.company || {};
-    return { company: c && c.company || d.company || 'Cake Village', brands: [], paused: c && Array.isArray(c.paused) ? c.paused : (d.paused || []), deleted: [] };
+    return { company: c && c.company || d.company || 'Cake Village', brands: customBrands(), paused: c && Array.isArray(c.paused) ? c.paused : (d.paused || []), deleted: [] };
+  }
+  var CUSTOM_KEY = COMPANY_KEY + '.brands';
+  function customBrands() { try { var l = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); return Array.isArray(l) ? l.filter(function (b) { return b && /^[a-z0-9]{2,40}$/.test(String(b.key)); }) : []; } catch (e) { return []; } }
+  function keepCustomBrands(s) {
+    if (!s || !Array.isArray(s.brands)) return;
+    var built = (CFG.brands || []).map(function (b) { return b.key; });
+    var l = s.brands.filter(function (b) { return b && b.custom && !b.deleted && /^[a-z0-9]{2,40}$/.test(String(b.key)) && built.indexOf(b.key) < 0; })
+      .map(function (b) { return { key: b.key, wordmark: String(b.wordmark || b.key).slice(0, 60), look: b.look || (built[0] || ''), branch: String(b.wordmark || b.key).slice(0, 60) }; });
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(l)); } catch (e) {}
   }
   function saveCompany(c) { try { localStorage.setItem(COMPANY_KEY, JSON.stringify({ company: c.company, paused: c.paused })); } catch (e) {} }
   var isAdmin = function () { if (!cloud || !cloud.enabled) return true; var a = ws.access(); return !!(a && a.role === 'admin'); };
@@ -2467,14 +2476,18 @@ module.exports = { makeAi, MODEL, SYSTEM, PROVIDERS, DEFAULT_ORDER, AI_ERRORS, r
     return fn(o || {}).catch(function (e) { return { ok: false, error: String(e && e.message || e) }; }); }); }; }
 
   var READY = loadAll().then(function () {
-    var BRANDS = CFG.brands || [];
+    // 1.7.485: the brands added on the desktop (kept from the cloud's structure) join the built-in ones before the branches,
+    // the catalogues and the sync start, as on the desktop (main.js adds company.json's brands to BRANDS at its start)
+    var BRANDS = (CFG.brands || []).slice();
+    customBrands().forEach(function (c) { if (BRANDS.some(function (b) { return b.key === c.key; })) return; var base = BRANDS.filter(function (b) { return b.key === c.look; })[0] || BRANDS[0]; if (!base) return;
+      BRANDS.push(Object.assign(JSON.parse(JSON.stringify(base)), { key: c.key, wordmark: c.wordmark, productName: c.wordmark, branch: c.branch, custom: true, look: base.key })); });
     ws = req('./workspace').makeWorkspace({ root: ROOT, brands: BRANDS, legacyRoot: null });
     catalogs = req('./catalog').makeCatalogs({ root: ROOT, brands: BRANDS });
     auth = req('./auth').makeAuth({ url: cloudCfg.url, key: cloudCfg.anonKey, file: ROOT + '/cloud-session.bin', safeStorage: safeStorage, fetchImpl: netFetch });
     var logStore = { load: function () { try { var q = JSON.parse(fs.readFileSync(ROOT + '/activity-queue.json')); return Array.isArray(q) ? q : []; } catch (e) { return []; } },
       save: function (q) { try { fs.writeFileSync(ROOT + '/activity-queue.json', JSON.stringify(q)); } catch (e) {} } };
     cloud = req('./cloud').makeCloud({ url: cloudCfg.url, key: cloudCfg.anonKey, ws: ws, brands: BRANDS, auth: auth, fetchImpl: netFetch, logStore: logStore, catalogs: catalogs,
-      onUpdate: function (u) { flush(); if (u && u.status === 'ok' && !relayed.length) relayCheck(); listeners.forEach(function (cb) { try { cb(u); } catch (e) {} }); } });
+      onUpdate: function (u) { flush(); if (u && u.structure) keepCustomBrands(u.structure); if (u && u.status === 'ok' && !relayed.length) relayCheck(); listeners.forEach(function (cb) { try { cb(u); } catch (e) {} }); } });
     // through the relay a service has 40 s to answer (the desktop's 90 s would leave "رشيد يكتب…" standing far too long)
     if (SRC.ai) ai = req('./ai').makeAi({ file: ROOT + '/ai/ai-key.bin', safeStorage: safeStorage, Anthropic: null, fetchImpl: aiFetch, timeoutMs: 40000 });
     return true;
@@ -2543,7 +2556,8 @@ module.exports = { makeAi, MODEL, SYSTEM, PROVIDERS, DEFAULT_ORDER, AI_ERRORS, r
     }),
     admin: wrap(function (op, o) {
       if (!mayAdmin(op)) return NOT_ADMIN; var d = ADMIN_OPS[op]; if (!d) return { ok: false, error: 'bad op' };
-      return cloud.rpc(d[0], d[1](o || {})).then(function (r) { if (r.ok && !/^(users|roles|activity)$/.test(op)) cloud.soon(500); return r; });
+      var args = d[1](o || {}); if (/^talabia_(people|roles|org)_/.test(d[0]) && !('p_token' in args)) args.p_token = null;   // 1.7.480: as the desktop
+      return cloud.rpc(d[0], args).then(function (r) { if (r.ok && !/^(users|roles|activity)$/.test(op)) cloud.soon(500); return r; });
     }),
     /* 1.7.450 (owner): the HR screens' server functions (platform_*), as the signed-in account — the database checks
        every permission and scope itself, exactly as it does for the desktop app. */

@@ -28,6 +28,8 @@ function call(m: string): Promise<unknown> {
 }
 // 1.7.293 (owner: «موظف (6614fe)» in the messages): the names Talabia knows for its accounts, by user id
 void call('people').then((m) => { if (m && typeof m === 'object') (window as unknown as { __talPeople?: Record<string, string> }).__talPeople = m as Record<string, string>; });
+// 1.7.471: the departments and groups of Talabia's structure, each with the user ids of its people (null without the right to see it)
+export function talabiaOrg(): Promise<unknown> { return call('org'); }
 export async function talabiaToken(): Promise<string | null> {
   const r = (await call('token')) as { token?: string } | null;
   return r && r.token ? r.token : null;
@@ -176,6 +178,28 @@ patch('src/pages/settings-page.tsx', [
 patch('src/pages/task-form-page.tsx', [
   ["  const [form, setForm] = useState<FormState>({\n    title: '',\n    titleEn: '',\n    description: '',",
    "  const talQ = new URLSearchParams((window.location.hash.split('?')[1] || ''));\n  const [form, setForm] = useState<FormState>({\n    title: taskId ? '' : (talQ.get('title') || '').slice(0, 200),\n    titleEn: '',\n    description: taskId ? '' : (talQ.get('desc') || '').slice(0, 2000),"],
+]);
+// 1.7.471 (owner edit 7): a task goes to a department or a group of Talabia's structure (الأقسام والمجموعات); every
+// member who has an account in the tasks becomes an assignee, and any of them can still be taken off in the list below
+patch('src/pages/task-form-page.tsx', [
+  ["import { useOrgLookups } from '@/app/lookups';\n", "import { useOrgLookups } from '@/app/lookups';\nimport { talabiaOrg } from '@/data/supabase/talabia-bridge';\n"],
+  ["    () => lookups.members.filter((member) => member.status === 'active'),\n    [lookups.members],\n  );\n",
+   "    () => lookups.members.filter((member) => member.status === 'active'),\n    [lookups.members],\n  );\n" +
+   "  type TalUnit = { id: string; name: string; userIds: string[] };\n" +
+   "  const [talOrg, setTalOrg] = useState<{ departments: TalUnit[]; groups: TalUnit[] } | null>(null);\n" +
+   "  useEffect(() => { let on = true; void talabiaOrg().then((o) => { const v = o as { departments?: TalUnit[]; groups?: TalUnit[] } | null; if (on && v && Array.isArray(v.departments) && Array.isArray(v.groups)) setTalOrg({ departments: v.departments, groups: v.groups }); }); return () => { on = false; }; }, []);\n" +
+   "  const unitMembers = (u: TalUnit) => selectableMembers.filter((m) => u.userIds.includes(m.userId)).map((m) => m.id);\n" +
+   "  function toggleUnit(u: TalUnit) {\n    const ids = unitMembers(u);\n    if (ids.length === 0) return;\n    setForm((current) => {\n      const all = ids.every((id) => current.assigneeIds.includes(id));\n      const next = all ? current.assigneeIds.filter((id) => !ids.includes(id)) : Array.from(new Set([...current.assigneeIds, ...ids]));\n      return { ...current, assigneeIds: next, assignmentMode: next.length > 1 && current.assignmentMode === 'single' ? 'group' : current.assignmentMode };\n    });\n  }\n"],
+  ["            <div className=\"field\">\n              <span className=\"label\">المسؤولون</span>\n",
+   "            {talOrg && !form.isPersonal && talOrg.departments.length + talOrg.groups.length > 0 ? (\n" +
+   "              <div className=\"field\" data-tal-units=\"\">\n                <span className=\"label\">إسناد إلى قسم أو مجموعة</span>\n                <div className=\"row wrap\" style={{ gap: 8 }}>\n" +
+   "                  {[...talOrg.departments.map((u) => ({ u, k: 'قسم' })), ...talOrg.groups.map((u) => ({ u, k: 'مجموعة' }))].map(({ u, k }) => {\n" +
+   "                    const ids = unitMembers(u);\n                    const on = ids.length > 0 && ids.every((id) => form.assigneeIds.includes(id));\n" +
+   "                    const missing = u.userIds.length - ids.length;\n" +
+   "                    return (\n                      <Button key={k + u.id} type=\"button\" size=\"sm\" variant={on ? 'primary' : 'outline'} data-tal-unit={u.id} aria-pressed={on} disabled={ids.length === 0} title={missing > 0 ? `${missing} بلا حساب في المهام` : undefined} onClick={() => toggleUnit(u)}>\n" +
+   "                        {k} {u.name} · {ids.length}\n                      </Button>\n                    );\n                  })}\n                </div>\n" +
+   "                <span className=\"hint\">يُضاف كل من في القسم أو المجموعة وله حساب في المهام، ويمكن إزالة أي منهم من القائمة أدناه.</span>\n              </div>\n            ) : null}\n\n" +
+   "            <div className=\"field\">\n              <span className=\"label\">المسؤولون</span>\n"],
 ]);
 // 1.7.292 (owner: the welcome showed the e-mail's start): the name Talabia knows (?n= on the page address); never an e-mail-like name
 patch('src/pages/dashboard-page.tsx', [

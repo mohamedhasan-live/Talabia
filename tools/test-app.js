@@ -226,6 +226,12 @@ const { killOrphans } = require('./orphans');
   await cdp.evaluate('document.querySelector(\'#tabs button[data-tab="entry"]\').click()');
   await sleep(500);
 
+  /* the sample record covers the 63 days before today, so it moves with the calendar while the file's days and the
+     sample's National Day (21–24 September) stay put. The test sets its own conditions (1.7.485): the sample's own
+     generator, run as on 10 October, fills September where the record has no day, so the file lands on recorded days
+     (replace-or-add is asked) and the National Day has its fortnight before it */
+  await cdp.evaluate(`(function(){ var k0=today, dm; today=function(){ return new Date(2026,9,10) }; try{ dm=buildDemo() } finally { today=k0 }
+    Object.keys(dm.days).forEach(function(k){ if(k>="2026-09-01"&&k<="2026-09-30"&&!window.S.days[k]) window.S.days[k]=dm.days[k] }); return true })()`);
   // hand the app the CSV exactly as a file-picker would
   await cdp.evaluate(`(function(){
     var f = new File([${JSON.stringify(fixCsv)}], "odoo-sales.csv", {type:"text/csv"});

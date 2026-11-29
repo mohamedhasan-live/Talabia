@@ -1,0 +1,106 @@
+'use strict';
+/* 1.7.474 (owner edit 9): مخطط الفريق — by manager and by department, a colour per department, filters by branch and
+   department, «بلا قسم» marked, «بلا رئيس» opening the department's window, zoom and fit, no sideways scroll.
+   node tools/test-team-chart.js [shot-prefix] */
+const { runReal, check } = require('./real-app');
+const fs = require('fs');
+runReal(async (ev, send) => {
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  const shot = process.argv[2];
+  const w = (ms) => `new Promise(function(r){ setTimeout(r,${ms}) })`;
+  await ev(`(async function(){ accountsOn=function(){ return true }; amAdmin=function(){ return true }; S.desktop=true; if(!window.desktop) window.desktop={}; window.desktop.moduleRpc=window.desktop.moduleRpc||function(){ return Promise.resolve({ok:false}) };
+    var B=branchList().map(function(b){ return b.name });
+    var D=[{id:"d1",name:"الإدارة",scope:"central",branches:[],source:"manual",people:3},{id:"d2",name:"تشغيل الفرع",scope:"all_branches",branches:[],source:"auto",people:5},{id:"d3",name:"المطبخ",scope:"all_branches",branches:[],source:"manual",people:0}];
+    var E=[["e0","محمد حسن",null,"d1",null,"المالك","active"],["e1","OSAMAH","e0","d1",B[1],"مدير عمليات","active"],["e2","instinct","e0","d1",B[2],"محاسب","active"],["e3","محمود خيري","e1","d2",B[1],"مدير فرع","active"],
+      ["e4","البراء ياسر","e3","d2",B[0],"كاشير","active"],["e5","محمد جاد","e3","d2",B[1],"كاشير","probation"],["e6","محمد علي","e3","d2",B[2],"كاشير","new"],["e7","يوسف","e3","d2",B[3],"كاشير","active"],["e8","سعيد","",null,B[0],"شيف","active"],["e9","خالد","e3","d2",B[0],"كاشير","suspended"]]
+      .map(function(x){ return {id:x[0],full_name:x[1],manager_id:x[2]||null,department_id:x[3],branch:x[4],job_title:x[5],status:x[6],est_id:"est-main",brand_key:x[4]===B[0]?"kA":"kB"} });
+    window.__chE=E;
+    var tree={departments:D,heads:[{department_id:"d1",branch:"",person_id:"p0",name:"محمد حسن",source:"manual"},{department_id:"d2",branch:"",person_id:"p3",name:"محمود خيري",source:"auto"}],groups:[],people:E.map(function(e){ return {person_id:"p"+e.id.slice(1),employee_id:e.id,name:e.full_name,department_id:e.department_id} })};
+    window.__chKeep=hrmRpc; window.__chCalls=[]; hrmRpc=function(fn,a){ window.__chCalls.push([fn,a]); return Promise.resolve({ok:true,data:fn==="platform_org_tree"?tree:fn==="platform_hr_org"?{departments:D,positions:[]}:fn==="platform_hr_list"?E:fn==="platform_hr_quick_fill"?{saved:1,refused:[]}:null}) };
+    window.__chDoc=null; window.desktop.docOut=function(html,how){ window.__chDoc=[how,html]; return Promise.resolve({ok:true}) };
+    ORG.data=null; HRM.org=null; HRM.emps=null; HRCH.open=null; HRCH.by="mgr"; HRCH.br=""; HRCH.brand=""; HRCH.dep=""; HRCH.q=""; HRCH.z=1; HRCH.hideOff=false; HRCH.flag=false; HRCH.edit=false; hrGo("hrchart"); await ${w(700)}; render(); await ${w(300)}; return 1 })()`);
+  // 1.7.483 (owner): the frame as tall as the tree, and «ملء الشاشة» over the whole window (Esc closes it)
+  const fsz = JSON.parse(await ev(`(async function(){ var v=document.querySelector("#view .chView"), s=v.querySelector(".hrch"), o={};
+    var inside=function(){ var a=v.getBoundingClientRect(), b=v.querySelector(".hrch").getBoundingClientRect(); return b.top>=a.top-1&&b.bottom<=a.bottom+1&&b.left>=a.left-1&&b.right<=a.right+1 };
+    o.h=v.offsetHeight; o.snug=o.h<=Math.round(s.offsetHeight*HRCH.cz+44)+2&&o.h<=innerHeight-170; o.inside=inside();
+    document.querySelector("[data-chfull]").click(); await ${w(250)}; v=document.querySelector("#view .chView"); var c=document.querySelector("#view .chCard.chFull"), r=c&&c.getBoundingClientRect();
+    o.full=!!c&&Math.round(r.width)===innerWidth&&Math.round(r.height)===innerHeight; o.fullInside=inside(); o.btn=(document.querySelector("[data-chfull]")||{}).textContent;
+    document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true})); await ${w(250)}; o.out=!document.querySelector("#view .chCard.chFull")&&!HRCH.full; return JSON.stringify(o) })()`));
+  // 1.7.487 (owner: "pixelated even at the biggest zoom"): the chart is a stretched picture only while it moves
+  const sharp = JSON.parse(await ev(`(async function(){ var v=document.querySelector("#view .chView"), st=v.querySelector(".chStage"); chZoomAt(1.6,v.clientWidth/2,v.clientHeight/2); await ${w(40)};
+    var moving=getComputedStyle(st).willChange; await ${w(400)}; var still=getComputedStyle(st).willChange; chFitCanvas(.6); await ${w(300)}; return JSON.stringify({moving:moving,still:still}) })()`));
+  check('while it moves the chart may be one picture; once still it is drawn sharp at its size (no will-change)', /transform/.test(sharp.moving) && sharp.still === 'auto', JSON.stringify(sharp));
+  check('the chart\'s frame is as tall as its tree (not the whole screen), and the tree is inside it', fsz.snug && fsz.inside, JSON.stringify(fsz));
+  check('«ملء الشاشة» opens the chart over the whole window with the tree inside; Esc closes it', fsz.full && fsz.fullInside && fsz.btn === 'خروج من ملء الشاشة' && fsz.out, JSON.stringify(fsz));
+  const snap = async (name) => { if (!shot) return; const s = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(shot + '-' + name + '.png', Buffer.from(s.result.data, 'base64')); };
+  await snap('mgr');
+  const a = JSON.parse(await ev(`(async function(){ var v=document.getElementById("view"), o={};
+    o.cards=v.querySelectorAll(".hrch .hrchN").length; var ce=v.querySelector('.hrchN[data-hremp="e4"]'); o.cdbg=ce?[ce.className,ce.getAttribute("style"),getComputedStyle(ce).borderRightWidth,getComputedStyle(ce).borderLeftWidth].join("~"):"none"; o.colour=!!v.querySelector('.hrchN.hrchC[data-hremp="e4"]')&&parseFloat(getComputedStyle(ce).borderRightWidth)>parseFloat(getComputedStyle(ce).borderLeftWidth)*2;
+    o.noDep=/بلا قسم/.test((v.querySelector('.hrchN[data-hremp="e8"]')||{}).textContent||""); o.status=/تحت التجربة|جديد/.test((v.querySelector('.hrchN[data-hremp="e5"]')||{}).textContent||"");
+    o.legend=v.querySelectorAll(".chLeg button").length; o.noSide=document.documentElement.scrollWidth<=innerWidth+1;
+    document.querySelector('.chLeg button[data-chdep="d2"]').click(); await ${w(200)}; o.dim=v.querySelectorAll(".hrch .hrchN.hrchDim").length; o.depShown=v.querySelectorAll(".hrch .hrchN:not(.hrchDim)").length;
+    document.querySelector('.chLeg button[data-chdep="d2"]').click(); await ${w(150)};
+    var cz0=HRCH.cz; document.querySelector('[data-chz="-"]').click(); await ${w(150)}; o.zoom=HRCH.cz<cz0&&v.querySelector(".chStage").style.transform.indexOf("scale(")>=0;
+    document.querySelector('[data-chz="fit"]').click(); await ${w(150)}; var vr=v.querySelector(".chView").getBoundingClientRect(), sr=v.querySelector(".chView .hrch").getBoundingClientRect(); o.fit=HRCH.cz; o.inView=sr.left>=vr.left-1&&sr.right<=vr.right+1&&sr.top>=vr.top-1&&sr.bottom<=vr.bottom+1;
+    var cv=v.querySelector(".chView"), px0=HRCH.px, py0=HRCH.py, pe=function(type,x,y){ cv.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:7,button:0,clientX:x,clientY:y,pointerType:"mouse"})) };
+    var bx=vr.left+8, by=vr.top+8; pe("pointerdown",bx,by); pe("pointermove",bx+60,by+40); pe("pointermove",bx+120,by+70); pe("pointerup",bx+120,by+70); await ${w(50)}; o.pan=Math.round(HRCH.px-px0)+","+Math.round(HRCH.py-py0);
+    var opened=false, kw=window.chPersonWin; window.chPersonWin=function(){ opened=true }; var c3=v.querySelector('.hrchN[data-hremp="e3"]').getBoundingClientRect(); var cx=c3.left+20, cy=c3.top+20;
+    var pd=function(type,x,y,n){ n.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:8,button:0,clientX:x,clientY:y,pointerType:"mouse"})) }, n3=v.querySelector('.hrchN[data-hremp="e3"]');
+    pd("pointerdown",cx,cy,n3); pd("pointermove",cx+50,cy,n3); pd("pointerup",cx+50,cy,n3); n3.click(); await ${w(50)}; o.dragNoOpen=!opened; window.chPersonWin=kw;
+    return JSON.stringify(o) })()`));
+  check('by people: every person a card with the colour of his department, the title and branch under the name, «بلا قسم» marked, a status other than active said in words', a.cards === 9 && a.colour && a.noDep && a.status, JSON.stringify(a));
+  check('a legend chip per department and one for «بلا قسم»; choosing a department keeps its people and dims only the way up to them', a.legend === 4 && a.depShown === 6 && a.dim === 2, JSON.stringify(a));
+  check('zoom out and «ملاءمة الشاشة» change the size of the chart; fit puts the whole tree in view; nothing runs sideways', a.zoom === true && a.fit >= 0.3 && a.fit <= 1 && a.inView && a.noSide, JSON.stringify(a));
+  check('the chart moves when its background is dragged with the mouse, in every direction; dragging from a person moves it too and does not open his card', a.pan === '120,70' && a.dragNoOpen, JSON.stringify(a));
+  const b = JSON.parse(await ev(`(async function(){ var v=document.getElementById("view"), o={}; HRCH.z=1; document.querySelector('[data-chby="dep"]').click(); await ${w(250)};
+    o.boxes=Array.prototype.map.call(v.querySelectorAll(".chDept header b"),function(x){ return x.textContent }).join("|"); o.head=(v.querySelector(".chDept .hrchN")||{}).dataset; o.head=o.head&&o.head.hremp;
+    o.noHead=!!v.querySelector('.chNoHead[data-orgd="d3"]'); o.noSide=document.documentElement.scrollWidth<=innerWidth+1; return JSON.stringify(o) })()`));
+  await snap('dep');
+  const c = JSON.parse(await ev(`(async function(){ var o={}; document.querySelector('.chNoHead[data-orgd="d3"]').click(); await ${w(300)}; o.win=!!document.getElementById("orgDeptF"); alClose(); await ${w(100)};
+    document.getElementById("chBr").value=branchList()[1].name; document.getElementById("chBr").dispatchEvent(new Event("change",{bubbles:true})); await ${w(200)};
+    o.br=Array.prototype.map.call(document.querySelectorAll("#view .chDept .hrchN"),function(x){ return x.dataset.hremp }).sort().join(",");
+    var q=document.getElementById("hrchQ"); HRCH.br=""; HRCH.by="mgr"; render(); await ${w(150)}; q=document.getElementById("hrchQ"); q.value="يوسف"; q.dispatchEvent(new Event("input",{bubbles:true})); await ${w(500)};
+    o.hit=Array.prototype.map.call(document.querySelectorAll("#view .hrchHit"),function(x){ return x.dataset.hremp }).join(",");
+    HRCH.q=""; HRCH.by="mgr"; render(); await ${w(150)}; return JSON.stringify(o) })()`));
+  check('by department: a box per department and one for «بلا قسم», the head on top', b.boxes === 'الإدارة|تشغيل الفرع|المطبخ|بلا قسم' && b.head === 'e0' && b.noSide, JSON.stringify(b));
+  check('a department with no head shows «بلا رئيس», and a press opens its window to choose him', b.noHead && c.win, JSON.stringify([b, c]));
+  check('the branch filter keeps the people of that branch', c.br === 'e1,e3,e5', JSON.stringify(c));
+  check('the search marks the person found', c.hit === 'e7', JSON.stringify(c));
+  const d = JSON.parse(await ev(`(async function(){ var v=document.getElementById("view"), o={}, el=function(id){ return v.querySelector('.hrchN[data-hremp="'+id+'"]') };
+    o.alerts=Array.prototype.map.call(v.querySelectorAll(".chAl"),function(x){ return x.textContent.replace(/\\s+/g," ").trim() }).join("|");
+    o.off=!!el("e9")&&el("e9").classList.contains("hrchOff"); o.sub=(el("e4").querySelector(".hrchTx .hint")||{}).textContent+"|"+(el("e4").querySelector(".hrchMeta")||{}).textContent;
+    el("e4").click(); await ${w(300)}; var win=document.querySelector("#alModal .alWin"), r=win&&win.getBoundingClientRect(); o.win=!!document.querySelector("#alModal .chP")&&Math.abs((r.left+r.right)/2-innerWidth/2)<4&&win.scrollHeight<=win.clientHeight+2; alClose(); await ${w(150)};
+    o.lockedOut=!v.querySelector('.hrchN[draggable="true"]')&&!!document.querySelector("[data-chedit]"); document.querySelector("[data-chedit]").click(); await ${w(200)}; o.editOn=!!v.querySelector(".chEditBar")&&!!v.querySelector('.hrchN[draggable="true"]');
+    var dt=new DataTransfer(), fire=function(n,type){ var e=new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:dt}); n.dispatchEvent(e); return e };
+    fire(el("e1"),"dragstart"); fire(el("e4"),"dragover"); o.loop=el("e4").classList.contains("hrchDrop"); fire(el("e1"),"dragend");
+    fire(el("e4"),"dragstart"); fire(el("e2"),"dragover"); o.over=el("e2").classList.contains("hrchDrop"); fire(el("e2"),"drop"); await ${w(250)};
+    var ok=document.querySelector("[data-chok]"); o.ask=!!ok&&/البراء ياسر/.test(document.querySelector("#alModal").textContent)&&/instinct/.test(document.querySelector("#alModal").textContent);
+    window.__chCalls.length=0; if(ok) ok.click(); await ${w(300)}; var qf=window.__chCalls.filter(function(c){ return c[0]==="platform_hr_quick_fill" })[0]; o.saved=qf?JSON.stringify(qf[1].p_rows):"";
+    el("e4").click(); await ${w(250)}; o.winEdit=!!document.getElementById("chPMgr")&&!!document.getElementById("chPDep"); alClose(); await ${w(100)};
+    HRCH.by="dep"; render(); await ${w(200)}; var dt2=new DataTransfer(), f2=function(n,type){ var e=new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:dt2}); n.dispatchEvent(e); return e }, box=v.querySelector('[data-chdropdep="d3"]');
+    f2(el("e8"),"dragstart"); f2(box,"dragover"); o.depOver=box.classList.contains("chDeptDrop"); f2(box,"drop"); await ${w(250)}; var ok2=document.querySelector("[data-chok]"); o.depAsk=!!ok2&&/المطبخ/.test(document.querySelector("#alModal").textContent);
+    window.__chCalls.length=0; if(ok2) ok2.click(); await ${w(300)}; var ps=window.__chCalls.filter(function(c){ return c[0]==="platform_hr_profile_save" })[0]; o.depSaved=ps?ps[1].p_id+"|"+ps[1].p_d.department_id+"|"+ps[1].p_d.position_id+"|"+(ps[1].p_d.manager_id||"-"):"";
+    HRCH.by="mgr"; document.querySelector("[data-chedit]").click(); await ${w(150)}; o.editOff=!v.querySelector('.hrchN[draggable="true"]');
+    render(); await ${w(200)}; document.querySelector("[data-choff]").click(); await ${w(200)}; o.hidden=!el("e9"); document.querySelector("[data-choff]").click(); await ${w(150)};
+    var bs=document.getElementById("chBrand"); o.brands=bs?bs.options.length:0; if(bs){ bs.value="kA"; bs.dispatchEvent(new Event("change",{bubbles:true})); await ${w(200)} }
+    o.kA=Array.prototype.filter.call(v.querySelectorAll(".hrchN:not(.hrchDim)"),function(){ return true }).map(function(x){ return x.dataset.hremp }).sort().join(","); HRCH.brand=""; render(); await ${w(150)};
+    var ph=chPrintHtml(); o.doc=!!document.querySelector('[data-chprint="pdf"]')+"|"+!!document.querySelector('[data-chprint="print"]')+"|"+(/مخطط الفريق/.test(ph)&&/يوسف/.test(ph)&&/hrchKid/.test(ph)&&!/<script/i.test(ph));
+    o.noSide=document.documentElement.scrollWidth<=innerWidth+1;
+    render(); await ${w(150)}; var z0=HRCH.cz, wv=new WheelEvent("wheel",{deltaY:-40,ctrlKey:true,bubbles:true,cancelable:true,clientX:innerWidth/2,clientY:innerHeight/2}); el("e3").dispatchEvent(wv); await ${w(60)};
+    o.pinch=[wv.defaultPrevented,HRCH.cz>z0,v.querySelector(".chStage").style.transform.indexOf("scale("+HRCH.cz+")")>=0,(v.querySelector(".chZoom .num")||{}).textContent===Math.round(HRCH.cz*100)+"%"].join(",");
+    var wo=new WheelEvent("wheel",{deltaY:60,ctrlKey:true,bubbles:true,cancelable:true}); var z1=HRCH.cz; el("e3").dispatchEvent(wo); await ${w(60)}; o.pinchOut=HRCH.cz<z1;
+    var ty=HRCH.py, tx=HRCH.px, two=new WheelEvent("wheel",{deltaX:40,deltaY:4,bubbles:true,cancelable:true}); el("e3").dispatchEvent(two); await ${w(30)}; o.twoFinger=Math.round(tx-HRCH.px)+","+Math.round(ty-HRCH.py)+","+two.defaultPrevented;
+    var down=new WheelEvent("wheel",{deltaY:80,bubbles:true,cancelable:true}); el("e3").dispatchEvent(down); o.pageScrolls=!down.defaultPrevented&&Math.round(HRCH.py)===Math.round(ty);
+    hrmRpc=window.__chKeep; ORG.data=null; HRM.org=null; HRM.emps=null; HRCH.q=""; HRCH.by="mgr"; S.tab="home"; render(); return JSON.stringify(o) })()`));
+  check('the alerts: a department with no head, and the employees with no manager (a department head is not counted)', /قسم بلا رئيس: المطبخ/.test(d.alerts) && /1 موظف بلا مدير/.test(d.alerts), JSON.stringify(d));
+  check('the title and the branch under the name', /^كاشير\|/.test(d.sub) && /^كاشير\|.+/.test(d.sub), JSON.stringify(d));
+  check('a press on a person opens his card in a window in the middle, with no scroll', d.win, JSON.stringify(d));
+  check('changes only in the edit mode: without «تعديل» nothing can be dragged; with it, a note says how, and the window offers the manager and the department; «إنهاء التعديل» locks again', d.lockedOut && d.editOn && d.winEdit && d.editOff, JSON.stringify(d));
+  check('by department, dragging a person into another department asks first, then saves the department with the rest of his record as it was', d.depOver && d.depAsk && d.depSaved === 'e8|d3||-', JSON.stringify(d));
+  check('dragging a person onto someone under him is refused; onto another person asks first, then saves the manager', !d.loop && d.over && d.ask && d.saved === '[{"id":"e4","manager_id":"e2"}]', JSON.stringify(d));
+  check('the suspended are dimmed, and one button hides them', d.off && d.hidden, JSON.stringify(d));
+  check('the brand filter: one choice per brand, and it keeps that brand\'s people', d.brands === 3 && d.kA === 'e4,e8,e9', JSON.stringify(d));
+  check('a pinch on the touchpad (Ctrl + wheel) zooms the chart in and out, its percentage follows', d.pinch === 'true,true,true,true' && d.pinchOut, JSON.stringify(d));
+  check('two fingers sideways move the chart sideways; the up-and-down wheel scrolls the page, not the chart', d.twoFinger === '40,0,true' && d.pageScrolls, JSON.stringify(d));
+  check('طباعة and حفظ PDF send the chart as a sheet of its own (no scripts in it); nothing runs sideways', d.doc === 'true|true|true' && d.noSide, JSON.stringify(d));
+});

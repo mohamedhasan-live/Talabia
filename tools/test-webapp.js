@@ -64,6 +64,9 @@ const VALUES = `(function(){ var v={}, d=isOrderDay(today())?today():nextOrderDa
     const c = JSON.parse(fs.readFileSync(path.join(DATA, 'brands', f), 'utf8')); if (!c || !c.data) continue;
     mock.catalogs().set(f.replace('.json', ''), { brand: f.replace('.json', ''), rev: +c.rev || 1, updated_at: new Date().toISOString(), device: 'desktop', data: c.data });
   }
+  // 1.7.485: the brands the owner added on the desktop reach the web through the cloud's structure, as in the real cloud
+  try { const co = JSON.parse(fs.readFileSync(path.join(DATA, 'company.json'), 'utf8')) || {};
+    mock.setStructure({ orgs: [{ id: 'main', name: co.company || 'main' }], brands: (co.brands || []).map(b => ({ key: b.key, org: 'main', wordmark: b.wordmark, look: b.look, custom: true, paused: false, deleted: false })) }); } catch (e) { /* no company file: the built-in brands only */ }
   const EMAIL = 'owner@test.local', PASSWORD = 'test-pass-' + Date.now().toString(36);
   const uid = mock.addUser(EMAIL, PASSWORD, true, 'admin', []);
   try { const m = mock.member(EMAIL); if (m) m.owner = true; } catch (e) { /* older stand-in */ }

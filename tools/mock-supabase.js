@@ -91,6 +91,7 @@ function editViolation(o, n, p) {
 }
 
 function startMock({ key, withTable = true, tokenTtl = 3600, withRoles = true, withCatalog = false, withImportsGuard = false, withCountsGuard = false } = {}) {
+  let structure = null;   // 1.7.485: talabia_structure, when a test sets it
   const rows = new Map();
   const catalogs = new Map();       // supabase-recipes.sql: public.talabia_brand_catalog, one row per brand
   let hasCatalog = withCatalog;
@@ -202,6 +203,8 @@ function startMock({ key, withTable = true, tokenTtl = 3600, withRoles = true, w
           return send(200, out);
         }
         if (fn === 'talabia_am_i_member') return send(200, !!isMember);
+        // the platform's structure (supabase-structure.sql): the establishments and brands, when a test gives one
+        if (fn === 'talabia_structure') { if (!structure) return send(404, { code: 'PGRST202', message: 'no function' }); return send(200, isMember ? structure : null); }
         if (fn === 'talabia_log') {
           if (!withRoles) return send(404, { code: 'PGRST202', message: 'no function' });
           if (!isMember) return send(200, 0);
@@ -421,6 +424,7 @@ function startMock({ key, withTable = true, tokenTtl = 3600, withRoles = true, w
     resolve({
       url: 'http://127.0.0.1:' + server.address().port,
       rows: () => rows,
+      setStructure: (s) => { structure = s; },
       createTable: () => { hasTable = true; },
       createCatalogTable: () => { hasCatalog = true; },
       catalogs: () => catalogs,
