@@ -171,7 +171,36 @@ runReal(async (ev, send) => {
   check('hralerts keeps Est/Brand/Branch/Kind/Status/Search filters visible even with 0 alerts', emptyFiltersOk);
   await shot('shot-hralerts-empty-filters.png');
 
-  // 4) Check HR Home KPI reflects urgent alerts count
+  // 4) Check cascading Est/Brand/Branch filters on hremps, hrcontracts, hrdocs
+  await ev(`(function(){
+    HRM.emps = [
+      {id:"e1",est_id:"est-main",brand_key:"caneles",branch:"كانوليه النرجس",full_name:"أحمد العتيبي",status:"active",job_title:"باريستا"},
+      {id:"e2",est_id:"est-main",brand_key:"chezzz",branch:"تشيززز الياسمين",full_name:"خالد الحربي",status:"active",job_title:"شيف"}
+    ];
+    HRB.data = [{id:"e1",today:"in",month:{}},{id:"e2",today:"absent",month:{}}];
+    HRM.emp = null; HRM.est = ""; HRM.brand = ""; HRM.br = ""; HRM.st = ""; HRM.q = "";
+    S.tab = "hremps"; render(); return 1;
+  })()`);
+  await ev('__w(200)');
+  const empFiltersOk = await ev('!!document.getElementById("hrEst") && !!document.getElementById("hrBrand") && !!document.getElementById("hrBr") && !!document.getElementById("hrSt") && !!document.getElementById("hrQ")');
+  check('hremps renders Est/Brand/Branch/Status/Search cascading filters', empFiltersOk);
+  await ev('(function(){ var s=document.getElementById("hrBrand"); s.value="chezzz"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1 })()');
+  await ev('__w(150)');
+  const empChezzz = await ev('document.querySelectorAll("#view .hrRow, #view .hrbCard").length');
+  check('hremps brand filter (chezzz) narrows list to 1 employee', empChezzz === 1, 'got ' + empChezzz);
+  await shot('shot-hremps-filters.png');
+
+  await ev('(function(){ HRC.list=[{id:"c1",employee_id:"e1",employee:"أحمد العتيبي",est_id:"est-main",branch:"كانوليه النرجس",state:"active",start_date:ymd(today())},{id:"c2",employee_id:"e2",employee:"خالد الحربي",est_id:"est-main",branch:"تشيززز الياسمين",state:"active",start_date:ymd(today())}]; HRC.tpl=[]; HRC.tab="list"; S.tab="hrcontracts"; render(); return 1 })()');
+  await ev('__w(200)');
+  const ctrFiltersOk = await ev('!!document.getElementById("hrcEst") && !!document.getElementById("hrcBrand") && !!document.getElementById("hrcBr") && !!document.getElementById("hrcStSel") && !!document.getElementById("hrcQ")');
+  check('hrcontracts renders Est/Brand/Branch/Status/Search filters', ctrFiltersOk);
+
+  await ev('(function(){ HRD.docs=[{id:"d1",employee_id:"e1",est_id:"est-main",branch:"كانوليه النرجس",type_id:"t5",type_name:"الهوية الوطنية",status:"active",files:[]}]; HRD.types=[{id:"t5",scope:"employee",name:"الهوية الوطنية"}]; S.tab="hrdocs"; render(); return 1 })()');
+  await ev('__w(200)');
+  const docFiltersOk = await ev('!!document.getElementById("hrdEst") && !!document.getElementById("hrdBrand") && !!document.getElementById("hrdBr") && !!document.getElementById("hrdType") && !!document.getElementById("hrdEmp") && !!document.getElementById("hrdQ")');
+  check('hrdocs renders Est/Brand/Branch/Type/Emp/Search filters', docFiltersOk);
+
+  // 5) Check HR Home KPI reflects urgent alerts count
   await ev('(function(){ delete HRM.err.alerts; HRV.alerts=[{id:"a1",kind:"paper",date:ymd(addDays(today(),-1)),days_left:-1,status:"expired"},{id:"a2",kind:"contract",date:ymd(addDays(today(),5)),days_left:5,status:"active"},{id:"a3",kind:"paper",date:ymd(addDays(today(),20)),days_left:20,status:"active"},{id:"a4",kind:"probation",date:ymd(addDays(today(),10)),days_left:10,status:"active"}]; S.tab="hrhome"; render(); return 1 })()');
   await ev('__w(300)');
   const kpiAlerts = await ev('hrmAlertsCount()');

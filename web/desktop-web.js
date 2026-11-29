@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var CFG = {"version":"1.7.492","notes":null,"cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
+  var CFG = {"version":"1.7.493","notes":null,"cloud":{"mode":"cloud","url":"https://nunuomqvppaadsbpakyt.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnVvbXF2cHBhYWRzYnBha3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTEwNjIsImV4cCI6MjEwNjI2NzA2Mn0.Xq8OIYNHgB2WxjrX_fB9_MyD4IlHu0hqc5zDpuk22zI","pollSeconds":60},"brands":[{"key":"caneles","appName":"daftar-altalabiya","productName":"CANELÉS","wordmark":"CANELÉS","branch":"فرع النرجس"},{"key":"chezzz","appName":"daftar-chezzz","productName":"CHEZZZ","wordmark":"CHEZZZ","branch":"فرع تشيززز"}],"company":{"company":"Cake Village","paused":[]}};
   var ROOT = '/talabia';
 
   /* ---------- the browser's file system: every file in memory, each change saved to IndexedDB a moment later ---------- */
