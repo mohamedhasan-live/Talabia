@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRXbuU9427olOs2nLV6VxxUzC63Fkth64OA9B+5ary4=' 'sha256-7fj4VCWuAbHd2tOBLnzthPpvBwhKvFG0vP5DbQRPMpU=' 'sha256-a7GGrrEPPC4nq30pgfMiNqEpQIVZDbcZ/se/pJMsXpU=' 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src file:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRXbuU9427olOs2nLV6VxxUzC63Fkth64OA9B+5ary4=' 'sha256-7fj4VCWuAbHd2tOBLnzthPpvBwhKvFG0vP5DbQRPMpU=' 'sha256-Ta79qS6ghuMJ/5TZcq0TmVGbZxJUpPc+Bm8pWQh38YQ=' 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src file:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:light}
@@ -2765,6 +2765,32 @@ table.fitT .fitHide{display:none!important}
 .hrFileB,.hrFileAdd{display:inline-flex;align-items:center;gap:4px;margin:2px;padding:3px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
 .hrFileB:hover,.hrFileAdd:hover{border-color:var(--accent);color:var(--ink)}
 .hrFileAdd{border-style:dashed}
+.hrFileWrap{display:inline-flex;align-items:center;margin:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);overflow:hidden;vertical-align:middle}
+.hrFileWrap .hrFileB{margin:0;border:0;border-radius:0;background:transparent;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.hrFileDel{border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--ink-3);padding:3px 6px;cursor:pointer;font:inherit;font-size:12px;line-height:1}
+.hrFileDel:hover{color:#d9665f;background:color-mix(in srgb,#d9665f 12%,transparent)}
+.orgDropBox{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2)}
+.orgDropBox input[type="file"]{font-size:12px;color:var(--ink-2)}
+.orgCompGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 14px}
+.orgCompCard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.orgCompHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.orgCompHead b{font-size:13.5px}
+.orgCompBar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.orgCompBar i{display:block;height:100%;border-radius:99px;background:var(--c,#8fae4a);transition:width .25s ease}
+.orgCompMiss{display:flex;flex-wrap:wrap;gap:5px}
+.orgMissBtn{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px dashed color-mix(in srgb,#e8873a 55%,var(--line));border-radius:99px;background:color-mix(in srgb,#e8873a 10%,transparent);color:var(--ink);font:inherit;font-size:11.5px;cursor:pointer}
+.orgMissBtn:hover{border-color:#e8873a;background:color-mix(in srgb,#e8873a 18%,transparent)}
+.orgRuleTag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11.5px;border:1px solid var(--line);background:var(--surface-2)}
+.orgRuleTag.req{border-color:color-mix(in srgb,#8fae4a 55%,var(--line));background:color-mix(in srgb,#8fae4a 12%,transparent);color:#8fae4a}
+.orgRuleTag.exc{border-color:color-mix(in srgb,#d9665f 55%,var(--line));background:color-mix(in srgb,#d9665f 12%,transparent);color:#d9665f}
+.orgRuleTag.inh{border-color:color-mix(in srgb,#6aa7e8 55%,var(--line));background:color-mix(in srgb,#6aa7e8 12%,transparent);color:#6aa7e8}
+.orgCustSplit{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){ .orgCustSplit{grid-template-columns:1fr} }
+.orgTargetList{display:flex;flex-direction:column;gap:6px;max-height:540px;overflow-y:auto;padding-inline-end:2px}
+.orgTargetBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;text-align:start;cursor:pointer}
+.orgTargetBtn:hover{border-color:var(--accent-line)}
+.orgTargetBtn.on{border-color:var(--accent);background:var(--accent-soft)}
+.orgTargetGrp{font-size:11.5px;font-weight:700;color:var(--ink-3);padding:6px 4px 2px}
 .hrMeHead{display:flex;align-items:center;gap:16px}
 .hrMeHead .hrHeadT{flex:1}
 .hrMeHead .hrvMe{cursor:pointer}
@@ -3106,9 +3132,9 @@ button.chNoHead:hover{border-color:var(--dc,var(--accent-line));color:var(--ink)
 .uHintTop{margin:-4px 0 8px}
 .uPerson .ulist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .uPerson .ulist .urow{padding:5px 14px}
-.uForm .fld,.uForm label.fld:has(> input[type="date"]){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px;width:auto!important}
-.uForm label.fld:has(> input[type="date"]) > span{font-size:inherit}
-.uForm label.fld > input[type="date"]{width:100%!important;height:auto}
+.uForm .fld,.uForm label.fld:has(> input[type="date"]),.hrForm label.fld:has(> input[type="date"]){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px;width:auto!important}
+.uForm label.fld:has(> input[type="date"]) > span,.hrForm label.fld:has(> input[type="date"]) > span{font-size:inherit}
+.uForm label.fld > input[type="date"],.hrForm label.fld > input[type="date"]{width:100%!important;height:auto}
 .uForm .fld > input,.uForm .fld > select,.uForm .fld > textarea{width:100%!important;max-width:none!important}
 .uAddRow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px 14px;align-items:end}
 .uAddRow .fld{margin:0}
@@ -8110,10 +8136,10 @@ function hrCtxBar(){
 document.addEventListener("click",function(ev){
   var t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
   if(t.closest("[data-hrxemp]")){ HRM.emp=null; render(); return }
-  if(t.closest(".hrRetry")&&hrIs(S.tab)&&!/^hr(dash|emps|org)$/.test(S.tab)){ HRM.err={}; render(); return }   /* 1.7.451: the retry button works on every HR screen, not only three */
+  if(t.closest(".hrRetry")&&((hrIs(S.tab)&&!/^hr(dash|emps|org)$/.test(S.tab))||S.tab==="orgdocs")){ HRM.err={}; render(); return }   /* 1.7.451: the retry button works on every HR screen, not only three */
   var g=t.closest("[data-hrgoto]"); if(g){ hrGo(g.dataset.hrgoto,{emp:HRM.emp}); return }
   var c=t.closest("[data-gotab]"); if(!c) return;
-  if(!hrIs(S.tab)&&!t.closest("#alModal")) return;
+  if(!hrIs(S.tab)&&S.tab!=="orgdocs"&&!t.closest("#alModal")) return;
   hrGo(c.dataset.gotab,{emp:(c.dataset.emp!==undefined)?(c.dataset.emp||null):HRM.emp});
 });
 var HRM_ST={candidate:["مرشح","#8b8fa3"],accepted:["مقبول","#8b8fa3"],new:["موظف جديد","#6aa7e8"],probation:["تحت التجربة","#d2a62c"],active:["نشط","#8fae4a"],on_leave:["في إجازة","#6aa7e8"],suspended:["موقوف مؤقتاً","#e8873a"],resigned:["مستقيل","#d9665f"],terminated:["منتهية خدماته","#d9665f"],archived:["مؤرشف","#8b8fa3"]};
@@ -8121,7 +8147,7 @@ var HRM_NEXT={candidate:["accepted","archived"],accepted:["new","archived"],new:
 function hrmCan(){ return !!(S.desktop&&accountsOn()&&(amAdmin()||canP("hr.view"))&&window.desktop&&window.desktop.moduleRpc) }
 function hrmP(p){ return amAdmin()||canP(p) }
 function hrmRpc(fn,args){ return Promise.resolve(window.desktop.moduleRpc(fn,Object.assign({p_token:null},args||{}))).then(function(r){ return r||{ok:false} },function(){ return {ok:false, code:"network", message:"تعذّر الاتصال"} }) }
-function hrmLoad(key,fn,args,keep){ if(HRM.busy[key]) return; HRM.busy[key]=1; delete HRM.err[key];
+function hrmLoad(key,fn,args,keep){ if(HRM.busy[key]||HRM.err[key]) return; HRM.busy[key]=1; delete HRM.err[key];
   hrmRpc(fn,args).then(function(r){ HRM.busy[key]=0; if(r&&r.ok){ keep(r.data) } else { HRM.err[key]=(r&&(r.message||r.code))||"تعذّر التحميل" } if(/^(hr(home|dash|emps|org|att|sched|leave|req|set|pay|assets|cases|off|recruit|perf|train|me|team|alerts|reports|audit|fill|contracts|docs|chart)|orgdocs|branches|adminhome|home)$/.test(S.tab)) render() }) }
 var _hrbEmps0=null;
 function hrmMsg(r){ return r&&r.message?r.message:r&&r.code==="forbidden"?"ليست لديك صلاحية":r&&r.code==="duplicate"?"موجود بالفعل":"تعذّر الحفظ" }
@@ -9287,12 +9313,17 @@ function hrvInsCard(){ var I=hrvInsights(); if(!I) return hrmLoading("ins");
 
 /* ===================== 1.7.489: Unified HR Compliance Board & Establishment Licenses (expiry-style UX) ===================== */
 var HRAL = { scope:"all", tile:"", est:"", brand:"", br:"", dept:"", kind:"", q:"", qt:null, order:[], insOpen:false, colsKey:"talabia.hrAlCols.v1" };
-var ORG_DOCS = { list:null, types:null, tile:"", est:"", brand:"", br:"", level:"", type:"", q:"", qt:null, order:[] };
+var ORG_DOCS = { list:null, types:null, typesAll:null, reqs:null, sub:"list", tile:"", est:"", brand:"", br:"", level:"", type:"", q:"", qt:null, order:[], fileQ:"", fileQt:null, custScope:"establishment", custTarget:"est", custBrand:"", custBranch:"" };
 
 function orgDocsCan(){ return !!(S.desktop&&accountsOn()&&window.desktop&&window.desktop.moduleRpc&&(amAdmin()||canP("docs.view"))) }
+function orgDocsTypesCan(){ return !!(amAdmin()||canP("docs.types")) }
 function orgDocsReset(){ ORG_DOCS.list=null }
+function orgDocsTypesReset(){ ORG_DOCS.types=null; ORG_DOCS.typesAll=null; if(typeof HRD!=="undefined") HRD.types=null }
+function orgDocsReqsReset(){ ORG_DOCS.reqs=null }
 function orgDocsList(){ if(!orgDocsCan()) return []; if(!ORG_DOCS.list) hrmLoad("orgdocs","platform_doc_list",{p_est:null,p_owner_kind:"org",p_employee:null,p_include_archived:false},function(d){ ORG_DOCS.list=d||[] }); return ORG_DOCS.list }
 function orgDocsTypes(){ if(!ORG_DOCS.types) hrmLoad("orgdoctypes","platform_doc_types",{},function(d){ ORG_DOCS.types=(d||[]).filter(function(t){ return t.scope==="establishment" }) }); return ORG_DOCS.types }
+function orgDocsTypesAll(){ if(!ORG_DOCS.typesAll) hrmLoad("orgdoctypes_all","platform_doc_types_all",{},function(d){ ORG_DOCS.typesAll=Array.isArray(d)?d:[] }); return ORG_DOCS.typesAll }
+function orgDocsReqs(){ if(!ORG_DOCS.reqs) hrmLoad("orgdocreqs","platform_doc_requirements_list",{p_est:null},function(d){ ORG_DOCS.reqs=Array.isArray(d)?d:[] }); return ORG_DOCS.reqs }
 
 function hrcmpDays(dateStr){ if(!dateStr) return null; return Math.round((new Date(String(dateStr).slice(0,10)+"T00:00:00")-new Date(ymd(today())+"T00:00:00"))/864e5) }
 function hrcmpBucket(daysLeft, status, alertWin){
@@ -9631,6 +9662,11 @@ function hralDetailHtml(r){
       '<div class="adGr"><h4>النطاق والبيانات</h4>'+row('الموظف',esc(r.employee||"-"))+row('المنشأة',esc(hrcmpEstLabel(r.est_id)))+row('البراند',esc(hrcmpBrandLabel(r.brand_key)))+row('الفرع',esc(r.branch||"-"))+row('القسم',esc(r.department||"-"))+'</div>'+
       '<div class="adGr"><h4>التواريخ والتوثيق</h4>'+row('النوع',esc(HRV_AL[r.kind]||r.kind))+row('الرقم المرجعي',esc(r.ref_no||"-"))+row('جهة الإصدار',esc(r.issuer||"-"))+row('البداية / الإصدار',hrmDate(r.start_date))+row('تاريخ الانتهاء',hrmDate(r.date))+(r.version?row('النسخة','<span class="num">ن'+r.version+'</span>'):'')+'</div>'+
     '</div>'+
+    (function(){
+      if(!r.doc_id) return '';
+      var docObj = (HRD.docs||[]).filter(function(x){ return x.id===r.doc_id })[0] || { id:r.doc_id, files:[] };
+      return '<div class="adGr"><h4>المرفقات</h4><div class="hrFilesC" style="white-space:normal">'+hrFilesHtml(docObj, ed)+'</div></div>';
+    })()+
     '<div class="adActs">'+
       (canRenewCtr?'<button type="button" class="btn primary hralAct" data-act="renew_ctr" data-id="'+esc(r.id)+'">تجديد العقد</button>':'')+
       (canRenewDoc?'<button type="button" class="btn primary hralAct" data-act="renew_doc" data-id="'+esc(r.id)+'">تجديد المستند</button>':'')+
@@ -9665,11 +9701,15 @@ function orgDocsRows(){
     var st = d.status==="renewing" ? "renewing" : (dl!=null&&dl<0 ? "expired" : "active");
     var bkt = hrcmpBucket(dl, st, win);
     var bk = hrcmpBrandOf(d.branch, d.brand_key);
+    var synced = (d.files||[]).filter(function(f){ return !f.status||f.status==="synced" });
+    var perm = !d.expiry_date && d.type_has_expiry===false;
     return Object.assign({}, d, {
       brand_key: bk, days_left: dl, alert_window: win, status_eff: st, bucket: bkt,
       start_date: d.issue_date, date: d.expiry_date,
       what: (d.type_name||"مستند")+(d.title?" — "+d.title:""),
-      has_file: !!(d.files&&d.files.length)
+      synced_files: synced,
+      has_file: synced.length>0,
+      is_permanent: perm || !d.expiry_date
     });
   }).sort(function(a,b){
     var x = (bOrd[a.bucket]!=null?bOrd[a.bucket]:9) - (bOrd[b.bucket]!=null?bOrd[b.bucket]:9);
@@ -9689,9 +9729,21 @@ function orgDocsUrgentCount(filterBrand, filterBranch){
 function renderOrgDocs(){
   if(!orgDocsCan()) return '<div class="empty">ليست لديك صلاحية لعرض تراخيص ومستندات المنشأة.</div>';
   var ed = amAdmin()||canP("docs.edit");
-  var h='<div class="section-head"><h2>التراخيص ومستندات المنشأة والفروع</h2><div class="note">السجل التجاري، رخصة البلدية، الدفاع المدني، الضريبة، وعقود الإيجار والصيانة مع تنبيهات الانتهاء وسجل النسخ.</div>'+
-    (ed?'<button class="btn primary" type="button" id="orgdAdd">+ ترخيص / مستند</button>':'')+
-    (hrCan()?'<button class="btn ghost" type="button" data-gotab="hr">رفع المرفقات</button>':'')+'</div>';
+  var D = orgDocsList();
+  var fileCnt = (D||[]).reduce(function(s,d){ return s + (d.files||[]).filter(function(f){ return !f.status||f.status==="synced" }).length }, 0);
+  var tabs = [
+    ["list","التراخيص والمستندات"],
+    ["files","مكتبة المرفقات"+(fileCnt?' ('+fileCnt+')':'')],
+    ["custom","الأنواع والتخصيص"]
+  ];
+  var h='<div class="section-head"><h2>التراخيص والمستندات والمرفقات</h2><div class="note">تراخيص ومستندات المنشأة والبراندات والفروع، مكتبة المرفقات الموحدة، وتخصيص الأنواع والمتطلبات لكل براند وفرع.</div>'+
+    (ed&&ORG_DOCS.sub!=="custom"?'<button class="btn primary" type="button" id="orgdAdd">+ ترخيص / مستند</button>':'')+
+    (orgDocsTypesCan()&&ORG_DOCS.sub==="custom"?'<button class="btn primary" type="button" id="orgTypeAdd">+ نوع مستند جديد</button>':'')+'</div>';
+  h += '<div class="hrTabs" style="margin-bottom:12px">'+tabs.map(function(x){
+    return '<button type="button" class="hrTab'+(ORG_DOCS.sub===x[0]?' on':'')+'" data-orgdsub="'+x[0]+'">'+x[1]+'</button>';
+  }).join("")+'</div>';
+  if(ORG_DOCS.sub==="files") return h + renderOrgFilesArchive();
+  if(ORG_DOCS.sub==="custom") return h + renderOrgDocsCustom();
   return h + renderOrgDocsBoard(false);
 }
 function renderOrgDocsBoard(embedded){
@@ -9747,6 +9799,8 @@ function renderOrgDocsBoard(embedded){
     return '<button type="button" class="alTile'+(ORG_DOCS.tile===t[0]?' on':'')+'" data-orgdt="'+t[0]+'" style="--h:'+t[3]+'"><span class="alTileT"><i></i>'+t[1]+'</span><b class="num">'+cnt[t[0]]+'</b><small>'+t[2]+'</small></button>';
   }).join("")+'</div>';
 
+  if(!embedded && typeof renderOrgCompleteness==="function") h += renderOrgCompleteness(all);
+
   var fl = '<div class="alFilters2">'+
     (ests.length>1?'<select id="orgdEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
     (brands.length>1?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
@@ -9763,20 +9817,22 @@ function renderOrgDocsBoard(embedded){
   var ed = amAdmin()||canP("docs.edit");
   ORG_DOCS.order = shown.slice(0,400).map(function(r){ return r.id });
   var body = !shown.length
-    ? '<tr><td colspan="10" class="empty" style="padding:22px">'+(all.length?'لا سجلات مطابقة للفلتر.':'لا توجد تراخيص أو مستندات منشأة مسجلة بعد.')+'</td></tr>'
+    ? '<tr><td colspan="11" class="empty" style="padding:22px">'+(all.length?'لا سجلات مطابقة للفلتر.':'لا توجد تراخيص أو مستندات منشأة مسجلة بعد.')+'</td></tr>'
     : shown.slice(0,400).map(function(r){
-        var col = HRCMP_COL[r.bucket]||"#8fae4a";
+        var col = r.is_permanent ? "#6aa7e8" : (HRCMP_COL[r.bucket]||"#8fae4a");
+        var lbl = r.is_permanent ? "مرجعي دائم" : (HRCMP_LBL[r.bucket]||"ساري");
         var where = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
-        return '<tr class="alRow orgdRow" data-orgdid="'+esc(r.id)+'" title="اضغط للتفاصيل والتجديد" style="--edge:'+col+'">'+
+        return '<tr class="alRow orgdRow" data-orgdid="'+esc(r.id)+'" title="اضغط للتفاصيل والتجديد والمرفقات" style="--edge:'+col+'">'+
           '<td><b>'+esc(r.type_name||"-")+'</b>'+(r.title?'<div class="hint">'+esc(r.title)+'</div>':'')+'</td>'+
           '<td><span class="chip">'+esc(ORG_LVL[r.owner_kind]||r.owner_kind)+'</span></td>'+
           '<td>'+esc(where)+(r.owner_kind==="branch"&&r.brand_key?'<div class="hint">'+esc(hrcmpBrandLabel(r.brand_key))+'</div>':'')+'</td>'+
           '<td class="num">'+esc(r.ref_no||"-")+'</td>'+
           '<td>'+esc(r.issuer||"-")+'</td>'+
-          '<td class="alDate">'+hrmDate(r.expiry_date)+'</td>'+
-          '<td>'+hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status)+'</td>'+
-          '<td>'+hrcmpLeftHtml(r.days_left)+'</td>'+
-          '<td><span class="alPill" style="--c:'+col+'"><i></i>'+esc(HRCMP_LBL[r.bucket]||"ساري")+'</span></td>'+
+          '<td class="alDate">'+(r.expiry_date?hrmDate(r.expiry_date):'<span class="hint">بلا انتهاء</span>')+'</td>'+
+          '<td>'+(r.expiry_date?hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status):'<span class="muted">-</span>')+'</td>'+
+          '<td>'+(r.expiry_date?hrcmpLeftHtml(r.days_left):'<span class="hint">دائم</span>')+'</td>'+
+          '<td><span class="alPill" style="--c:'+col+'"><i></i>'+esc(lbl)+'</span></td>'+
+          hrFilesCell(r, ed)+
           '<td class="alActs" style="white-space:nowrap">'+
             (ed&&r.expiry_date?'<button class="btn ghost orgdAct" type="button" data-act="renew" data-id="'+esc(r.id)+'">تجديد</button>':'')+
             (ed?'<button class="btn ghost orgdAct" type="button" data-act="edit" data-id="'+esc(r.id)+'">تعديل</button>':'')+
@@ -9784,8 +9840,329 @@ function renderOrgDocsBoard(embedded){
           '</td></tr>';
       }).join("");
 
-  h += '<div class="card alCard">'+head+'<div class="tablewrap"><table class="expT alT orgdT"><thead><tr><th>الترخيص / المستند</th><th>المستوى</th><th>الجهة / الفرع</th><th>الرقم المرجعي</th><th>جهة الإصدار</th><th>الانتهاء</th><th>شريط المدة</th><th>المتبقي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
+  h += '<div class="card alCard">'+head+'<div class="tablewrap"><table class="expT alT orgdT"><thead><tr><th>الترخيص / المستند</th><th>المستوى</th><th>الجهة / الفرع</th><th>الرقم المرجعي</th><th>جهة الإصدار</th><th>الانتهاء</th><th>شريط المدة</th><th>المتبقي</th><th>الحالة</th><th>المرفقات</th><th>إجراء</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
   return h;
+}
+
+function renderOrgFilesArchive(){
+  var D = orgDocsList();
+  if(!D) return hrmLoading("orgdocs");
+  var allDocs = orgDocsRows();
+  var ed = amAdmin()||canP("docs.edit");
+  var allFiles = [];
+  allDocs.forEach(function(r){
+    (r.synced_files||[]).forEach(function(f){
+      allFiles.push({ file:f, doc:r });
+    });
+  });
+  var totalBytes = allFiles.reduce(function(s,x){ return s+(+x.file.size_bytes||0) }, 0);
+  var docsWithFiles = allDocs.filter(function(r){ return r.has_file }).length;
+  var docsNoFiles = allDocs.length - docsWithFiles;
+
+  var brands=[], types=[];
+  allFiles.forEach(function(x){
+    if(x.doc.brand_key && brands.indexOf(x.doc.brand_key)<0) brands.push(x.doc.brand_key);
+    if(x.doc.type_name && types.indexOf(x.doc.type_name)<0) types.push(x.doc.type_name);
+  });
+  var branches=[];
+  allFiles.forEach(function(x){
+    if(ORG_DOCS.brand && x.doc.brand_key!==ORG_DOCS.brand) return;
+    if(x.doc.branch && branches.indexOf(x.doc.branch)<0) branches.push(x.doc.branch);
+  });
+  branches.sort(); types.sort();
+
+  var q = normName(ORG_DOCS.fileQ||"");
+  var shown = allFiles.filter(function(x){
+    var r = x.doc, f = x.file;
+    if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return false;
+    if(ORG_DOCS.br && r.branch!==ORG_DOCS.br) return false;
+    if(ORG_DOCS.level && r.owner_kind!==ORG_DOCS.level) return false;
+    if(ORG_DOCS.type && r.type_name!==ORG_DOCS.type) return false;
+    if(q){
+      var hay = normName([f.file_name, r.type_name, r.title, r.ref_no, r.branch, hrcmpBrandLabel(r.brand_key)].filter(Boolean).join(" "));
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+
+  var h = '<div class="alTiles" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">'+
+    '<div class="alTile" style="--h:#6aa7e8;cursor:default"><span class="alTileT"><i></i>إجمالي المرفقات</span><b class="num">'+allFiles.length+'</b><small>ملف موثّق بالبصمة</small></div>'+
+    '<div class="alTile" style="--h:#8fae4a;cursor:default"><span class="alTileT"><i></i>سجلات بمرفق</span><b class="num">'+docsWithFiles+'</b><small>من أصل '+allDocs.length+' سجل</small></div>'+
+    '<div class="alTile" style="--h:#e8873a;cursor:default"><span class="alTileT"><i></i>سجلات بلا مرفق</span><b class="num">'+docsNoFiles+'</b><small>تحتاج رفع صورة أو PDF</small></div>'+
+    '<div class="alTile" style="--h:#8b8fa3;cursor:default"><span class="alTileT"><i></i>المساحة المستخدمة</span><b class="num">'+hrFileSize(totalBytes)+'</b><small>تخزين خاص مشفر</small></div>'+
+  '</div>';
+
+  var fl = '<div class="alFilters2">'+
+    (brands.length>1?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (branches.length>1?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
+    '<select id="orgdLvl" aria-label="المستوى"><option value="">كل المستويات</option><option value="establishment"'+(ORG_DOCS.level==="establishment"?' selected':'')+'>المنشأة</option><option value="brand"'+(ORG_DOCS.level==="brand"?' selected':'')+'>البراند</option><option value="branch"'+(ORG_DOCS.level==="branch"?' selected':'')+'>الفرع</option></select>'+
+    (types.length>1?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
+    '<input id="orgfQ" value="'+esc(ORG_DOCS.fileQ)+'" placeholder="بحث باسم الملف أو الترخيص…" aria-label="بحث"></div>';
+
+  var rows = !shown.length
+    ? '<tr><td colspan="7" class="empty" style="padding:22px">'+(allFiles.length?'لا ملفات مطابقة للفلتر.':'لا توجد مرفقات مرفوعة بعد — ارفع ملفاتك مباشرة من تبويب «التراخيص والمستندات» أو أثناء إضافة ترخيص جديد.')+'</td></tr>'
+    : shown.map(function(x){
+        var f = x.file, r = x.doc;
+        var where = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
+        var kindBadge = /pdf/i.test(f.mime||"") ? "PDF" : "صورة";
+        return '<tr>'+
+          '<td><b>'+esc(f.file_name||"ملف")+'</b> <span class="chip">'+kindBadge+'</span></td>'+
+          '<td><b>'+esc(r.type_name||"-")+'</b>'+(r.title?'<div class="hint">'+esc(r.title)+'</div>':'')+'</td>'+
+          '<td><span class="chip">'+esc(ORG_LVL[r.owner_kind]||r.owner_kind)+'</span></td>'+
+          '<td>'+esc(where)+(r.owner_kind==="branch"&&r.brand_key?'<div class="hint">'+esc(hrcmpBrandLabel(r.brand_key))+'</div>':'')+'</td>'+
+          '<td class="num">'+hrFileSize(f.size_bytes)+'</td>'+
+          '<td class="num">ن'+(f.version||r.version||1)+'</td>'+
+          '<td class="alActs" style="white-space:nowrap">'+
+            '<button type="button" class="btn ghost" data-hrfile="'+esc(f.id)+'" data-sha="'+esc(f.sha256||"")+'">فتح / تنزيل</button>'+
+            '<button type="button" class="btn ghost orgdAct" data-act="detail" data-id="'+esc(r.id)+'">السجل</button>'+
+            (ed?'<button type="button" class="btn ghost" data-hrfdel="'+esc(f.id)+'" data-doc="'+esc(r.id)+'">حذف</button>':'')+
+          '</td></tr>';
+      }).join("");
+
+  h += '<div class="card alCard"><div class="alCardH"><div class="alCardT"><b>مكتبة المرفقات الموحّدة</b><span>'+shown.length+' ملف</span></div><div class="alCardA">'+fl+'</div></div>'+
+    '<div class="tablewrap"><table class="expT alT"><thead><tr><th>الملف</th><th>المستند المرتبط</th><th>المستوى</th><th>الجهة / الفرع</th><th>الحجم</th><th>النسخة</th><th>إجراء</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  return h;
+}
+
+function orgEffectiveReqs(targetKind, brandKey, branchName){
+  var R = ORG_DOCS.reqs || [], T = orgDocsTypes() || [];
+  var tMap = {}; T.forEach(function(t){ tMap[t.id]=t });
+  var out = {};
+  if(targetKind==="establishment"){
+    R.forEach(function(r){
+      if(r.target_kind==="establishment" && r.mode==="required" && tMap[r.type_id]){
+        out[r.type_id] = { type_id:r.type_id, type_name:tMap[r.type_id].name, file_required:!!(r.file_required||tMap[r.type_id].file_required), source:"direct", rule:r };
+      }
+    });
+  } else if(targetKind==="brand"){
+    R.forEach(function(r){
+      if(r.target_kind==="brand" && r.brand_key===brandKey && r.apply_to==="self" && r.mode==="required" && tMap[r.type_id]){
+        out[r.type_id] = { type_id:r.type_id, type_name:tMap[r.type_id].name, file_required:!!(r.file_required||tMap[r.type_id].file_required), source:"direct", rule:r };
+      }
+    });
+  } else if(targetKind==="branch"){
+    R.forEach(function(r){
+      if(r.target_kind==="brand" && r.brand_key===brandKey && r.apply_to==="branches" && r.mode==="required" && tMap[r.type_id]){
+        out[r.type_id] = { type_id:r.type_id, type_name:tMap[r.type_id].name, file_required:!!(r.file_required||tMap[r.type_id].file_required), source:"inherited", rule:r };
+      }
+    });
+    R.forEach(function(r){
+      if(r.target_kind==="branch" && r.branch===branchName && tMap[r.type_id]){
+        if(r.mode==="excluded") delete out[r.type_id];
+        else out[r.type_id] = { type_id:r.type_id, type_name:tMap[r.type_id].name, file_required:!!(r.file_required||tMap[r.type_id].file_required), source:"direct", rule:r };
+      }
+    });
+  }
+  return Object.keys(out).map(function(k){ return out[k] }).sort(function(a,b){ return String(a.type_name).localeCompare(String(b.type_name),"ar") });
+}
+
+function renderOrgCompleteness(allDocs){
+  var R = orgDocsReqs(), T = orgDocsTypes();
+  if(!R || !R.length || !T) return '';
+  var ed = amAdmin()||canP("docs.edit");
+  var estId = hrmEst(), brands = BRANDS||[], brs = branchList()||[];
+  var cards = [];
+  var evalTarget = function(kind, bk, br, title, sub){
+    var reqs = orgEffectiveReqs(kind, bk, br);
+    if(!reqs.length) return;
+    if(ORG_DOCS.brand && bk && bk!==ORG_DOCS.brand) return;
+    if(ORG_DOCS.br && br && br!==ORG_DOCS.br) return;
+    var ok=0, miss=[], noFile=[];
+    reqs.forEach(function(rq){
+      var match = allDocs.filter(function(d){
+        if(d.type_id!==rq.type_id || d.owner_kind!==kind) return false;
+        if(kind==="brand") return d.brand_key===bk;
+        if(kind==="branch") return d.branch===br;
+        return true;
+      });
+      if(!match.length){ miss.push(rq); return }
+      if(rq.file_required && !match.some(function(d){ return d.has_file })){ noFile.push({ req:rq, doc:match[0] }); return }
+      ok++;
+    });
+    var pct = Math.round(ok / reqs.length * 100);
+    var col = pct>=100 ? "#8fae4a" : pct>=60 ? "#d2a62c" : "#d9665f";
+    cards.push('<div class="orgCompCard">'+
+      '<div class="orgCompHead"><div><b>'+esc(title)+'</b>'+(sub?'<div class="hint">'+esc(sub)+'</div>':'')+'</div><span class="num" style="font-weight:800;color:'+col+'">'+ok+' / '+reqs.length+' ('+pct+'%)</span></div>'+
+      '<div class="orgCompBar"><i style="width:'+pct+'%;--c:'+col+'"></i></div>'+
+      ((miss.length||noFile.length)?'<div class="orgCompMiss">'+
+        miss.map(function(m){ return ed?'<button type="button" class="orgMissBtn" data-orgmiss="1" data-lvl="'+esc(kind)+'" data-bk="'+esc(bk||"")+'" data-br="'+esc(br||"")+'" data-tid="'+esc(m.type_id)+'" title="أضف المستند الناقص الآن">+ '+esc(m.type_name)+'</button>':'<span class="orgRuleTag exc">ناقص: '+esc(m.type_name)+'</span>' }).join("")+
+        noFile.map(function(x){ return '<button type="button" class="orgMissBtn" data-orgmissfile="'+esc(x.doc.id)+'" title="افتح السجل لإرفاق الملف">📎 '+esc(x.req.type_name)+' (بلا مرفق)</button>' }).join("")+
+      '</div>':'<span class="hint" style="color:#8fae4a">✔ كل المستندات والمرفقات المطلوبة مكتملة</span>')+
+    '</div>');
+  };
+  evalTarget("establishment","","", hrcmpEstLabel(estId), "مستوى المنشأة");
+  brands.forEach(function(b){ evalTarget("brand", b.key, "", b.wordmark, "ملفات البراند") });
+  brs.forEach(function(b){ evalTarget("branch", b.brand, b.name, b.name, brandWord(b.brand)) });
+  if(!cards.length) return '';
+  return '<div class="card" style="margin-bottom:14px"><div class="alCardH"><div class="alCardT"><b>اكتمال التراخيص والمرفقات لكل براند وفرع</b><span>'+cards.length+' جهة</span></div><button type="button" class="btn ghost" data-orgdsub="custom">تعديل التخصيص</button></div><div class="orgCompGrid">'+cards.join("")+'</div></div>';
+}
+
+function renderOrgDocsCustom(){
+  var TA = orgDocsTypesAll(), R = orgDocsReqs();
+  if(!TA) return hrmLoading("orgdoctypes_all");
+  if(!R) return hrmLoading("orgdocreqs");
+  var canT = orgDocsTypesCan();
+  var brands = BRANDS||[], brs = branchList()||[];
+  var estTypes = TA.filter(function(t){ return t.scope==="establishment" && !t.archived });
+
+  // Build target selector list (Establishment, Brand self, Brand branch-template, Each Branch)
+  var targets = [{ id:"est", kind:"establishment", bk:"", br:"", ap:"self", lbl:hrcmpEstLabel(hrmEst()), grp:"المنشأة" }];
+  brands.forEach(function(b){
+    targets.push({ id:"bs:"+b.key, kind:"brand", bk:b.key, br:"", ap:"self", lbl:b.wordmark+" (ملفات البراند)", grp:"البراندات وقوالبها" });
+    targets.push({ id:"bb:"+b.key, kind:"brand", bk:b.key, br:"", ap:"branches", lbl:"قالب فروع "+b.wordmark, grp:"البراندات وقوالبها" });
+  });
+  brs.forEach(function(b){
+    targets.push({ id:"br:"+b.brand+"|"+b.name, kind:"branch", bk:b.brand, br:b.name, ap:"self", lbl:b.name, sub:brandWord(b.brand), grp:"الفروع" });
+  });
+  var curT = targets.filter(function(x){ return x.id===ORG_DOCS.custTarget })[0] || targets[0];
+  ORG_DOCS.custTarget = curT.id;
+
+  var countFor = function(tg){
+    if(tg.kind==="branch") return orgEffectiveReqs("branch", tg.bk, tg.br).length;
+    if(tg.kind==="brand" && tg.ap==="branches") return R.filter(function(r){ return r.target_kind==="brand"&&r.brand_key===tg.bk&&r.apply_to==="branches"&&r.mode==="required" }).length;
+    return orgEffectiveReqs(tg.kind, tg.bk, tg.br).length;
+  };
+  var lastGrp = "";
+  var navHtml = targets.map(function(tg){
+    var g = tg.grp!==lastGrp ? (lastGrp=tg.grp, '<div class="orgTargetGrp">'+esc(tg.grp)+'</div>') : '';
+    var n = countFor(tg);
+    return g + '<button type="button" class="orgTargetBtn'+(curT.id===tg.id?' on':'')+'" data-orgct="'+esc(tg.id)+'"><span><b>'+esc(tg.lbl)+'</b>'+(tg.sub?'<div class="hint">'+esc(tg.sub)+'</div>':'')+'</span><span class="chip num">'+n+'</span></button>';
+  }).join("");
+
+  var findRule = function(tk, bk, br, ap, tid){
+    return R.filter(function(r){
+      return r.target_kind===tk && String(r.brand_key||"")===String(bk||"") && String(r.branch||"")===String(br||"") && (r.apply_to||"self")===ap && r.type_id===tid;
+    })[0] || null;
+  };
+
+  var matrixDesc = curT.kind==="establishment"
+    ? "الأنواع المطلوبة على مستوى المنشأة بالكامل (مثل السجل التجاري والزكاة)."
+    : curT.kind==="brand" && curT.ap==="self"
+      ? "الأنواع المطلوبة للبراند نفسه (مثل العلامة التجارية والهوية البصرية)."
+      : curT.kind==="brand" && curT.ap==="branches"
+        ? "قالب تلقائي يُورَّث لجميع فروع هذا البراند — ويمكن استثناء أو إضافة نوع لكل فرع على حدة."
+        : "متطلبات هذا الفرع: يرث تلقائياً من قالب برانده ("+brandWord(curT.bk)+") مع إمكانية إضافة متطلبات خاصة أو استثناء متطلب موروث.";
+
+  var matRows = !estTypes.length
+    ? '<tr><td colspan="4" class="empty" style="padding:18px">أضف أنواع مستندات أولاً من القسم بالأسفل.</td></tr>'
+    : estTypes.map(function(tp){
+        var direct = findRule(curT.kind, curT.bk, curT.br, curT.ap, tp.id);
+        var inh = curT.kind==="branch" ? findRule("brand", curT.bk, "", "branches", tp.id) : null;
+        var inhOn = !!(inh && inh.mode==="required");
+        var stHtml = '', actHtml = '', fReq = false;
+        if(curT.kind==="branch"){
+          if(direct && direct.mode==="excluded"){
+            stHtml = '<span class="orgRuleTag exc">مستثنى لهذا الفرع</span>';
+            actHtml = canT ? '<button type="button" class="btn ghost orgRuleBtn" data-op="del" data-rid="'+esc(direct.id)+'">إلغاء الاستثناء</button>' : '';
+          } else if(direct && direct.mode==="required"){
+            fReq = !!direct.file_required;
+            stHtml = '<span class="orgRuleTag req">مطلوب (مخصص للفرع)</span>';
+            actHtml = canT ? '<label class="hint" style="display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px"><input type="checkbox" class="orgRuleFReq" data-tid="'+esc(tp.id)+'" data-mode="required"'+(fReq?' checked':'')+'> المرفق إلزامي</label>'+
+              '<button type="button" class="btn ghost orgRuleBtn" data-op="del" data-rid="'+esc(direct.id)+'">إزالة</button>' : '';
+          } else if(inhOn){
+            fReq = !!(inh.file_required||tp.file_required);
+            stHtml = '<span class="orgRuleTag inh">موروث من قالب البراند</span>'+(fReq?' <span class="hint">(مرفق إلزامي)</span>':'');
+            actHtml = canT ? '<button type="button" class="btn ghost orgRuleBtn" data-op="save" data-mode="excluded" data-tid="'+esc(tp.id)+'">استثناء هذا الفرع</button>' : '';
+          } else {
+            stHtml = '<span class="hint">غير مطلوب</span>';
+            actHtml = canT ? '<button type="button" class="btn ghost orgRuleBtn" data-op="save" data-mode="required" data-tid="'+esc(tp.id)+'">+ إلزام لهذا الفرع</button>' : '';
+          }
+        } else {
+          if(direct && direct.mode==="required"){
+            fReq = !!direct.file_required;
+            stHtml = '<span class="orgRuleTag req">مطلوب</span>';
+            actHtml = canT ? '<label class="hint" style="display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px"><input type="checkbox" class="orgRuleFReq" data-tid="'+esc(tp.id)+'" data-mode="required"'+(fReq?' checked':'')+'> المرفق إلزامي</label>'+
+              '<button type="button" class="btn ghost orgRuleBtn" data-op="del" data-rid="'+esc(direct.id)+'">إلغاء</button>' : '';
+          } else {
+            stHtml = '<span class="hint">غير مطلوب</span>';
+            actHtml = canT ? '<button type="button" class="btn ghost orgRuleBtn" data-op="save" data-mode="required" data-tid="'+esc(tp.id)+'">+ تعيين كمطلوب</button>' : '';
+          }
+        }
+        return '<tr><td><b>'+esc(tp.name)+'</b><div class="hint">'+(tp.has_expiry===false?'مرجعي دائم (بلا انتهاء)':'ينبّه قبل: '+(tp.alert_days||[60,30,7]).join("، ")+' يوم')+'</div></td>'+
+          '<td>'+stHtml+'</td>'+
+          '<td style="white-space:nowrap">'+actHtml+'</td></tr>';
+      }).join("");
+
+  var h = '<div class="card" style="margin-bottom:14px"><div class="alCardH"><div class="alCardT"><b>تخصيص المستندات المطلوبة لكل منشأة وبراند وفرع</b><span>'+(canT?'تعديل مباشر':'عرض فقط')+'</span></div></div>'+
+    '<div class="orgCustSplit">'+
+      '<div class="orgTargetList">'+navHtml+'</div>'+
+      '<div class="card" style="margin:0"><div class="alCardH"><div><b>'+esc(curT.lbl)+'</b><div class="hint">'+esc(matrixDesc)+'</div></div></div>'+
+        '<div class="tablewrap"><table class="hrT"><thead><tr><th>نوع المستند / المرفق</th><th>الحالة</th><th>التخصيص</th></tr></thead><tbody>'+matRows+'</tbody></table></div></div>'+
+    '</div></div>';
+
+  // Section 2: Document Types catalogue
+  var sc = ORG_DOCS.custScope || "establishment";
+  var scTypes = TA.filter(function(t){ return t.scope===sc });
+  var tRows = !scTypes.length
+    ? '<tr><td colspan="6" class="empty" style="padding:18px">لا أنواع مسجلة في هذا النطاق.</td></tr>'
+    : scTypes.map(function(t){
+        var lvls = Array.isArray(t.levels)&&t.levels.length ? t.levels.map(function(x){ return ORG_LVL[x]||x }).join(" · ") : "الكل";
+        return '<tr'+(t.archived?' style="opacity:.55"':'')+'>'+
+          '<td><b>'+esc(t.name)+'</b>'+(t.archived?' <span class="chip">مؤرشف</span>':'')+'</td>'+
+          '<td>'+(t.has_expiry===false?'<span class="orgRuleTag inh">مرجعي دائم</span>':'<span class="orgRuleTag">بتاريخ انتهاء</span>')+'</td>'+
+          '<td class="num">'+(t.has_expiry===false?'-':(t.alert_days||[60,30,7]).join(", "))+'</td>'+
+          '<td>'+(t.file_required?'<span class="orgRuleTag req">إلزامي</span>':'<span class="hint">اختياري</span>')+'</td>'+
+          '<td>'+(sc==="establishment"?esc(lvls):'<span class="hint">موظف</span>')+'</td>'+
+          '<td style="white-space:nowrap">'+(canT?'<button type="button" class="btn ghost orgTypeEd" data-tid="'+esc(t.id)+'">تعديل</button>':'-')+'</td></tr>';
+      }).join("");
+
+  h += '<div class="card"><div class="alCardH"><div class="alCardT"><b>كتالوج أنواع المستندات والمرفقات</b><span>'+scTypes.length+' نوع</span></div>'+
+    '<div class="alCardA"><div class="hrTabs" style="margin:0"><button type="button" class="hrTab'+(sc==="establishment"?' on':'')+'" data-orgcs="establishment">المنشأة والبراندات والفروع</button><button type="button" class="hrTab'+(sc==="employee"?' on':'')+'" data-orgcs="employee">مستندات الموظفين</button></div>'+
+    (canT?'<button type="button" class="btn primary" id="orgTypeAdd2">+ نوع جديد</button>':'')+'</div></div>'+
+    '<div class="tablewrap"><table class="hrT"><thead><tr><th>اسم النوع</th><th>الطبيعة</th><th>أيام التنبيه</th><th>المرفق</th><th>المستوى</th><th>إجراء</th></tr></thead><tbody>'+tRows+'</tbody></table></div></div>';
+  return h;
+}
+
+function orgTypeForm(t){
+  var sc = t.scope || ORG_DOCS.custScope || "establishment";
+  var lvls = Array.isArray(t.levels)&&t.levels.length ? t.levels : ["establishment","brand","branch"];
+  alOpen(t.id?"تعديل نوع مستند":"نوع مستند / مرفق جديد",
+    '<form class="plForm hrForm" id="orgTypeF" data-id="'+esc(t.id||"")+'"><div class="hrFormG">'+
+      (t.id?hrmFld("النطاق",'<input type="text" value="'+(sc==="employee"?"مستندات الموظفين":"المنشأة والبراندات والفروع")+'" disabled><input type="hidden" data-f="scope" value="'+esc(sc)+'">')
+        :hrmFld("النطاق",hrmSel("scope",[["establishment","المنشأة والبراندات والفروع"],["employee","مستندات الموظفين"]],sc)))+
+      hrmFld("اسم النوع",hrmInp("name",t.name||"","text",' placeholder="مثل: رخصة بلدية / تصريح مول / مخطط فرع"'))+
+      hrmFld("هل له تاريخ انتهاء؟",hrmSel("has_expiry",[["true","نعم — ترخيص / مستند متجدد"],["false","لا — مرفق مرجعي دائم"]],String(t.has_expiry!==false)))+
+      hrmFld("أيام التنبيه الافتراضية",hrmInp("alert_days",(t.alert_days||[90,60,30,7]).join(","),"text",' placeholder="90,60,30,7"'))+
+      hrmFld("المرفق إلزامي؟",hrmSel("file_required",[["false","اختياري"],["true","إلزامي لاعتبار السجل مكتمل"]],String(!!t.file_required)))+
+      (t.id?hrmFld("الحالة",hrmSel("archived",[["false","نشط"],["true","مؤرشف (مخفي)"]],String(!!t.archived))):'')+
+      (sc==="establishment"?hrmFld("المستويات المسموحة",'<div style="display:flex;gap:12px;flex-wrap:wrap;padding:6px 0">'+
+        [["establishment","المنشأة"],["brand","البراند"],["branch","الفرع"]].map(function(x){
+          return '<label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" class="orgTLvl" value="'+x[0]+'"'+(lvls.indexOf(x[0])>=0?' checked':'')+'> '+x[1]+'</label>';
+        }).join("")+'</div>',1):'')+
+    '</div><p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">حفظ النوع</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>');
+}
+
+function orgDocsFormSync(){
+  var fm = document.getElementById("orgdF"); if(!fm) return;
+  var lv = fm.querySelector('[data-f="owner_kind"]');
+  var lvl = lv ? lv.value : (fm.dataset.lvl||"establishment");
+  var bf = document.getElementById("orgdFBrand"), brf = document.getElementById("orgdFBranch");
+  if(bf){
+    var wrapB = bf.closest("label.fld");
+    if(wrapB) wrapB.style.display = (lvl==="establishment") ? "none" : "";
+    if(lvl==="establishment") bf.value="";
+  }
+  if(brf){
+    var wrapBr = brf.closest("label.fld");
+    if(wrapBr) wrapBr.style.display = (lvl==="branch") ? "" : "none";
+    if(lvl!=="branch") brf.value="";
+    else if(bf && bf.value){
+      Array.prototype.forEach.call(brf.options, function(o){
+        if(!o.value) return;
+        o.hidden = !!(o.dataset.bk && o.dataset.bk!==bf.value);
+      });
+    } else {
+      Array.prototype.forEach.call(brf.options, function(o){ o.hidden = false });
+    }
+  }
+  var tf = fm.querySelector('select[data-f="type_id"]');
+  var hint = document.getElementById("orgdTypeHint");
+  if(tf && hint){
+    var T = orgDocsTypes()||[], cur = T.filter(function(x){ return x.id===tf.value })[0];
+    if(cur && cur.has_expiry===false){ hint.textContent="هذا النوع مرجعي دائم (تاريخ الانتهاء اختياري)."; hint.hidden=false }
+    else if(cur && cur.file_required){ hint.textContent="المرفق إلزامي لهذا النوع — يمكنك إرفاق الملف الآن بالأسفل."; hint.hidden=false }
+    else { hint.textContent=""; hint.hidden=true }
+  }
 }
 
 function orgDocsForm(d){
@@ -9798,39 +10175,45 @@ function orgDocsForm(d){
   lvlOpts.push(["branch","فرع محدد"]);
   if(!lvlOpts.some(function(x){ return x[0]===lvl })) lvl = lvlOpts[0][0];
 
+  var curType = T.filter(function(x){ return x.id===d.type_id })[0];
+  var defAlert = d.alert_days ? d.alert_days : (curType&&curType.alert_days ? curType.alert_days : [90,60,30,7]);
+
   alOpen(d.id?"تعديل ترخيص / مستند":"ترخيص / مستند منشأة جديد",
-    '<form class="plForm hrForm" id="orgdF" data-id="'+esc(d.id||"")+'"><div class="hrFormG">'+
+    '<form class="plForm hrForm" id="orgdF" data-id="'+esc(d.id||"")+'" data-lvl="'+esc(lvl)+'"><div class="hrFormG">'+
       (d.id?'':hrmFld("المستوى",'<select data-f="owner_kind" id="orgdFLvl">'+lvlOpts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===lvl?' selected':'')+'>'+o[1]+'</option>' }).join("")+'</select>'))+
       hrmFld("البراند",'<select data-f="brand_key" id="orgdFBrand"><option value="">-</option>'+brands.map(function(b){ return '<option value="'+esc(b.key)+'"'+(d.brand_key===b.key?' selected':'')+'>'+esc(b.wordmark)+'</option>' }).join("")+'</select>')+
       hrmFld("الفرع",'<select data-f="branch" id="orgdFBranch"><option value="">-</option>'+brs.map(function(b){ return '<option value="'+esc(b.name)+'" data-bk="'+esc(b.brand)+'"'+(d.branch===b.name?' selected':'')+'>'+esc(b.name)+' · '+esc(brandWord(b.brand))+'</option>' }).join("")+'</select>')+
-      hrmFld("نوع الترخيص / المستند",hrmSel("type_id",T.map(function(t){ return [t.id,t.name] }),d.type_id||"","اختر النوع"))+
+      hrmFld("نوع الترخيص / المستند",hrmSel("type_id",T.map(function(t){ return [t.id,t.name+(t.has_expiry===false?" (دائم)":"")] }),d.type_id||"","اختر النوع"))+
       hrmFld("وصف / اسم إضافي",hrmInp("title",d.title||"","text",' placeholder="مثل: عقد إيجار فرع النرجس"'))+
       hrmFld("الرقم المرجعي / رقم الرخصة",hrmInp("ref_no",d.ref_no||""))+
       hrmFld("جهة الإصدار",hrmInp("issuer",d.issuer||"","text",' placeholder="وزارة التجارة / البلدية / الدفاع المدني"'))+
       hrmFld("تاريخ الإصدار",hrmInp("issue_date",d.issue_date||"","date"))+
       hrmFld("تاريخ الانتهاء",hrmInp("expiry_date",d.expiry_date||"","date"))+
-      hrmFld("التنبيه قبل (أيام)",hrmInp("alert_days",(d.alert_days||[90,60,30,7]).join(","),"text",' placeholder="90,60,30,7"'))+
+      hrmFld("التنبيه قبل (أيام)",hrmInp("alert_days",(defAlert||[]).join(","),"text",' placeholder="90,60,30,7"'))+
       hrmFld("المسؤول عن المتابعة",hrmInp("responsible",d.responsible||"","text",' placeholder="المعقّب / مدير التشغيل"'))+
       hrmFld("ملاحظات",hrmInp("notes",d.notes||""),1)+
-    '</div><p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>');
+      (hrUpCan()?hrmFld("إرفاق ملفات (PDF أو صورة — حتى 15MB)",'<div class="orgDropBox"><input type="file" id="orgdFFile" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/heic"><span class="hint">تُرفع الملفات مباشرة للتخزين المشفر مع الحفظ، ويمكنك إضافة المزيد لاحقاً من الجدول.</span></div>',1):'')+
+    '</div><p class="hint" id="orgdTypeHint" hidden style="margin:6px 0 0"></p><p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>');
+  orgDocsFormSync();
 }
 
 function orgDocsDetail(id){
   var r = orgDocsRows().filter(function(x){ return x.id===id })[0]; if(!r) return;
-  var a = hrcmpAdvice(r), col = HRCMP_COL[r.bucket]||"#8fae4a", ids = ORG_DOCS.order||[], ix = ids.indexOf(r.id);
+  var a = hrcmpAdvice(r), col = r.is_permanent?"#6aa7e8":(HRCMP_COL[r.bucket]||"#8fae4a"), lbl = r.is_permanent?"مرجعي دائم":(HRCMP_LBL[r.bucket]||"ساري"), ids = ORG_DOCS.order||[], ix = ids.indexOf(r.id);
   var row = function(l,v){ return '<div class="adRow"><span>'+l+'</span><b>'+v+'</b></div>' };
   var ed = amAdmin()||canP("docs.edit");
   var where = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
   var html = '<div class="adWin" data-orgdid="'+esc(r.id)+'" style="--c:'+col+'">'+
-    '<div class="adHead"><div class="adT"><b>'+esc(r.what)+'</b><span class="alPill" style="--c:'+col+'"><i></i>'+esc(HRCMP_LBL[r.bucket]||"ساري")+'</span></div>'+
+    '<div class="adHead"><div class="adT"><b>'+esc(r.what)+'</b><span class="alPill" style="--c:'+col+'"><i></i>'+esc(lbl)+'</span></div>'+
       '<div class="adNav"><button type="button" class="btn ghost orgdGo" data-go="-1"'+(ix<=0?' disabled':'')+' aria-label="السابق">›</button><span class="num">'+(ix+1)+' / '+ids.length+'</span><button type="button" class="btn ghost orgdGo" data-go="1"'+(ix<0||ix>=ids.length-1?' disabled':'')+' aria-label="التالي">‹</button></div></div>'+
     '<div class="adSub">'+esc(ORG_LVL[r.owner_kind]||"")+' · '+esc(where)+(r.owner_kind==="branch"&&r.brand_key?' · '+esc(hrcmpBrandLabel(r.brand_key)):'')+'</div>'+
-    '<div class="adTop"><div class="adLeft"><b class="num">'+(r.days_left==null?"-":r.days_left<0?(-r.days_left):r.days_left)+'</b><span>'+(r.days_left==null?"بلا انتهاء":r.days_left<0?"يوم منذ الانتهاء":r.days_left===0?"ينتهي اليوم":"يوم متبقي")+'</span></div><div class="adBar">'+hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status)+'</div></div>'+
+    '<div class="adTop"><div class="adLeft"><b class="num">'+(r.days_left==null?"∞":r.days_left<0?(-r.days_left):r.days_left)+'</b><span>'+(r.days_left==null?"مرجعي دائم":r.days_left<0?"يوم منذ الانتهاء":r.days_left===0?"ينتهي اليوم":"يوم متبقي")+'</span></div><div class="adBar">'+hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status)+'</div></div>'+
     '<div class="adAdv '+a.c+'"><span>'+esc(a.t)+'</span>'+(ed&&r.expiry_date?'<button type="button" class="btn primary orgdAct" data-act="renew" data-id="'+esc(r.id)+'">جدّد الآن</button>':'')+'</div>'+
     '<div class="adGrid">'+
-      '<div class="adGr"><h4>النطاق والمسؤولية</h4>'+row('المستوى',esc(ORG_LVL[r.owner_kind]||"-"))+row('المنشأة',esc(hrcmpEstLabel(r.est_id)))+row('الجهة / الفرع',esc(where))+row('المسؤول',esc(r.responsible||"-"))+row('المرفقات','<span class="num">'+(r.files||[]).length+'</span>')+'</div>'+
-      '<div class="adGr"><h4>التواريخ والتوثيق</h4>'+row('الرقم المرجعي',esc(r.ref_no||"-"))+row('جهة الإصدار',esc(r.issuer||"-"))+row('تاريخ الإصدار',hrmDate(r.issue_date))+row('تاريخ الانتهاء',hrmDate(r.expiry_date))+row('النسخة','<span class="num">ن'+(r.version||1)+'</span>')+'</div>'+
+      '<div class="adGr"><h4>النطاق والمسؤولية</h4>'+row('المستوى',esc(ORG_LVL[r.owner_kind]||"-"))+row('المنشأة',esc(hrcmpEstLabel(r.est_id)))+row('الجهة / الفرع',esc(where))+row('المسؤول',esc(r.responsible||"-"))+row('المرفقات','<span class="num">'+(r.synced_files||[]).length+'</span>')+'</div>'+
+      '<div class="adGr"><h4>التواريخ والتوثيق</h4>'+row('الرقم المرجعي',esc(r.ref_no||"-"))+row('جهة الإصدار',esc(r.issuer||"-"))+row('تاريخ الإصدار',hrmDate(r.issue_date))+row('تاريخ الانتهاء',r.expiry_date?hrmDate(r.expiry_date):'<span class="hint">بلا انتهاء</span>')+row('النسخة','<span class="num">ن'+(r.version||1)+'</span>')+'</div>'+
     '</div>'+
+    '<div class="adGr"><h4>المرفقات</h4><div class="hrFilesC" style="white-space:normal">'+hrFilesHtml(r, ed)+'</div></div>'+
     (r.notes?'<div class="adGr"><h4>ملاحظات</h4><p class="muted" style="margin:0">'+esc(r.notes)+'</p></div>':'')+
     '<div class="adActs">'+
       (ed&&r.expiry_date?'<button type="button" class="btn primary orgdAct" data-act="renew" data-id="'+esc(r.id)+'">تجديد</button>':'')+
@@ -9880,9 +10263,23 @@ document.addEventListener("change",function(e){
     if(t.id==="orgdLvl"){ ORG_DOCS.level=t.value; render(); return }
     if(t.id==="orgdType"){ ORG_DOCS.type=t.value; render(); return }
   }
+  if(t.id==="orgdFLvl"||t.id==="orgdFBrand"){
+    orgDocsFormSync();
+    return;
+  }
   if(t.id==="orgdFBranch"&&t.selectedOptions&&t.selectedOptions[0]){
     var bk=t.selectedOptions[0].dataset.bk, bf=document.getElementById("orgdFBrand");
     if(bk&&bf) bf.value=bk;
+    orgDocsFormSync();
+    return;
+  }
+  if(t.dataset&&t.dataset.f==="type_id"&&t.closest("#orgdF")){
+    var fm=t.closest("#orgdF"), T=orgDocsTypes()||[], cur=T.filter(function(x){ return x.id===t.value })[0];
+    if(cur&&!fm.dataset.id){
+      var ad=fm.querySelector('input[data-f="alert_days"]');
+      if(ad&&cur.alert_days&&cur.alert_days.length) ad.value=cur.alert_days.join(",");
+    }
+    orgDocsFormSync();
   }
 });
 document.addEventListener("input",function(e){
@@ -9894,6 +10291,10 @@ document.addEventListener("input",function(e){
   if(t.id==="orgdQ"&&(S.tab==="orgdocs"||(S.tab==="hralerts"&&HRAL.scope==="orgdocs"))){
     ORG_DOCS.q=t.value; clearTimeout(ORG_DOCS.qt);
     ORG_DOCS.qt=setTimeout(function(){ render(); var i=document.getElementById("orgdQ"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length) } },250);
+  }
+  if(t.id==="orgfQ"&&S.tab==="orgdocs"){
+    ORG_DOCS.fileQ=t.value; clearTimeout(ORG_DOCS.fileQt);
+    ORG_DOCS.fileQt=setTimeout(function(){ render(); var i=document.getElementById("orgfQ"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length) } },250);
   }
 });
 document.addEventListener("keydown",function(e){
@@ -9954,6 +10355,41 @@ document.addEventListener("click",function(e){
     var r1=t.closest("#view .hralRow");
     if(r1 && !t.closest("button,a,input,select,label")){ hralDetail(r1.dataset.hralid); return }
   }
+  if((b=t.closest("[data-orgdsub]"))){ ORG_DOCS.sub=b.dataset.orgdsub; render(); return }
+  if((b=t.closest("[data-orgct]"))){ ORG_DOCS.custTarget=b.dataset.orgct; render(); return }
+  if((b=t.closest("[data-orgcs]"))){ ORG_DOCS.custScope=b.dataset.orgcs; render(); return }
+  if(t.closest("#orgTypeAdd")||t.closest("#orgTypeAdd2")){ orgTypeForm({}); return }
+  if((b=t.closest(".orgTypeEd"))){
+    var tp=(ORG_DOCS.typesAll||[]).filter(function(x){ return x.id===b.dataset.tid })[0];
+    if(tp) orgTypeForm(tp);
+    return;
+  }
+  if((b=t.closest("[data-orgmiss]"))){
+    orgDocsForm({ owner_kind:b.dataset.lvl||"branch", brand_key:b.dataset.bk||"", branch:b.dataset.br||"", type_id:b.dataset.tid||"" });
+    return;
+  }
+  if((b=t.closest("[data-orgmissfile]"))){ orgDocsDetail(b.dataset.orgmissfile); return }
+  if((b=t.closest(".orgRuleBtn"))){
+    b.disabled=true;
+    var op=b.dataset.op;
+    if(op==="del"){
+      hrmRpc("platform_doc_requirement_delete",{p_id:b.dataset.rid}).then(function(r){
+        if(!r||!r.ok){ b.disabled=false; toast(hrmMsg(r)); return }
+        orgDocsReqsReset(); render(); toast("تم تحديث التخصيص");
+      });
+      return;
+    }
+    var tg=ORG_DOCS.custTarget||"est", rec={ est_id:hrmEst(), type_id:b.dataset.tid, mode:b.dataset.mode||"required", file_required:false };
+    if(tg==="est"){ rec.target_kind="establishment"; rec.apply_to="self" }
+    else if(tg.indexOf("bs:")===0){ rec.target_kind="brand"; rec.brand_key=tg.slice(3); rec.apply_to="self" }
+    else if(tg.indexOf("bb:")===0){ rec.target_kind="brand"; rec.brand_key=tg.slice(3); rec.apply_to="branches" }
+    else if(tg.indexOf("br:")===0){ var sp=tg.slice(3).split("|"); rec.target_kind="branch"; rec.brand_key=sp[0]; rec.branch=sp.slice(1).join("|"); rec.apply_to="self" }
+    hrmRpc("platform_doc_requirement_save",{p_r:rec}).then(function(r){
+      if(!r||!r.ok){ b.disabled=false; toast(hrmMsg(r)); return }
+      orgDocsReqsReset(); render(); toast("تم حفظ التخصيص");
+    });
+    return;
+  }
   if((b=t.closest("[data-orgdt]"))){ ORG_DOCS.tile=ORG_DOCS.tile===b.dataset.orgdt?"":b.dataset.orgdt; render(); return }
   if(t.closest("#orgdReset")){ ORG_DOCS.est=ORG_DOCS.brand=ORG_DOCS.br=ORG_DOCS.level=ORG_DOCS.type=ORG_DOCS.q=""; render(); return }
   if(t.closest("#orgdAdd")){ orgDocsForm({}); return }
@@ -9964,6 +10400,7 @@ document.addEventListener("click",function(e){
   if((b=t.closest(".orgdGo"))){ var w2=t.closest(".adWin"), ids2=ORG_DOCS.order||[], ix2=ids2.indexOf(w2&&w2.dataset.orgdid)+(+b.dataset.go); if(ix2>=0&&ix2<ids2.length) orgDocsDetail(ids2[ix2]); return }
   if((b=t.closest(".orgdAct"))){
     var r2=orgDocsRows().filter(function(x){ return x.id===b.dataset.id })[0], a2=b.dataset.act; if(!r2) return;
+    if(a2==="detail"){ orgDocsDetail(r2.id); return }
     if(a2==="renew"){ hrcmpDocRenewForm(r2.id, r2.what); return }
     if(a2==="edit"){ orgDocsForm(r2); return }
     if(a2==="versions"){ hrcmpShowVersions(r2.id, r2.what); return }
@@ -9980,10 +10417,40 @@ document.addEventListener("click",function(e){
     if(r3 && !t.closest("button,a,input,select,label")){ orgDocsDetail(r3.dataset.orgdid); return }
   }
 });
+document.addEventListener("change",function(e){
+  var t=e.target; if(!t||!t.classList||!t.classList.contains("orgRuleFReq")) return;
+  var tg=ORG_DOCS.custTarget||"est", rec={ est_id:hrmEst(), type_id:t.dataset.tid, mode:t.dataset.mode||"required", file_required:!!t.checked };
+  if(tg==="est"){ rec.target_kind="establishment"; rec.apply_to="self" }
+  else if(tg.indexOf("bs:")===0){ rec.target_kind="brand"; rec.brand_key=tg.slice(3); rec.apply_to="self" }
+  else if(tg.indexOf("bb:")===0){ rec.target_kind="brand"; rec.brand_key=tg.slice(3); rec.apply_to="branches" }
+  else if(tg.indexOf("br:")===0){ var sp=tg.slice(3).split("|"); rec.target_kind="branch"; rec.brand_key=sp[0]; rec.branch=sp.slice(1).join("|"); rec.apply_to="self" }
+  hrmRpc("platform_doc_requirement_save",{p_r:rec}).then(function(r){
+    if(!r||!r.ok){ toast(hrmMsg(r)); render(); return }
+    orgDocsReqsReset(); render(); toast("تم حفظ إلزامية المرفق");
+  });
+});
 document.addEventListener("submit",function(e){
-  var fm=e.target; if(!fm||!/^(orgdF|hrcmpRenF)$/.test(fm.id)) return;
+  var fm=e.target; if(!fm||!/^(orgdF|hrcmpRenF|orgTypeF)$/.test(fm.id)) return;
   e.preventDefault(); var v=hrmVals(fm), er=fm.querySelector(".plErr"), bt=fm.querySelector("button[type=submit]");
   var fail=function(m){ er.textContent=m; er.hidden=false; bt.disabled=false }; bt.disabled=true;
+  if(fm.id==="orgTypeF"){
+    if(!v.name) return fail("اسم النوع مطلوب");
+    var payload = {
+      scope: v.scope||"establishment",
+      name: v.name,
+      has_expiry: v.has_expiry!=="false",
+      file_required: v.file_required==="true",
+      archived: v.archived==="true",
+      alert_days: String(v.alert_days||"").split(/[,،\s]+/).map(function(x){ return parseInt(x,10) }).filter(function(x){ return x>0&&x<=365 }),
+      levels: Array.prototype.map.call(fm.querySelectorAll(".orgTLvl:checked"),function(x){ return x.value })
+    };
+    if(fm.dataset.id) payload.id = fm.dataset.id;
+    hrmRpc("platform_doc_type_upsert",{p_t:payload}).then(function(r){
+      if(!r||!r.ok) return fail(hrmMsg(r));
+      alClose(); orgDocsTypesReset(); render(); toast("تم حفظ نوع المستند");
+    });
+    return;
+  }
   if(fm.id==="hrcmpRenF"){
     if(!v.expiry_date) return fail("تاريخ الانتهاء الجديد مطلوب");
     hrmRpc("platform_doc_renew",{p_id:fm.dataset.id,p_new:v}).then(function(r){
@@ -10001,9 +10468,20 @@ document.addEventListener("submit",function(e){
       if(v.owner_kind==="branch"&&!v.brand_key) v.brand_key = hrcmpBrandOf(v.branch,"");
     }
     v.alert_days = String(v.alert_days||"").split(/[,،\s]+/).map(function(x){ return parseInt(x,10) }).filter(function(x){ return x>0&&x<=365 });
+    var fi = document.getElementById("orgdFFile");
+    var files = (fi && fi.files && hrUpCan()) ? Array.prototype.slice.call(fi.files) : [];
     hrmRpc("platform_doc_upsert",{p_d:v}).then(function(r){
       if(!r||!r.ok) return fail(hrmMsg(r));
-      alClose(); orgDocsReset(); render(); toast("تم حفظ الترخيص / المستند");
+      var savedId = (r.data&&r.data.id)||v.id;
+      if(!files.length || !savedId){ alClose(); orgDocsReset(); render(); toast("تم حفظ الترخيص / المستند"); return }
+      bt.textContent = "جارٍ رفع المرفقات…";
+      var okN=0, errM="";
+      files.reduce(function(p,f){
+        return p.then(function(){ return hrUpload(savedId,f).then(function(){ okN++ },function(e){ errM=(e&&e.message)||String(e) }) });
+      }, Promise.resolve()).then(function(){
+        alClose(); orgDocsReset(); render();
+        toast(errM ? ("تم الحفظ ورُفع "+okN+" من "+files.length+" ("+errM+")") : ("تم حفظ المستند ورفع "+okN+" مرفق بنجاح"));
+      });
     });
   }
 });
@@ -10168,13 +10646,40 @@ function hrUpload(docId,file){ var OK=["application/pdf","image/jpeg","image/png
       .then(function(fin){ if(!fin||!fin.ok||!fin.data||fin.data.status!=="synced") throw new Error("لم يؤكد الخادم وصول الملف"); return "ok" }) }) }
 function hrOpenFile(id,sha){ return hrUpFn({action:"download",file_id:id}).then(function(d){ return fetch(d.url).then(function(r){ if(!r.ok) throw new Error("تعذر تنزيل الملف ("+r.status+")"); return r.arrayBuffer() }).then(function(buf){ return hrSha(buf).then(function(s){ if(s!==String(d.sha256||sha)) throw new Error("الملف تالف أو تغيّر، فلم يُفتح");
     var url=URL.createObjectURL(new Blob([buf],{type:d.mime||"application/octet-stream"})), a=document.createElement("a"); a.href=url; a.download=d.file_name||"document"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url) },30000) }) }) }) }
-function hrFilesCell(d,ed){ var fs=(d.files||[]).filter(function(f){ return !f.status||f.status==="synced" });
-  return '<td class="hrFilesC">'+fs.map(function(f){ return '<button type="button" class="hrFileB" data-hrfile="'+esc(f.id)+'" data-sha="'+esc(f.sha256||"")+'" title="'+esc(f.file_name||"")+'">'+esc(f.file_name||"ملف")+'</button>' }).join("")+
-    (HRUP[d.id]?'<span class="hint">'+esc(HRUP[d.id])+'</span>':'')+(ed&&hrUpCan()?'<label class="hrFileAdd">+ إرفاق<input type="file" hidden accept="application/pdf,image/jpeg,image/png,image/webp,image/heic" data-hrup="'+esc(d.id)+'"></label>':'')+(!fs.length&&!(ed&&hrUpCan())?'<span class="muted">-</span>':'')+'</td>' }
+function hrFileSize(b){ b=+b||0; if(b>=1048576) return (b/1048576).toFixed(1)+" MB"; if(b>=1024) return Math.round(b/1024)+" KB"; return b+" B" }
+function hrFilesHtml(d,ed){
+  var fs=(d.files||[]).filter(function(f){ return !f.status||f.status==="synced" });
+  return fs.map(function(f){
+    return '<span class="hrFileWrap"><button type="button" class="hrFileB" data-hrfile="'+esc(f.id)+'" data-sha="'+esc(f.sha256||"")+'" title="'+esc((f.file_name||"")+(f.size_bytes?" ("+hrFileSize(f.size_bytes)+")":""))+'">'+esc(f.file_name||"ملف")+'</button>'+
+      (ed?'<button type="button" class="hrFileDel" data-hrfdel="'+esc(f.id)+'" data-doc="'+esc(d.id||"")+'" title="حذف المرفق" aria-label="حذف المرفق">×</button>':'')+'</span>';
+  }).join("")+
+  (HRUP[d.id]?'<span class="hint">'+esc(HRUP[d.id])+'</span>':'')+
+  (ed&&hrUpCan()?'<label class="hrFileAdd">+ إرفاق<input type="file" hidden accept="application/pdf,image/jpeg,image/png,image/webp,image/heic" data-hrup="'+esc(d.id)+'"></label>':'')+
+  (!fs.length&&!(ed&&hrUpCan())?'<span class="muted">-</span>':'');
+}
+function hrFilesCell(d,ed){ return '<td class="hrFilesC">'+hrFilesHtml(d,ed)+'</td>' }
 var HRUP={};
-document.addEventListener("change",function(ev){ var i=ev.target; if(!i||!i.dataset||!i.dataset.hrup) return; var id=i.dataset.hrup, f=i.files&&i.files[0]; if(!f) return; HRUP[id]="يُرفع الآن"; render();
-  hrUpload(id,f).then(function(r){ delete HRUP[id]; hrdReset(); render(); toast(r==="dup"?"هذا الملف مرفوع من قبل":"اترفع الملف") },function(e){ HRUP[id]="لم يُرفع: "+(e&&e.message||e); render() }) });
-document.addEventListener("click",function(ev){ var b=ev.target&&ev.target.closest?ev.target.closest("[data-hrfile]"):null; if(!b) return; if(!hrUpCan()){ toast("فتح الملفات من تطبيق سطح المكتب"); return } b.disabled=true;
+document.addEventListener("change",function(ev){ var i=ev.target; if(!i||!i.dataset||!i.dataset.hrup) return; var id=i.dataset.hrup, f=i.files&&i.files[0]; if(!f) return; HRUP[id]="يُرفع الآن…"; render();
+  var openOrg = document.querySelector('#alModal .adWin[data-orgdid="'+id+'"]');
+  hrUpload(id,f).then(function(r){ delete HRUP[id]; hrdReset(); orgDocsReset(); HRV.alerts=null; render(); toast(r==="dup"?"هذا الملف مرفوع من قبل":"اترفع الملف بنجاح");
+    if(openOrg){ hrmRpc("platform_doc_list",{p_est:null,p_owner_kind:"org",p_employee:null,p_include_archived:false}).then(function(x){ if(x&&x.ok){ ORG_DOCS.list=x.data||[]; if(document.querySelector('#alModal .adWin[data-orgdid="'+id+'"]')) orgDocsDetail(id); render() } }) }
+  },function(e){ HRUP[id]="لم يُرفع: "+(e&&e.message||e); render(); toast(HRUP[id]) }) });
+document.addEventListener("click",function(ev){
+  var del=ev.target&&ev.target.closest?ev.target.closest("[data-hrfdel]"):null;
+  if(del){
+    if(!hrOk("تحذف هذا المرفق من السجل؟")) return;
+    var fid=del.dataset.hrfdel, did=del.dataset.doc||"";
+    del.disabled=true;
+    hrmRpc("platform_file_delete",{p_file:fid}).then(function(r){
+      if(!r||!r.ok){ del.disabled=false; toast(hrmMsg(r)); return }
+      hrdReset(); orgDocsReset(); HRV.alerts=null; render(); toast("تم حذف المرفق");
+      if(did&&document.querySelector('#alModal .adWin[data-orgdid="'+did+'"]')){
+        hrmRpc("platform_doc_list",{p_est:null,p_owner_kind:"org",p_employee:null,p_include_archived:false}).then(function(x){ if(x&&x.ok){ ORG_DOCS.list=x.data||[]; if(document.querySelector('#alModal .adWin[data-orgdid="'+did+'"]')) orgDocsDetail(did); render() } });
+      }
+    });
+    return;
+  }
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-hrfile]"):null; if(!b) return; if(!hrUpCan()){ toast("فتح الملفات من تطبيق سطح المكتب"); return } b.disabled=true;
   hrOpenFile(b.dataset.hrfile,b.dataset.sha).then(function(){ b.disabled=false },function(e){ b.disabled=false; toast(e&&e.message||"تعذر فتح الملف") }) });
 var HRD={docs:null, types:null, f:"", emp:"", ver:{}};
 function hrdReset(){ HRD.docs=null; HRD.ver={} }
@@ -25674,7 +26179,7 @@ function alLock(on){ var b=document.body, H=document.documentElement;
    save handlers are unchanged. The page drawn again after a save closes the window. */
 function formWin(node,title){ if(!node) return; alOpen(title,""); var m=document.getElementById("alModal"); if(!m) return; m.dataset.fw="1"; m.classList.add("fwModal");
   node.hidden=false; node.style.display=""; m.querySelector(".alWinB").appendChild(node); var i=node.querySelector("input:not([type=hidden]),select"); if(i) setTimeout(function(){ i.focus() },60) }
-function alClose(){ var m=document.getElementById("alModal"); if(m) m.remove(); alLock(false) }
+function alClose(){ if(typeof dpClose==="function") dpClose(true); var m=document.getElementById("alModal"); if(m) m.remove(); alLock(false) }
 function alOpen(title,html){ alClose(); var m=document.createElement("div"); m.id="alModal"; m.dataset.tab=S.tab; m.innerHTML='<div class="alShade" data-alx="1"></div><div class="alWin" role="dialog" aria-modal="true"><div class="alWinH"><b>'+esc(title)+'</b><button type="button" class="recX" data-alx="1" aria-label="إغلاق">✕</button></div><div class="alWinB">'+html+'</div></div>'; document.body.appendChild(m); alLock(true) }   /* 1.7.402 (owner): the page behind stays still while a window is open */
 /* ---------- 1.7.420 (owner): a press on a row opens the batch's window: what to do, will it sell in time, its life,
    the same item in the brand's other branches, its journey, and its actions (label, transfer, log, sold out, waste);
@@ -27717,7 +28222,7 @@ function westernDigits(s){
    elsewhere and the screen lagged. Now a typed date is held while it is being typed and applied once,
    when the shop leaves the field (Tab, a click elsewhere) or presses Enter. A date picked from the
    calendar is not typed, so it still applies at once. Background redraws wait while a date is held. */
-function isDateField(t){ return !!(t&&t.tagName==="INPUT"&&t.type==="date"&&t.closest&&t.closest("#view")) }
+function isDateField(t){ return !!(t&&t.tagName==="INPUT"&&t.type==="date"&&t.closest&&t.closest("#view,#alModal")) }
 // Held, or keys pressed in it moments ago — a half-typed date (no whole date yet) lives only inside the field.
 // …or its calendar is open (clicked moments ago, no date picked yet): the window loses focus to the calendar, and a
 // redraw then replaced the field under it — the calendar hung and vanished. It waits until a date is picked or the field is left.

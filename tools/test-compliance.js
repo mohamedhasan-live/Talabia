@@ -29,11 +29,24 @@ runReal(async (ev, send) => {
     ];
     HRM.emps = []; HRM.org = {departments:[], positions:[]}; HRD.docs = []; HRC.list = [];
     ORG_DOCS.list = [
-      { id:"od1", owner_kind:"branch", est_id:"est-main", brand_key:"caneles", branch:"كانوليه النرجس", type_id:"t1", type_name:"رخصة البلدية", title:"رخصة نشاط تجاري", ref_no:"BLD-88321", issuer:"أمانة الرياض", issue_date:add(-360), expiry_date:add(-2), status:"active", responsible:"أبو فهد (المعقب)", version:2, files:[{id:"f1"}] },
-      { id:"od2", owner_kind:"branch", est_id:"est-main", brand_key:"chezzz", branch:"تشيززز الياسمين", type_id:"t2", type_name:"عقد إيجار", title:"عقد إيجار المعرض", ref_no:"EJAR-55190", issuer:"إيجار", issue_date:add(-350), expiry_date:add(11), status:"active", responsible:"مدير التشغيل", version:1, files:[{id:"f2"}] },
+      { id:"od1", owner_kind:"branch", est_id:"est-main", brand_key:"caneles", branch:"كانوليه النرجس", type_id:"t1", type_name:"رخصة البلدية", title:"رخصة نشاط تجاري", ref_no:"BLD-88321", issuer:"أمانة الرياض", issue_date:add(-360), expiry_date:add(-2), status:"active", responsible:"أبو فهد (المعقب)", version:2, files:[{id:"f1",file_name:"baladia-narjis.pdf",mime:"application/pdf",size_bytes:512000,sha256:"a".repeat(64),status:"synced",version:2}] },
+      { id:"od2", owner_kind:"branch", est_id:"est-main", brand_key:"chezzz", branch:"تشيززز الياسمين", type_id:"t2", type_name:"عقد إيجار", title:"عقد إيجار المعرض", ref_no:"EJAR-55190", issuer:"إيجار", issue_date:add(-350), expiry_date:add(11), status:"active", responsible:"مدير التشغيل", version:1, files:[{id:"f2",file_name:"ejar-yasmin.png",mime:"image/png",size_bytes:245000,sha256:"b".repeat(64),status:"synced",version:1}] },
       { id:"od3", owner_kind:"establishment", est_id:"est-main", brand_key:null, branch:null, type_id:"t3", type_name:"السجل التجاري", title:"السجل الرئيسي للشركة", ref_no:"1010456789", issuer:"وزارة التجارة", issue_date:add(-340), expiry_date:add(26), status:"active", responsible:"المالك", version:3, files:[] }
     ];
-    ORG_DOCS.types = [{id:"t1",scope:"establishment",name:"رخصة البلدية"},{id:"t2",scope:"establishment",name:"عقد إيجار"},{id:"t3",scope:"establishment",name:"السجل التجاري"}];
+    ORG_DOCS.types = [
+      {id:"t1",scope:"establishment",name:"رخصة البلدية",has_expiry:true,file_required:true,alert_days:[90,60,30,7],levels:["branch"]},
+      {id:"t2",scope:"establishment",name:"عقد إيجار",has_expiry:true,file_required:true,alert_days:[90,60,30,7],levels:["branch"]},
+      {id:"t3",scope:"establishment",name:"السجل التجاري",has_expiry:true,file_required:true,alert_days:[90,60,30,7],levels:["establishment"]},
+      {id:"t4",scope:"establishment",name:"مخطط الفرع",has_expiry:false,file_required:true,alert_days:[],levels:["branch"]}
+    ];
+    ORG_DOCS.typesAll = ORG_DOCS.types.concat([{id:"t5",scope:"employee",name:"الهوية الوطنية",has_expiry:true,file_required:true,alert_days:[60,30,7]}]);
+    ORG_DOCS.reqs = [
+      {id:"rq1",est_id:"est-main",target_kind:"establishment",brand_key:null,branch:null,apply_to:"self",type_id:"t3",mode:"required",file_required:true},
+      {id:"rq2",est_id:"est-main",target_kind:"brand",brand_key:"caneles",branch:null,apply_to:"branches",type_id:"t1",mode:"required",file_required:true},
+      {id:"rq3",est_id:"est-main",target_kind:"brand",brand_key:"caneles",branch:null,apply_to:"branches",type_id:"t4",mode:"required",file_required:true}
+    ];
+    orgDocsTypesCan = function(){ return true };
+    hrUpCan = function(){ return true };
     return 1;
   })()`);
 
@@ -88,21 +101,63 @@ runReal(async (ev, send) => {
   await shot('shot-hralerts-detail.png');
   await ev('alClose(); 1');
 
-  // 3) Org Licenses screen (orgdocs)
-  await ev(`(function(){ ORG_DOCS.tile=""; ORG_DOCS.brand=""; ORG_DOCS.br=""; ORG_DOCS.level=""; ORG_DOCS.type=""; ORG_DOCS.q=""; S.tab="orgdocs"; render(); return 1 })()`);
+  // 3) Org Licenses screen (orgdocs) — inline attachments, completeness, modal datepicker, files archive & customization
+  await ev(`(function(){ ORG_DOCS.sub="list"; ORG_DOCS.tile=""; ORG_DOCS.brand=""; ORG_DOCS.br=""; ORG_DOCS.level=""; ORG_DOCS.type=""; ORG_DOCS.q=""; S.tab="orgdocs"; render(); return 1 })()`);
   await ev('__w(400)');
   const orgRows = await ev('document.querySelectorAll("#view .orgdRow").length');
   check('orgdocs renders all 3 establishment/branch licenses', orgRows === 3, 'got ' + orgRows);
+  const hasInlineFiles = await ev('document.querySelectorAll("#view .hrFileB").length >= 2 && document.querySelectorAll("#view .hrFileAdd").length >= 3');
+  check('orgdocs table renders inline attachment chips and + إرفاق controls', hasInlineFiles);
+  const hasCompCards = await ev('document.querySelectorAll("#view .orgCompCard").length >= 1');
+  check('orgdocs renders branch/brand completeness cards', hasCompCards);
   await shot('shot-orgdocs.png');
 
+  // Test modal datepicker (#dpBox) opens & picks a date inside #orgdF (#alModal)
+  await ev('(function(){ document.getElementById("orgdAdd").click(); return 1 })()');
+  await ev('__w(200)');
+  await ev('(function(){ var i=document.querySelector(\'#orgdF input[data-f="expiry_date"]\'); i.click(); return 1 })()');
+  await ev('__w(200)');
+  const dpOpenInModal = await ev('!!document.getElementById("dpBox")');
+  check('datepicker (#dpBox) opens for date fields inside #alModal', dpOpenInModal);
+  await ev('(function(){ var b=document.querySelector(\'#dpBox [data-dp="today"]\'); if(b) b.click(); return 1 })()');
+  await ev('__w(150)');
+  const pickedDate = await ev('document.querySelector(\'#orgdF input[data-f="expiry_date"]\').value');
+  check('datepicker writes selected date back into #orgdF input', /^\d{4}-\d{2}-\d{2}$/.test(pickedDate), pickedDate);
+  const hasFileInForm = await ev('!!document.getElementById("orgdFFile")');
+  check('#orgdF includes inline multi-file upload control', hasFileInForm);
+  await ev('alClose(); 1');
+
+  // Test orgdocs Files Archive sub-tab
+  await ev('(function(){ document.querySelector(\'[data-orgdsub="files"]\').click(); return 1 })()');
+  await ev('__w(250)');
+  const archiveFiles = await ev('document.querySelectorAll("#view [data-hrfile]").length');
+  check('orgdocs files archive sub-tab lists synced attachments', archiveFiles === 2, 'got ' + archiveFiles);
+  await shot('shot-orgdocs-files.png');
+
+  // Test orgdocs Customization & Types sub-tab
+  await ev('(function(){ document.querySelector(\'[data-orgdsub="custom"]\').click(); return 1 })()');
+  await ev('__w(250)');
+  const custTargets = await ev('document.querySelectorAll("#view .orgTargetBtn").length');
+  const custTypes = await ev('document.querySelectorAll("#view .orgTypeEd").length');
+  check('orgdocs customization sub-tab renders targets & types catalogue', custTargets >= 3 && custTypes >= 4, custTargets + '/' + custTypes);
+  await shot('shot-orgdocs-custom.png');
+
   // Test orgdocs level filter (establishment)
+  await ev('(function(){ document.querySelector(\'[data-orgdsub="list"]\').click(); return 1 })()');
+  await ev('__w(200)');
   await ev('(function(){ var s=document.getElementById("orgdLvl"); s.value="establishment"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1 })()');
   await ev('__w(150)');
   const orgEstRows = await ev('document.querySelectorAll("#view .orgdRow").length');
   check('orgdocs level filter (establishment) filters to 1 row', orgEstRows === 1, 'got ' + orgEstRows);
 
+  // Test hralerts error state (no infinite skeleton loop when RPC fails!)
+  await ev('(function(){ HRV.alerts=null; HRM.err.alerts="خطأ تجريبي"; S.tab="hralerts"; render(); return 1 })()');
+  await ev('__w(150)');
+  const errShown = await ev('!!document.querySelector("#view .hrRetry") && !document.querySelector("#view .hrSkel")');
+  check('hralerts shows error & retry button instead of infinite skeleton loop', errShown);
+
   // 4) Check HR Home KPI reflects urgent alerts count
-  await ev('(function(){ S.tab="hrhome"; render(); return 1 })()');
+  await ev('(function(){ delete HRM.err.alerts; HRV.alerts=[{id:"a1",kind:"paper",date:ymd(addDays(today(),-1)),days_left:-1,status:"expired"},{id:"a2",kind:"contract",date:ymd(addDays(today(),5)),days_left:5,status:"active"},{id:"a3",kind:"paper",date:ymd(addDays(today(),20)),days_left:20,status:"active"},{id:"a4",kind:"probation",date:ymd(addDays(today(),10)),days_left:10,status:"active"}]; S.tab="hrhome"; render(); return 1 })()');
   await ev('__w(300)');
   const kpiAlerts = await ev('hrmAlertsCount()');
   check('hrmAlertsCount computes urgent/soon count accurately', kpiAlerts === 4, 'got ' + kpiAlerts);

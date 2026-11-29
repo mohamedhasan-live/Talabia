@@ -509,7 +509,7 @@ begin
   -- E) Training certificates expiring
   res := res || coalesce((
     select jsonb_agg(jsonb_build_object(
-      'id', 'trn:' || x.id,
+      'id', 'trn:' || x.training_id || ':' || x.employee_id,
       'source', 'training',
       'kind', 'training',
       'level', case when x.expires_on < current_date then 'high' when x.expires_on <= current_date + 14 then 'high' else 'mid' end,
@@ -594,7 +594,7 @@ begin
   if private.pf_can(a, 'hr.att.view') then
     res := res || coalesce((
       select jsonb_agg(jsonb_build_object(
-        'id', 'att:' || d.id,
+        'id', 'att:' || d.employee_id || ':' || d.work_date,
         'source', 'attendance',
         'kind', 'attendance',
         'level', 'low',
