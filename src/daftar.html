@@ -3903,6 +3903,7 @@ html.gate-on, html.gate-on body{overflow:hidden}
       <button role="tab" data-tab="opshome" aria-selected="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/><circle cx="19" cy="17" r="2"/></svg>التشغيل</button>
       <button role="tab" data-tab="hrhome" aria-selected="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/></svg>الموارد البشرية</button>
       <button role="tab" data-tab="branches" aria-selected="false" id="tabBranches" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"></path><path d="M9 21v-6h6v6"></path></svg>المنشأة والفروع</button>
+      <button role="tab" data-tab="orgdocs" aria-selected="false" id="tabOrgDocs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>التراخيص والمستندات</button>
       <button role="tab" data-tab="tasks" aria-selected="false" id="tabTasks" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>إدارة المهام</button>
       <button role="tab" data-tab="hr" aria-selected="false" id="tabHr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"></path></svg>مستندات الفروع والمنشأة</button>
       <button role="tab" data-tab="hrdash" aria-selected="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>لوحة الموارد البشرية</button>
@@ -4432,7 +4433,7 @@ var MODULES=[
   {k:"qa",   t:"صلاحية المنتجات",           ic:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',          screens:["expalerts","expiry"]},
   {k:"hrm", t:"الموارد البشرية", ic:'<circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/>', screens:["hrhome","hrme","hrteam","hralerts","hrdash","hremps","hrfill","hrcontracts","hrdocs","hratt","hrsched","hrleave","hrreq","hrpay","hrassets","hrcases","hroff","hrrecruit","hrperf","hrtrain","hrreports","hraudit","hr","hrset"]},   /* 1.7.421 (owner): the HRMS, a section of its own */
   {k:"team", t:"المهام",           ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>', screens:["tasks"]},
-  {k:"admin",t:"الإدارة",          ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.6 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.9 7.6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10.4 3.7V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>', screens:["adminhome","branches","orgunits","hrorg","hrchart","admchain","admpeople","admroles","admlog","setup","finance","admin"]}   /* 1.7.472 (owner edit 8): the structure lives in الإدارة; HR and the tasks read it. 1.7.473 (edit 9): one place, three tabs */
+  {k:"admin",t:"الإدارة",          ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.6 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.9 7.6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10.4 3.7V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>', screens:["adminhome","branches","orgdocs","orgunits","hrorg","hrchart","admchain","admpeople","admroles","admlog","setup","finance","admin"]}   /* 1.7.472 (owner edit 8): the structure lives in الإدارة; HR and the tasks read it. 1.7.473 (edit 9): one place, three tabs */
 ];
 /* 1.7.461 (owner: "the HR section is tangled and I get lost"): its screens in eight groups, the same order in the side
    menu, the section panel and the HR front page. No screen is removed; the old documents page (hr) stays reachable from
@@ -4519,7 +4520,7 @@ function hrLanding(){ return hrIsHR()?"hrhome":(hrIsMgr()&&hrTA("hrteam"))?"hrte
 /** an employee with no branch belongs to the head office of the establishment, said so */
 var HR_NOBR="الإدارة العامة";
 /* 1.7.473 (owner edit 9): الهيكل التنظيمي is one place of الإدارة — الأقسام والمجموعات، المسميات الوظيفية، مخطط الفريق */
-var ADMIN_PLACES=[["home","الإدارة",[["adminhome",""]]],["est","المنشأة والفروع",[["branches",""]]],["struct","الهيكل التنظيمي",[["orgunits","الأقسام والمجموعات"],["hrorg","المسميات الوظيفية"],["hrchart","مخطط الفريق"],["admchain","التسلسل الإداري"]]],["people","الأشخاص والحسابات",[["admpeople",""]]],["roles","الأدوار والصلاحيات",[["admroles",""]]],["log","سجل النشاط",[["admlog",""]]],["setup","الإعدادات",[["setup",""]]],["finance","منظومة كايو",[["finance",""]]],["admin","",[["admin",""]]]];
+var ADMIN_PLACES=[["home","الإدارة",[["adminhome",""]]],["est","المنشأة والفروع",[["branches",""]]],["orgdocs","التراخيص والمستندات",[["orgdocs",""]]],["struct","الهيكل التنظيمي",[["orgunits","الأقسام والمجموعات"],["hrorg","المسميات الوظيفية"],["hrchart","مخطط الفريق"],["admchain","التسلسل الإداري"]]],["people","الأشخاص والحسابات",[["admpeople",""]]],["roles","الأدوار والصلاحيات",[["admroles",""]]],["log","سجل النشاط",[["admlog",""]]],["setup","الإعدادات",[["setup",""]]],["finance","منظومة كايو",[["finance",""]]],["admin","",[["admin",""]]]];
 MODULES.forEach(function(m){ if(m.k==="hrm") m.places=HR_PLACES; if(m.k==="admin") m.places=ADMIN_PLACES });
 var NAV_GROUP={}, NAV_GROUP_T={}; MODULES.forEach(function(m){ NAV_GROUP_T[m.k]=m.t; m.screens.forEach(function(s){ NAV_GROUP[s]=m.k }) });
 var NAV_ORDER=MODULES.map(function(m){ return m.k });
@@ -4527,7 +4528,7 @@ var NAV_ORDER=MODULES.map(function(m){ return m.k });
    with its screens; the side menu stays beside it. The same registry, so a screen is in one place in both. */
 var SCREEN_DESC={home:"كل الأقسام في نظرة واحدة",order:"الطلبية القادمة وكمياتها",entry:"تسجيل المبيعات واستيرادها",count:"جرد المخزون في الفرع",store:"المستودعات والمطابخ والرصيد والملصقات",transfers:"كل حركة بين الفروع والمستودعات والبراندات",schedule:"أيام الطلب ومواعيد الوصول",calendar:"المواسم والمناسبات",
   items:"المنتجات وإعداداتها لكل الفروع",recipes:"المواد والوصفات والعروض",stats:"التحليل والتوقع والمقارنات",expiry:"الدفعات والتمديد والهدر",expalerts:"المتابعة والتنبيهات، على قد فروعك",tasks:"المهام والمتكررة والاعتماد",hr:"تراخيص الفروع ومستندات المنشأة وانتهاؤها",
-  branches:"المنشآت والعلامات والفروع",setup:"المستخدمون والأدوار والإعدادات",finance:"عن المنظومة",hrdash:"مؤشرات الموظفين والتنبيهات",hremps:"ملفات الموظفين وحالاتهم",hrorg:"الإدارات والأقسام والمسميات",hratt:"المراجعة اليومية والاعتماد",hrsched:"الورديات والجدول الأسبوعي",hrpay:"المسيرات والقسائم والسلف",hrassets:"تسليم العهد واستلامها",hrcases:"الحالات والقرارات وحق الرد",hroff:"المخالصة والمستحقات النهائية",hrrecruit:"الوظائف والمرشحون والتعيين",hrme:"ملفي ورصيدي وطلباتي وقسائمي",hrfill:"المدير والمباشرة والراتب لكل الموظفين",hrcontracts:"المسودات والساري والتجديد والقوالب",hrdocs:"الهويات والإقامات والتصاريح وانتهاؤها",hrchart:"من يتبع من",hrteam:"من أرأسهم مباشرة",hralerts:"ما يحتاج متابعة الآن",hrreports:"العدد والحضور والإجازات والرواتب",hraudit:"من فعل ماذا ومتى",hrperf:"دورات التقييم والأهداف",hrtrain:"البرامج والشهادات ومصفوفة المهارات",hrleave:"الأرصدة والإجازات القادمة",hrreq:"تقديم الطلبات واعتمادها",hrset:"الإجازات والمسارات والحضور والعطلات",pulse:"المناسبات والرواتب والإجازات والطقس وفعاليات الفرع، وأثر كل منها",opshome:"الطلبية والمبيعات والجرد والمخازن والتوريد",adminhome:"الهيكل والإعدادات والمنظومة",admpeople:"كل شخص وأين يعمل وحساب دخوله",admroles:"الأدوار وصلاحيات كل دور",admchain:"من يتبع من حسب الدور والفرع",admlog:"من فعل ماذا ومتى",hrhome:"شؤون الموظفين والعمليات والرواتب والتقارير في مكان واحد"};
+  branches:"المنشآت والعلامات والفروع",setup:"المستخدمون والأدوار والإعدادات",finance:"عن المنظومة",hrdash:"مؤشرات الموظفين والتنبيهات",hremps:"ملفات الموظفين وحالاتهم",hrorg:"الإدارات والأقسام والمسميات",hratt:"المراجعة اليومية والاعتماد",hrsched:"الورديات والجدول الأسبوعي",hrpay:"المسيرات والقسائم والسلف",hrassets:"تسليم العهد واستلامها",hrcases:"الحالات والقرارات وحق الرد",hroff:"المخالصة والمستحقات النهائية",hrrecruit:"الوظائف والمرشحون والتعيين",hrme:"ملفي ورصيدي وطلباتي وقسائمي",hrfill:"المدير والمباشرة والراتب لكل الموظفين",hrcontracts:"المسودات والساري والتجديد والقوالب",hrdocs:"الهويات والإقامات والتصاريح وانتهاؤها",hrchart:"من يتبع من",hrteam:"من أرأسهم مباشرة",hralerts:"ما يحتاج متابعة الآن",hrreports:"العدد والحضور والإجازات والرواتب",hraudit:"من فعل ماذا ومتى",hrperf:"دورات التقييم والأهداف",hrtrain:"البرامج والشهادات ومصفوفة المهارات",hrleave:"الأرصدة والإجازات القادمة",hrreq:"تقديم الطلبات واعتمادها",hrset:"الإجازات والمسارات والحضور والعطلات",pulse:"المناسبات والرواتب والإجازات والطقس وفعاليات الفرع، وأثر كل منها",opshome:"الطلبية والمبيعات والجرد والمخازن والتوريد",adminhome:"الهيكل والإعدادات والمنظومة",admpeople:"كل شخص وأين يعمل وحساب دخوله",admroles:"الأدوار وصلاحيات كل دور",admchain:"من يتبع من حسب الدور والفرع",admlog:"من فعل ماذا ومتى",hrhome:"شؤون الموظفين والعمليات والرواتب والتقارير في مكان واحد",orgdocs:"السجل التجاري، البلدية، الدفاع المدني، وعقود الإيجار وتنبيهاتها"};
 var SN={open:null};
 /** each section remembers the screen last opened in it (on this device) */
 var SN_LAST=(function(){ try{ return JSON.parse(localStorage.getItem("talabia.snLast.v1")||"{}")||{} }catch(x){ return {} } })();
@@ -7900,10 +7901,12 @@ document.addEventListener("change",function(e){ var t=e.target; if(!t||!t.classL
 /* 1.7.478 (owner: "why is the structure not on this page?"): الهيكل التنظيمي is a card here too, opening on the first of its
    tabs this account may open */
 function renderAdminHome(){
+  if(typeof orgDocsCan==="function"&&orgDocsCan()&&typeof orgDocsList==="function"&&!ORG_DOCS.list) orgDocsList();
   var st=["orgunits","hrorg","hrchart","admchain"].filter(function(s){ return tabAllowed(s) })[0];
-  var L=[["branches"],st?[st,"الهيكل التنظيمي","الأقسام والمجموعات والمسميات الوظيفية ومخطط الفريق والتسلسل الإداري","orgunits"]:null,["admpeople",0,"كل شخص وأين يعمل وحساب دخوله"],["admroles",0,"الأدوار وصلاحيات كل دور"],["admlog",0,"من فعل ماذا ومتى"],["setup",0,"اللغة والمظهر ونظام نقاط البيع والسوق"],["finance"]].filter(function(x){ return x&&tabAllowed(x[0]) });
-  return '<div class="section-head"><h2>الإدارة</h2><div class="note">المنشأة والهيكل والإعدادات وعن المنظومة.</div></div><div class="admHub">'+L.map(function(x){ var s=x[0], b=document.querySelector('#tabs button[data-tab="'+(x[3]||s)+'"]'), ic=b&&b.querySelector("svg");
-    return '<button type="button" class="admCard" data-adm="'+s+'"><span class="admIc">'+(ic?ic.outerHTML:'')+'</span><span class="admT"><b>'+esc(x[1]||(b?b.textContent.trim():s))+'</b><small>'+esc(x[2]||SCREEN_DESC[s]||"")+'</small></span></button>' }).join("")+'</div>' }
+  var L=[["branches"],["orgdocs",0,"السجل التجاري، البلدية، الدفاع المدني، وعقود الإيجار وتنبيهاتها"],st?[st,"الهيكل التنظيمي","الأقسام والمجموعات والمسميات الوظيفية ومخطط الفريق والتسلسل الإداري","orgunits"]:null,["admpeople",0,"كل شخص وأين يعمل وحساب دخوله"],["admroles",0,"الأدوار وصلاحيات كل دور"],["admlog",0,"من فعل ماذا ومتى"],["setup",0,"اللغة والمظهر ونظام نقاط البيع والسوق"],["finance"]].filter(function(x){ return x&&tabAllowed(x[0]) });
+  return '<div class="section-head"><h2>الإدارة</h2><div class="note">المنشأة والتراخيص والهيكل والإعدادات وعن المنظومة.</div></div><div class="admHub">'+L.map(function(x){ var s=x[0], b=document.querySelector('#tabs button[data-tab="'+(x[3]||s)+'"]'), ic=b&&b.querySelector("svg");
+    var live = (s==="orgdocs" && typeof orgDocsUrgentCount==="function") ? (function(){ var n=orgDocsUrgentCount(); return n?(n+" "+(n===1?"ترخيص يحتاج متابعة":"تراخيص تحتاج متابعة")):"" })() : "";
+    return '<button type="button" class="admCard" data-adm="'+s+'"><span class="admIc">'+(ic?ic.outerHTML:'')+'</span><span class="admT"><b>'+esc(x[1]||(b?b.textContent.trim():s))+'</b><small>'+esc(x[2]||SCREEN_DESC[s]||"")+'</small>'+(live?'<span class="opsLive" style="color:var(--crit)">'+esc(live)+'</span>':'')+'</span></button>' }).join("")+'</div>' }
 /* 1.7.388 (owner: التشغيل did not open on a home of its own): the section's home, a card per screen with one live line each */
 var OPS_SCREENS=["order","entry","count","store","schedule"];
 function opsLive(s){ try{
@@ -8097,7 +8100,7 @@ function hrmCan(){ return !!(S.desktop&&accountsOn()&&(amAdmin()||canP("hr.view"
 function hrmP(p){ return amAdmin()||canP(p) }
 function hrmRpc(fn,args){ return Promise.resolve(window.desktop.moduleRpc(fn,Object.assign({p_token:null},args||{}))).then(function(r){ return r||{ok:false} },function(){ return {ok:false, code:"network", message:"تعذّر الاتصال"} }) }
 function hrmLoad(key,fn,args,keep){ if(HRM.busy[key]) return; HRM.busy[key]=1; delete HRM.err[key];
-  hrmRpc(fn,args).then(function(r){ HRM.busy[key]=0; if(r&&r.ok){ keep(r.data) } else { HRM.err[key]=(r&&(r.message||r.code))||"تعذّر التحميل" } if(/^hr(home|dash|emps|org|att|sched|leave|req|set|pay|assets|cases|off|recruit|perf|train|me|team|alerts|reports|audit|fill|contracts|docs|chart)$/.test(S.tab)) render() }) }
+  hrmRpc(fn,args).then(function(r){ HRM.busy[key]=0; if(r&&r.ok){ keep(r.data) } else { HRM.err[key]=(r&&(r.message||r.code))||"تعذّر التحميل" } if(/^(hr(home|dash|emps|org|att|sched|leave|req|set|pay|assets|cases|off|recruit|perf|train|me|team|alerts|reports|audit|fill|contracts|docs|chart)|orgdocs|branches|adminhome|home)$/.test(S.tab)) render() }) }
 var _hrbEmps0=null;
 function hrmMsg(r){ return r&&r.message?r.message:r&&r.code==="forbidden"?"ليست لديك صلاحية":r&&r.code==="duplicate"?"موجود بالفعل":"تعذّر الحفظ" }
 function hrmEmps(){ if(!HRM.emps) hrmLoad("emps","platform_hr_list",{p_est:null,p_include_archived:true},function(d){ HRM.emps=d||[] }); return HRM.emps }
@@ -9259,19 +9262,730 @@ var HRV_AL={paper:"وثيقة",contract:"عقد",probation:"تجربة",request:
 function hrvInsights(){ if(!HRV.ins) hrmLoad("ins","platform_hr_insights",{p_est:null},function(d){ HRV.ins=d||[] }); return HRV.ins }
 function hrvInsCard(){ var I=hrvInsights(); if(!I) return hrmLoading("ins");
   return '<div class="card"><div class="alCardH"><b>مقترحات للمتابعة</b><span class="hint">قواعد ثابتة تقرأ السجلات ضمن صلاحيتك، تقترح ولا تنفذ شيئاً</span></div>'+(I.length?'<div class="hrvIns">'+I.map(function(x){ return '<div class="hrvInsI"><div><b>'+esc(x.employee?x.employee+': ':'')+esc(x.seen)+'</b></div><div class="hint">لماذا: '+esc(x.why)+'</div><div>المقترح: '+esc(x.do)+'</div>'+(x.tab?'<button class="btn ghost" type="button" data-gotab="'+esc(x.tab)+'"'+(x.employee_id?' data-emp="'+esc(x.employee_id)+'"':'')+'>افتح</button>':'')+'</div>' }).join("")+'</div>':'<p class="muted">لا مقترحات الآن.</p>')+'</div>' }
-function renderHrAlerts(){ if(!HRV.alerts) hrmLoad("alerts","platform_hr_alerts",{p_est:null},function(d){ HRV.alerts=d||[] }); var A=HRV.alerts, h='<div class="section-head"><h2>تنبيهات الموارد البشرية</h2><div class="note">تُحسب من السجلات، وكل تنبيه يظهر مرة واحدة لمن عليه التصرف فيه فقط.</div></div>';
-  h+=hrvInsCard();
-  if(!A) return h+hrmLoading("alerts");
-  /* 1.7.462 (owner): each alert reaches whoever must act on it, once: a paper or contract the one who edits employees, a
-     probation the one who changes states, a late request an approver, a payroll run payroll, a certificate training,
-     a missing day attendance; the same alert twice is shown once */
-  var who={paper:function(){ return hrmP("hr.edit") },contract:function(){ return hrmP("hr.edit") },probation:function(){ return hrmP("hr.status")||hrmP("hr.edit") },
-    request:function(){ return amAdmin()||["hr.approve.branch","hr.approve.hr","hr.approve.finance","hr.approve.gm"].some(function(k){ return canP(k) }) },payroll:function(){ return hrmP("hr.pay.run")||hrmP("hr.pay.approve") },
-    training:function(){ return hrmP("hr.training") },attendance:function(){ return hrmP("hr.att.approve")||hrmP("hr.att.edit") }}, seen={};
-  A=A.filter(function(x){ var f=who[x.kind]; if(f&&!f()) return false; var k=[x.kind,x.employee_id||x.employee||"",x.what||"",x.date||""].join("|"); if(seen[k]) return false; seen[k]=1; return true });
-  var ord={high:0,mid:1,low:2}; A=A.slice().sort(function(a,b){ return (ord[a.level]-ord[b.level])||String(a.date||"").localeCompare(String(b.date||"")) });
-  return h+'<div class="card"><div class="tablewrap"><table class="hrT"><thead><tr><th>الأولوية</th><th>النوع</th><th>الموظف</th><th>الفرع</th><th>التنبيه</th><th>التاريخ</th></tr></thead><tbody>'+
-    (A.length?A.map(function(x){ var l=HRV_LV[x.level]||HRV_LV.low; return '<tr'+(x.employee_id?' class="hrvAl" data-emp="'+esc(x.employee_id)+'"':'')+'><td>'+hrxPill(l[0],l[1])+'</td><td>'+esc(HRV_AL[x.kind]||x.kind)+'</td><td><b>'+esc(x.employee||"-")+'</b></td><td>'+esc(x.branch||"-")+'</td><td>'+esc(x.what)+'</td><td class="num">'+esc(x.date||"")+'</td></tr>' }).join(""):'<tr><td colspan="6" class="empty" style="padding:18px">لا تنبيهات الآن.</td></tr>')+'</tbody></table></div></div>' }
+
+/* ===================== 1.7.489: Unified HR Compliance Board & Establishment Licenses (expiry-style UX) ===================== */
+var HRAL = { scope:"all", tile:"", est:"", brand:"", br:"", dept:"", kind:"", q:"", qt:null, order:[], insOpen:false, colsKey:"talabia.hrAlCols.v1" };
+var ORG_DOCS = { list:null, types:null, tile:"", est:"", brand:"", br:"", level:"", type:"", q:"", qt:null, order:[] };
+
+function orgDocsCan(){ return !!(S.desktop&&accountsOn()&&window.desktop&&window.desktop.moduleRpc&&(amAdmin()||canP("docs.view"))) }
+function orgDocsReset(){ ORG_DOCS.list=null }
+function orgDocsList(){ if(!orgDocsCan()) return []; if(!ORG_DOCS.list) hrmLoad("orgdocs","platform_doc_list",{p_est:null,p_owner_kind:"org",p_employee:null,p_include_archived:false},function(d){ ORG_DOCS.list=d||[] }); return ORG_DOCS.list }
+function orgDocsTypes(){ if(!ORG_DOCS.types) hrmLoad("orgdoctypes","platform_doc_types",{},function(d){ ORG_DOCS.types=(d||[]).filter(function(t){ return t.scope==="establishment" }) }); return ORG_DOCS.types }
+
+function hrcmpDays(dateStr){ if(!dateStr) return null; return Math.round((new Date(String(dateStr).slice(0,10)+"T00:00:00")-new Date(ymd(today())+"T00:00:00"))/864e5) }
+function hrcmpBucket(daysLeft, status, alertWin){
+  if(status==="renewing") return "renewing";
+  if(daysLeft==null) return "ok";
+  if(daysLeft<0) return "expired";
+  if(daysLeft<=14) return "critical";
+  if(daysLeft<=30) return "soon";
+  if(daysLeft<=Math.max(60, +alertWin||60)) return "watch";
+  return "ok";
+}
+var HRCMP_TILES = [
+  ["expired","منتهي","يتطلب إجراءً فورياً","#d9665f"],
+  ["critical","حرج ≤ 14 يوم","ابدأ التجديد الآن","#e8873a"],
+  ["soon","قريب ≤ 30 يوم","جهّز أوراق التجديد","#d2a62c"],
+  ["watch","للمتابعة ≤ 60 يوم","تحت المراقبة","#8fae4a"],
+  ["renewing","قيد التجديد","مسودة أو إجراء جارٍ","#6aa7e8"],
+  ["nofile","بلا مرفق","مستند بلا صورة مرفوعة","#8b8fa3"]
+];
+var HRCMP_COL = { expired:"#d9665f", critical:"#e8873a", soon:"#d2a62c", watch:"#8fae4a", renewing:"#6aa7e8", ok:"#8fae4a" };
+var HRCMP_LBL = { expired:"منتهي", critical:"حرج", soon:"قريب", watch:"للمتابعة", renewing:"قيد التجديد", ok:"ساري" };
+
+function hrcmpBar(startDate, endDate, bucket, status){
+  if(!startDate||!endDate) return '<span class="muted">-</span>';
+  var s=parseYmd(String(startDate).slice(0,10)), e=parseYmd(String(endDate).slice(0,10));
+  if(!s||!e) return '<span class="muted">-</span>';
+  var tot=Math.max(1,expDiff(e,s)), used=Math.min(1,Math.max(0,expDiff(today(),s)/tot));
+  var pc=Math.round(used*100), col=HRCMP_COL[bucket]||"#8fae4a";
+  return '<span class="alBar" style="--bc:'+col+'"><span class="alBarT"><i style="width:'+pc+'%"></i>'+(status==="renewing"&&pc<100?'<s></s>':'')+'</span><span class="alBarL"><span class="num">'+pc+'%</span><span>من المدة</span></span></span>';
+}
+function hrcmpLeftHtml(daysLeft){
+  if(daysLeft==null) return '<span class="muted">-</span>';
+  if(daysLeft<0) return '<span class="alLeft c">منذ <b class="num">'+(-daysLeft)+'</b> يوم</span>';
+  if(daysLeft===0) return '<span class="alLeft c"><b>اليوم</b></span>';
+  return '<span class="alLeft'+(daysLeft<=14?' c':'')+'"><b class="num">'+daysLeft+'</b> يوم</span>';
+}
+function hrcmpBrandOf(branch, rawBrand){
+  if(rawBrand){
+    var low=String(rawBrand).toLowerCase();
+    if(low==="تشيززز"||low==="chezzz") return "chezzz";
+    if(low==="كانوليه"||low==="caneles") return "caneles";
+    return rawBrand;
+  }
+  var b=(branchList()||[]).filter(function(x){ return x.name===branch })[0];
+  if(b&&b.brand) return b.brand;
+  try{ return typeof expBrand==="function"?expBrand(branch||""):"" }catch(e){ return "" }
+}
+function hrcmpBrandLabel(bk){ if(!bk) return "-"; try{ return brandWord(bk)||bk }catch(e){ return bk } }
+function hrcmpEstLabel(eid){
+  if(!eid) return "المنشأة الرئيسية";
+  try{
+    var o=(orgList()||[]).filter(function(x){ return x.id===eid||(eid==="est-main"&&x.id==="main") })[0];
+    if(o&&o.name) return o.name;
+  }catch(e){}
+  return eid==="est-main"?"المنشأة الرئيسية":eid;
+}
+function hrcmpAdvice(r){
+  var dl=r.days_left;
+  if(r.owner_kind&&r.owner_kind!=="employee"){
+    if(dl!=null&&dl<0) return {t:"الترخيص/المستند منتهٍ منذ "+(-dl)+" يوم — جدّده فوراً لتجنّب الغرامات أو إيقاف النشاط.", c:"crit", k:"renew_org"};
+    if(r.status==="renewing") return {t:"الإجراء قيد التجديد — تأكد من استلام النسخة الجديدة وتحديث تاريخ الانتهاء هنا.", c:"calm", k:"renew_org"};
+    if(dl!=null&&dl<=14) return {t:"ينتهي خلال "+dl+" يوم — ابدأ إجراءات التجديد الآن أو أسند مهمة فورية للمعقّب.", c:"crit", k:"renew_org"};
+    if(dl!=null&&dl<=30) return {t:"ينتهي خلال "+dl+" يوم — جهّز المتطلبات وأسند مهمة متابعة قبل الزحام.", c:"warn", k:"task"};
+    return {t:"ضمن نطاق المتابعة — راقب موعد التجديد وتأكد من وجود نسخة مرفقة.", c:"ok", k:null};
+  }
+  if(r.kind==="contract"){
+    if(r.status==="renewing") return {t:"توجد مسودة تجديد قيد الإعداد — راجعها وفعّلها من شاشة العقود قبل تاريخ النهاية.", c:"calm", k:"goto_ctr"};
+    if(dl!=null&&dl<0) return {t:"العقد منتهٍ منذ "+(-dl)+" يوم ولم يُجدَّد — أنشئ مسودة تجديد فوراً أو أنهِ العقد.", c:"crit", k:"renew_ctr"};
+    if(dl!=null&&dl<=14) return {t:"العقد ينتهي خلال "+dl+" يوم — أنشئ مسودة التجديد الآن لضمان استمرارية العقد.", c:"crit", k:"renew_ctr"};
+    return {t:"العقد ينتهي خلال "+(dl==null?"فترة قريبة":dl+" يوم")+" — راجع أداء الموظف وابدأ الترتيب للتجديد.", c:"warn", k:"renew_ctr"};
+  }
+  if(r.kind==="paper"){
+    if(dl!=null&&dl<0) return {t:"المستند منتهٍ منذ "+(-dl)+" يوم — جدّده فوراً وارفع النسخة المحدثة في السجل.", c:"crit", k:r.doc_id?"renew_doc":"goto_emp"};
+    if(dl!=null&&dl<=14) return {t:"ينتهي خلال "+dl+" يوم — ابدأ التجديد اليوم أو حوّله لمهمة متابعة عاجلة للمعقّب.", c:"crit", k:r.doc_id?"renew_doc":"task"};
+    if(r.has_file===false&&r.doc_id) return {t:"ينتهي خلال "+(dl==null?"فترة قريبة":dl+" يوم")+" ولا توجد صورة مرفقة — جدّده وارفع المرفق.", c:"warn", k:"renew_doc"};
+    return {t:"ينتهي خلال "+(dl==null?"فترة قريبة":dl+" يوم")+" — جهّز مستندات التجديد مبكراً.", c:"warn", k:r.doc_id?"renew_doc":"task"};
+  }
+  if(r.kind==="probation") return {t:"فترة التجربة تنتهي قريباً — اتخذ قرار التثبيت أو الإنهاء قبل انقضاء المدة النظامية.", c:"warn", k:"goto_emp"};
+  if(r.kind==="training") return {t:"شهادة التدريب قربت تنتهي — جدّد التأهيل أو سجّل الموظف في الدورة القادمة.", c:"warn", k:"goto_emp"};
+  if(r.kind==="request") return {t:"الطلب متأخر في مسار الاعتماد — افتح شاشة الطلبات للبت فيه.", c:"crit", k:"goto_req"};
+  if(r.kind==="payroll") return {t:"مسيرة رواتب مفتوحة لم تُغلق بعد — راجعها واعتمدها في شاشة الرواتب.", c:"warn", k:"goto_pay"};
+  return {t:"راجع الحالة في ملف الموظف واتخذ الإجراء المناسب.", c:"calm", k:"goto_emp"};
+}
+
+/* Normalized & deduplicated HR alerts rows (works seamlessly with supabase-hrms-compliance.sql) */
+function hrAlertsRows(){
+  var A = HRV.alerts || [];
+  var E = HRM.emps || [];
+  var O = HRM.org || {departments:[]};
+  var empById = {}, deptById = {};
+  E.forEach(function(e){ empById[e.id]=e });
+  (O.departments||[]).forEach(function(d){ deptById[d.id]=d.name });
+
+  var rows = [], seenKeys = {};
+  var pushRow = function(r){
+    var e = r.employee_id ? (empById[r.employee_id]||{}) : {};
+    var branch = r.branch || e.branch || "";
+    var brand = hrcmpBrandOf(branch, r.brand_key || e.brand_key);
+    var est = r.est_id || e.est_id || "est-main";
+    var deptId = r.department_id || e.department_id || "";
+    var deptName = r.department || (deptId && deptById[deptId]) || e.department || "";
+    var dl = r.days_left!=null ? +r.days_left : hrcmpDays(r.date);
+    var st = r.status || (dl!=null&&dl<0 ? "expired" : "active");
+    var bkt = (r.kind==="paper"||r.kind==="contract"||r.kind==="probation"||r.kind==="training"||r.owner_kind)
+      ? hrcmpBucket(dl, st, r.alert_window)
+      : (r.level==="high"?"critical":r.level==="mid"?"soon":"watch");
+    var id = r.id || ((r.kind||"al")+":"+(r.doc_id||r.contract_id||r.employee_id||"x")+":"+(r.what||"")+":"+(r.date||""));
+    if(seenKeys[id]) return;
+    seenKeys[id] = 1;
+    rows.push(Object.assign({}, r, {
+      id: id, est_id: est, brand_key: brand, branch: branch,
+      department_id: deptId, department: deptName,
+      days_left: dl, status: st, bucket: bkt
+    }));
+  };
+
+  A.forEach(pushRow);
+
+  var hasServerDocs = A.some(function(x){ return x.source==="document" });
+  if(!hasServerDocs && HRD.docs && HRD.docs.length){
+    HRD.docs.forEach(function(d){
+      if(d.status==="archived"||!d.expiry_date) return;
+      var dl = hrcmpDays(d.expiry_date);
+      var win = Math.max.apply(null, (d.alert_days||d.type_alert_days||[60]).concat([60]));
+      if(dl==null || dl > win) return;
+      var e = empById[d.employee_id]||{};
+      pushRow({
+        id: "doc:"+d.id, source:"document", kind:"paper", doc_id:d.id, type_name:d.type_name,
+        employee: e.full_name||"-", employee_id: d.employee_id, est_id: d.est_id||e.est_id,
+        brand_key: d.brand_key||e.brand_key, branch: d.branch||e.branch,
+        what: (d.type_name||"مستند")+(d.title?" — "+d.title:""),
+        ref_no: d.ref_no, issuer: d.issuer, start_date: d.issue_date, date: d.expiry_date,
+        days_left: dl, alert_window: win, status: d.status==="renewing"?"renewing":(dl<0?"expired":"active"),
+        version: d.version, has_file: !!(d.files&&d.files.length)
+      });
+    });
+  }
+  var hasServerCtr = A.some(function(x){ return x.source==="contract" });
+  if(!hasServerCtr && HRC.list && HRC.list.length){
+    HRC.list.forEach(function(c){
+      if(!c.end_date || !/active|renewing|expired/.test(c.state||c.status||"")) return;
+      var dl = hrcmpDays(c.end_date);
+      if(dl==null || dl > 60) return;
+      pushRow({
+        id: "ctr:"+c.id, source:"contract", kind:"contract", contract_id:c.id, contract_no:c.contract_no,
+        employee: c.employee, employee_id: c.employee_id, est_id: c.est_id, branch: c.branch,
+        what: (c.state==="renewing"?"عقد قيد التجديد":dl<0?"عقد منتهي لم يُجدَّد":"نهاية العقد")+(c.contract_no?" ("+c.contract_no+")":""),
+        ref_no: c.contract_no, start_date: c.start_date, date: c.end_date, days_left: dl,
+        alert_window: 60, status: c.state==="renewing"?"renewing":(dl<0?"expired":"active"), version: c.version||1, has_file: true
+      });
+    });
+  }
+
+  if(HRAL.scope==="orgdocs" && orgDocsCan()){
+    return orgDocsRows().filter(function(r){ return r.bucket!=="ok" });
+  }
+
+  var bOrd = { expired:0, critical:1, soon:2, renewing:3, watch:4, ok:5 };
+  rows.sort(function(a,b){
+    var d = (bOrd[a.bucket]!=null?bOrd[a.bucket]:9) - (bOrd[b.bucket]!=null?bOrd[b.bucket]:9);
+    if(d) return d;
+    var da = a.days_left!=null?a.days_left:9999, db = b.days_left!=null?b.days_left:9999;
+    return da - db;
+  });
+  return rows;
+}
+
+function hrmAlertsCount(){
+  if(!HRV.alerts && hrmCan()){ hrmLoad("alerts","platform_hr_alerts",{p_est:null},function(d){ HRV.alerts=d||[] }); return 0 }
+  return hrAlertsRows().filter(function(r){ return r.bucket==="expired"||r.bucket==="critical"||r.bucket==="soon" }).length;
+}
+
+var HRAL_COLS = [["emp","الموظف",1],["kind","النوع",1],["what","العقد / المستند",1],["branch","الفرع والبراند",1],["dept","القسم",1],["ref","الرقم المرجعي",0],["start","البداية / الإصدار",0],["end","تاريخ الانتهاء",1],["bar","شريط المدة",1],["left","المتبقي",1],["st","الحالة",1],["acts","إجراء",1]];
+function hralCols(){ var o={}; try{ o=JSON.parse(localStorage.getItem(HRAL.colsKey)||"{}")||{} }catch(e){} return o }
+function hralColOn(k){ var o=hralCols(); if(o[k]!=null) return o[k]!==false; var c=HRAL_COLS.filter(function(x){ return x[0]===k })[0]; return !c||c[2]!==0 }
+
+function renderHrAlerts(){
+  if(!HRV.alerts) hrmLoad("alerts","platform_hr_alerts",{p_est:null},function(d){ HRV.alerts=d||[] });
+  if(hrmCan()){ if(!HRM.emps) hrmEmps(); if(!HRM.org) hrmOrg(); if(!HRD.docs) hrdDocs(); if(!HRC.list) hrcList(); }
+  if(orgDocsCan() && !ORG_DOCS.list) orgDocsList();
+
+  var h='<div class="section-head"><h2>لوحة متابعة التنبيهات والعقود والمستندات</h2><div class="note">متابعة فورية لعقود ومستندات الموظفين ضمن نطاقك وتسلسلك الإداري، مع فلترة حسب المنشأة والبراند والفرع والقسم.</div></div>';
+  if(!HRV.alerts && HRAL.scope!=="orgdocs") return h+hrmLoading("alerts");
+
+  var canOrg = orgDocsCan();
+  var scopeTabs = [
+    ["all","الكل"],
+    ["compliance","العقود والمستندات"],
+    ["ops","العمليات والتجربة"]
+  ];
+  if(canOrg) scopeTabs.push(["orgdocs","تراخيص المنشأة والفروع"]);
+
+  h += '<div class="hrTabs" style="margin-bottom:12px">'+scopeTabs.map(function(x){
+    return '<button type="button" class="hrTab'+(HRAL.scope===x[0]?' on':'')+'" data-hralsc="'+x[0]+'">'+x[1]+'</button>';
+  }).join("")+'</div>';
+
+  if(HRAL.scope==="orgdocs") return h + renderOrgDocsBoard(true);
+
+  var all = hrAlertsRows();
+  var scoped = all.filter(function(r){
+    if(HRAL.scope==="compliance") return r.kind==="paper"||r.kind==="contract"||r.kind==="training";
+    if(HRAL.scope==="ops") return r.kind==="probation"||r.kind==="request"||r.kind==="payroll"||r.kind==="attendance";
+    return true;
+  });
+
+  var ests=[], brands=[], depts=[], kinds=[];
+  scoped.forEach(function(r){
+    if(r.est_id && ests.indexOf(r.est_id)<0) ests.push(r.est_id);
+    if(r.brand_key && brands.indexOf(r.brand_key)<0) brands.push(r.brand_key);
+    if(r.department && depts.indexOf(r.department)<0) depts.push(r.department);
+    if(r.kind && kinds.indexOf(r.kind)<0) kinds.push(r.kind);
+  });
+  if(HRAL.est && ests.indexOf(HRAL.est)<0) HRAL.est="";
+  if(HRAL.brand && brands.indexOf(HRAL.brand)<0) HRAL.brand="";
+  var branches=[];
+  scoped.forEach(function(r){
+    if(HRAL.est && r.est_id!==HRAL.est) return;
+    if(HRAL.brand && r.brand_key!==HRAL.brand) return;
+    if(r.branch && branches.indexOf(r.branch)<0) branches.push(r.branch);
+  });
+  branches.sort(); depts.sort();
+  if(HRAL.br && branches.indexOf(HRAL.br)<0) HRAL.br="";
+  if(HRAL.dept && depts.indexOf(HRAL.dept)<0) HRAL.dept="";
+  if(HRAL.kind && kinds.indexOf(HRAL.kind)<0) HRAL.kind="";
+
+  var q = normName(HRAL.q||"");
+  var list = scoped.filter(function(r){
+    if(HRAL.est && r.est_id!==HRAL.est) return false;
+    if(HRAL.brand && r.brand_key!==HRAL.brand) return false;
+    if(HRAL.br && r.branch!==HRAL.br) return false;
+    if(HRAL.dept && r.department!==HRAL.dept) return false;
+    if(HRAL.kind && r.kind!==HRAL.kind) return false;
+    if(q){
+      var hay = normName([r.employee,r.what,r.branch,r.department,r.ref_no,r.issuer].filter(Boolean).join(" "));
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+
+  var cnt = { expired:0, critical:0, soon:0, watch:0, renewing:0, nofile:0 };
+  list.forEach(function(r){
+    if(r.bucket in cnt) cnt[r.bucket]++;
+    if(r.kind==="paper" && r.has_file===false) cnt.nofile++;
+  });
+
+  var shown = HRAL.tile ? list.filter(function(r){
+    return HRAL.tile==="nofile" ? (r.kind==="paper" && r.has_file===false) : r.bucket===HRAL.tile;
+  }) : list;
+
+  var urg = list.filter(function(r){ return r.bucket==="expired"||r.bucket==="critical" }), first = urg[0];
+  h += '<div class="alSum'+(urg.length?' bad':'')+'">'+(urg.length
+    ? '<b>'+[cnt.expired?cnt.expired+' منتهي':'', cnt.critical?cnt.critical+' حرج خلال 14 يوم':'', cnt.soon?cnt.soon+' قريب':''].filter(Boolean).join(' · ')+'</b><span>ابدأ بـ '+esc(first.what||"")+(first.employee?' — '+esc(first.employee):'')+(first.branch?' ('+esc(first.branch)+')':'')+'.</span>'
+    : '<b>كل العقود والمستندات في وضع سليم</b><span>'+(list.length?list.length+' عنصر تحت المتابعة ضمن نطاقك.':'لا توجد تنبيهات عاجلة الآن.')+'</span>')+'</div>';
+
+  h += '<div class="alTiles">'+HRCMP_TILES.map(function(t){
+    return '<button type="button" class="alTile'+(HRAL.tile===t[0]?' on':'')+'" data-hralt="'+t[0]+'" style="--h:'+t[3]+'"><span class="alTileT"><i></i>'+t[1]+'</span><b class="num">'+cnt[t[0]]+'</b><small>'+t[2]+'</small></button>';
+  }).join("")+'</div>';
+
+  var showEst = ests.length>1, showB = brands.length>1, showBr = branches.length>1, showDept = depts.length>0, showKind = kinds.length>1;
+  var fl = '<div class="alFilters2">'+
+    (showEst?'<select id="hralEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (showB?'<select id="hralB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (showBr?'<select id="hralBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(HRAL.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
+    (showDept?'<select id="hralDept" aria-label="القسم"><option value="">كل الأقسام</option>'+depts.map(function(d){ return '<option value="'+esc(d)+'"'+(HRAL.dept===d?' selected':'')+'>'+esc(d)+'</option>' }).join("")+'</select>':'')+
+    (showKind?'<select id="hralKind" aria-label="النوع"><option value="">كل الأنواع</option>'+kinds.map(function(k){ return '<option value="'+esc(k)+'"'+(HRAL.kind===k?' selected':'')+'>'+esc(HRV_AL[k]||k)+'</option>' }).join("")+'</select>':'')+
+    '<input id="hralQ" value="'+esc(HRAL.q)+'" placeholder="اسم الموظف أو المستند…" aria-label="بحث"></div>';
+
+  var hasF = !!(HRAL.est||HRAL.brand||HRAL.br||HRAL.dept||HRAL.kind||HRAL.q);
+  var C = {}; HRAL_COLS.forEach(function(c){ C[c[0]] = hralColOn(c[0]) });
+  if(!showBr && !showB) C.branch = false;
+  if(!showDept) C.dept = false;
+  var th = function(k,t){ return C[k]?'<th>'+t+'</th>':'' };
+
+  var tileLbl = HRAL.tile ? (HRCMP_TILES.filter(function(t){ return t[0]===HRAL.tile })[0]||[])[1] : 'العقود والمستندات والتنبيهات';
+  var head = '<div class="alCardH"><div class="alCardT"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><b>'+esc(tileLbl)+'</b><span>'+shown.length+' سجل ضمن نطاقك</span></div>'+
+    '<div class="alCardA">'+(HRAL.tile?'<button class="btn alClear" type="button" data-hralt="'+esc(HRAL.tile)+'">✕ إلغاء تصفية البطاقة</button>':'')+fl+(hasF?'<button class="btn alClear" type="button" id="hralReset">✕ مسح الفلتر</button>':'')+
+    '<button class="btn" type="button" id="hralColsBtn">الأعمدة</button>'+
+    '<button class="btn" type="button" id="hralExport">'+svgI('<path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 21h16"/>')+'تصدير</button></div></div>';
+
+  HRAL.order = shown.slice(0,400).map(function(r){ return r.id });
+  var ed = hrmP("hr.edit");
+  var body = !shown.length
+    ? '<tr><td colspan="12" class="empty" style="padding:22px">'+(all.length?'لا نتائج مطابقة للفلتر المختار.':'لا توجد تنبيهات الآن ضمن نطاقك.')+'</td></tr>'
+    : shown.slice(0,400).map(function(r){
+        var col = HRCMP_COL[r.bucket] || "#8fae4a";
+        var stName = HRCMP_LBL[r.bucket] || "متابعة";
+        var canRenewCtr = ed && r.kind==="contract" && r.contract_id && r.status!=="renewing";
+        var canRenewDoc = ed && r.kind==="paper" && r.doc_id;
+        return '<tr class="alRow hralRow" data-hralid="'+esc(r.id)+'" title="اضغط للتفاصيل والإجراءات" style="--edge:'+col+'">'+
+          (C.emp?'<td><b>'+esc(r.employee||"-")+'</b></td>':'')+
+          (C.kind?'<td><span class="chip">'+esc(HRV_AL[r.kind]||r.kind)+'</span></td>':'')+
+          (C.what?'<td><b>'+esc(r.what||"-")+'</b>'+(r.has_file===false&&r.kind==="paper"?' <span class="hint">· بلا مرفق</span>':'')+'</td>':'')+
+          (C.branch?'<td>'+esc(r.branch||"-")+(r.brand_key?'<div class="hint">'+esc(hrcmpBrandLabel(r.brand_key))+'</div>':'')+'</td>':'')+
+          (C.dept?'<td>'+esc(r.department||"-")+'</td>':'')+
+          (C.ref?'<td class="num">'+esc(r.ref_no||"-")+'</td>':'')+
+          (C.start?'<td class="alDate">'+hrmDate(r.start_date)+'</td>':'')+
+          (C.end?'<td class="alDate">'+hrmDate(r.date)+'</td>':'')+
+          (C.bar?'<td>'+hrcmpBar(r.start_date,r.date,r.bucket,r.status)+'</td>':'')+
+          (C.left?'<td>'+hrcmpLeftHtml(r.days_left)+'</td>':'')+
+          (C.st?'<td><span class="alPill" style="--c:'+col+'"><i></i>'+esc(stName)+'</span></td>':'')+
+          (C.acts?'<td class="alActs" style="white-space:nowrap">'+
+            (canRenewCtr?'<button class="btn ghost hralAct" type="button" data-act="renew_ctr" data-id="'+esc(r.id)+'" title="إنشاء مسودة تجديد للعقد">تجديد</button>':'')+
+            (canRenewDoc?'<button class="btn ghost hralAct" type="button" data-act="renew_doc" data-id="'+esc(r.id)+'" title="تجديد المستند وحفظ النسخة القديمة">تجديد</button>':'')+
+            (tskCan()?'<button class="btn ghost hralAct" type="button" data-act="task" data-id="'+esc(r.id)+'" title="تحويل لمهمة متابعة">مهمة</button>':'')+
+          '</td>':'')+
+        '</tr>';
+      }).join("");
+
+  h += '<div class="card alCard">'+head+'<div class="tablewrap"><table class="expT alT hralT"><thead><tr>'+
+    th("emp","الموظف")+th("kind","النوع")+th("what","العقد / المستند")+th("branch","الفرع والبراند")+th("dept","القسم")+
+    th("ref","الرقم المرجعي")+th("start","البداية / الإصدار")+th("end","الانتهاء")+th("bar","شريط المدة")+th("left","المتبقي")+th("st","الحالة")+th("acts","إجراء")+
+    '</tr></thead><tbody>'+body+'</tbody></table></div></div>';
+
+  h += '<div style="margin-top:14px"><button type="button" class="btn ghost" id="hralInsToggle">'+(HRAL.insOpen?'إخفاء مقترحات المتابعة الذكية':'عرض مقترحات المتابعة الذكية')+'</button></div>';
+  if(HRAL.insOpen) h += '<div style="margin-top:10px">'+hrvInsCard()+'</div>';
+  return h;
+}
+
+function hralRowById(id){ return hrAlertsRows().filter(function(x){ return x.id===id })[0] }
+function hralDetailHtml(r){
+  var a = hrcmpAdvice(r), col = HRCMP_COL[r.bucket]||"#8fae4a", ids = HRAL.order||[], ix = ids.indexOf(r.id);
+  var row = function(l,v){ return '<div class="adRow"><span>'+l+'</span><b>'+v+'</b></div>' };
+  var ed = hrmP("hr.edit");
+  var canRenewCtr = ed && r.kind==="contract" && r.contract_id && r.status!=="renewing";
+  var canRenewDoc = ed && r.kind==="paper" && r.doc_id;
+  return '<div class="adWin" data-hralid="'+esc(r.id)+'" style="--c:'+col+'">'+
+    '<div class="adHead"><div class="adT"><b>'+esc(r.what||"-")+'</b><span class="alPill" style="--c:'+col+'"><i></i>'+esc(HRCMP_LBL[r.bucket]||"متابعة")+'</span></div>'+
+      '<div class="adNav"><button type="button" class="btn ghost hralGo" data-go="-1"'+(ix<=0?' disabled':'')+' aria-label="السابق">›</button><span class="num">'+(ix+1)+' / '+ids.length+'</span><button type="button" class="btn ghost hralGo" data-go="1"'+(ix<0||ix>=ids.length-1?' disabled':'')+' aria-label="التالي">‹</button></div></div>'+
+    '<div class="adSub">'+esc([r.employee, r.branch, r.brand_key?hrcmpBrandLabel(r.brand_key):"", r.department].filter(Boolean).join(" · "))+'</div>'+
+    '<div class="adTop"><div class="adLeft"><b class="num">'+(r.days_left==null?"-":r.days_left<0?(-r.days_left):r.days_left)+'</b><span>'+(r.days_left==null?"موعد":r.days_left<0?"يوم منذ الانتهاء":r.days_left===0?"ينتهي اليوم":"يوم متبقي")+'</span></div><div class="adBar">'+hrcmpBar(r.start_date,r.date,r.bucket,r.status)+'</div></div>'+
+    '<div class="adAdv '+a.c+'"><span>'+esc(a.t)+'</span>'+
+      (a.k==="renew_ctr"&&canRenewCtr?'<button type="button" class="btn primary hralAct" data-act="renew_ctr" data-id="'+esc(r.id)+'">إنشاء مسودة تجديد</button>':
+       a.k==="renew_doc"&&canRenewDoc?'<button type="button" class="btn primary hralAct" data-act="renew_doc" data-id="'+esc(r.id)+'">جدّد المستند</button>':
+       a.k==="task"&&tskCan()?'<button type="button" class="btn primary hralAct" data-act="task" data-id="'+esc(r.id)+'">أنشئ مهمة متابعة</button>':'')+'</div>'+
+    '<div class="adGrid">'+
+      '<div class="adGr"><h4>النطاق والبيانات</h4>'+row('الموظف',esc(r.employee||"-"))+row('المنشأة',esc(hrcmpEstLabel(r.est_id)))+row('البراند',esc(hrcmpBrandLabel(r.brand_key)))+row('الفرع',esc(r.branch||"-"))+row('القسم',esc(r.department||"-"))+'</div>'+
+      '<div class="adGr"><h4>التواريخ والتوثيق</h4>'+row('النوع',esc(HRV_AL[r.kind]||r.kind))+row('الرقم المرجعي',esc(r.ref_no||"-"))+row('جهة الإصدار',esc(r.issuer||"-"))+row('البداية / الإصدار',hrmDate(r.start_date))+row('تاريخ الانتهاء',hrmDate(r.date))+(r.version?row('النسخة','<span class="num">ن'+r.version+'</span>'):'')+'</div>'+
+    '</div>'+
+    '<div class="adActs">'+
+      (canRenewCtr?'<button type="button" class="btn primary hralAct" data-act="renew_ctr" data-id="'+esc(r.id)+'">تجديد العقد</button>':'')+
+      (canRenewDoc?'<button type="button" class="btn primary hralAct" data-act="renew_doc" data-id="'+esc(r.id)+'">تجديد المستند</button>':'')+
+      (r.doc_id&&r.version>1?'<button type="button" class="btn hralAct" data-act="versions" data-id="'+esc(r.id)+'">سجل النسخ</button>':'')+
+      (r.employee_id&&hrmCan()?'<button type="button" class="btn hralAct" data-act="open_emp" data-id="'+esc(r.id)+'">ملف الموظف</button>':'')+
+      (tskCan()?'<button type="button" class="btn hralAct" data-act="task" data-id="'+esc(r.id)+'">تحويل لمهمة متابعة</button>':'')+
+    '</div></div>';
+}
+function hralDetail(id){ var r=hralRowById(id); if(!r) return; alOpen("تفاصيل التنبيه",hralDetailHtml(r)); var w=document.querySelector("#alModal .alWin"); if(w) w.classList.add("alWinWide") }
+
+function hrcmpExport(tableSel, title, fname, how){
+  var rows=document.querySelectorAll(tableSel+" tr");
+  var data=Array.prototype.map.call(rows,function(tr){ return Array.prototype.slice.call(tr.children,0,-1).map(function(td){ return td.innerText.replace(/\s+/g," ").trim() }) });
+  if(how==="csv"){
+    var csv="\ufeff"+data.map(function(r){ return r.map(function(c){ return '"'+c.replace(/"/g,'""')+'"' }).join(",") }).join("\r\n");
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=fname+"-"+ymd(today())+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },500); return;
+  }
+  var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #bbb;padding:6px;text-align:right}th{background:#f1f1f4}</style></head><body><h1>'+esc(title)+' · '+esc(ymd(today()).split("-").reverse().join("/"))+'</h1><table>'+
+    data.map(function(r,i){ return '<tr>'+r.map(function(c){ return i?'<td>'+esc(c)+'</td>':'<th>'+esc(c)+'</th>' }).join("")+'</tr>' }).join("")+'</table></body></html>';
+  if(window.desktop&&window.desktop.docOut) Promise.resolve(window.desktop.docOut(html,"print","compliance",{landscape:true})).catch(function(){ toast("تعذّرت الطباعة") });
+  else { var w=window.open("","_blank"); if(w){ w.document.write(html); w.document.close(); w.focus(); w.print() } }
+}
+
+/* ===================== Establishment, Brand & Branch Licenses (orgdocs in الإدارة) ===================== */
+var ORG_LVL = { establishment:"المنشأة", brand:"البراند", branch:"الفرع" };
+function orgDocsRows(){
+  var D = ORG_DOCS.list || [];
+  var bOrd = { expired:0, critical:1, soon:2, renewing:3, watch:4, ok:5 };
+  return D.map(function(d){
+    var dl = hrcmpDays(d.expiry_date);
+    var win = Math.max.apply(null, (d.alert_days||d.type_alert_days||[60]).concat([60]));
+    var st = d.status==="renewing" ? "renewing" : (dl!=null&&dl<0 ? "expired" : "active");
+    var bkt = hrcmpBucket(dl, st, win);
+    var bk = hrcmpBrandOf(d.branch, d.brand_key);
+    return Object.assign({}, d, {
+      brand_key: bk, days_left: dl, alert_window: win, status_eff: st, bucket: bkt,
+      start_date: d.issue_date, date: d.expiry_date,
+      what: (d.type_name||"مستند")+(d.title?" — "+d.title:""),
+      has_file: !!(d.files&&d.files.length)
+    });
+  }).sort(function(a,b){
+    var x = (bOrd[a.bucket]!=null?bOrd[a.bucket]:9) - (bOrd[b.bucket]!=null?bOrd[b.bucket]:9);
+    if(x) return x;
+    return (a.days_left!=null?a.days_left:9999) - (b.days_left!=null?b.days_left:9999);
+  });
+}
+function orgDocsUrgentCount(filterBrand, filterBranch){
+  if(!orgDocsCan()) return 0;
+  if(!ORG_DOCS.list){ orgDocsList(); return 0 }
+  return orgDocsRows().filter(function(r){
+    if(filterBrand && r.brand_key!==filterBrand) return false;
+    if(filterBranch && r.branch!==filterBranch) return false;
+    return r.bucket==="expired"||r.bucket==="critical"||r.bucket==="soon";
+  }).length;
+}
+function renderOrgDocs(){
+  if(!orgDocsCan()) return '<div class="empty">ليست لديك صلاحية لعرض تراخيص ومستندات المنشأة.</div>';
+  var ed = amAdmin()||canP("docs.edit");
+  var h='<div class="section-head"><h2>التراخيص ومستندات المنشأة والفروع</h2><div class="note">السجل التجاري، رخصة البلدية، الدفاع المدني، الضريبة، وعقود الإيجار والصيانة مع تنبيهات الانتهاء وسجل النسخ.</div>'+
+    (ed?'<button class="btn primary" type="button" id="orgdAdd">+ ترخيص / مستند</button>':'')+
+    (hrCan()?'<button class="btn ghost" type="button" data-gotab="hr">رفع المرفقات</button>':'')+'</div>';
+  return h + renderOrgDocsBoard(false);
+}
+function renderOrgDocsBoard(embedded){
+  var D = orgDocsList(), T = orgDocsTypes();
+  if(!D) return hrmLoading("orgdocs");
+  var all = orgDocsRows();
+  var ests=[], brands=[], types=[];
+  all.forEach(function(r){
+    if(r.est_id && ests.indexOf(r.est_id)<0) ests.push(r.est_id);
+    if(r.brand_key && brands.indexOf(r.brand_key)<0) brands.push(r.brand_key);
+    if(r.type_name && types.indexOf(r.type_name)<0) types.push(r.type_name);
+  });
+  if(ORG_DOCS.est && ests.indexOf(ORG_DOCS.est)<0) ORG_DOCS.est="";
+  if(ORG_DOCS.brand && brands.indexOf(ORG_DOCS.brand)<0) ORG_DOCS.brand="";
+  var branches=[];
+  all.forEach(function(r){
+    if(ORG_DOCS.est && r.est_id!==ORG_DOCS.est) return;
+    if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return;
+    if(r.branch && branches.indexOf(r.branch)<0) branches.push(r.branch);
+  });
+  branches.sort(); types.sort();
+  if(ORG_DOCS.br && branches.indexOf(ORG_DOCS.br)<0) ORG_DOCS.br="";
+
+  var q = normName(ORG_DOCS.q||"");
+  var list = all.filter(function(r){
+    if(ORG_DOCS.est && r.est_id!==ORG_DOCS.est) return false;
+    if(ORG_DOCS.brand && r.brand_key!==ORG_DOCS.brand) return false;
+    if(ORG_DOCS.br && r.branch!==ORG_DOCS.br) return false;
+    if(ORG_DOCS.level && r.owner_kind!==ORG_DOCS.level) return false;
+    if(ORG_DOCS.type && r.type_name!==ORG_DOCS.type) return false;
+    if(q){
+      var hay = normName([r.type_name,r.title,r.ref_no,r.issuer,r.branch,r.responsible].filter(Boolean).join(" "));
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+
+  var cnt = { expired:0, critical:0, soon:0, watch:0, renewing:0, nofile:0 };
+  list.forEach(function(r){
+    if(r.bucket in cnt) cnt[r.bucket]++;
+    if(!r.has_file) cnt.nofile++;
+  });
+  var shown = ORG_DOCS.tile ? list.filter(function(r){
+    return ORG_DOCS.tile==="nofile" ? !r.has_file : r.bucket===ORG_DOCS.tile;
+  }) : (embedded ? list.filter(function(r){ return r.bucket!=="ok" }) : list);
+
+  var urg = list.filter(function(r){ return r.bucket==="expired"||r.bucket==="critical" }), first = urg[0];
+  var h = '<div class="alSum'+(urg.length?' bad':'')+'">'+(urg.length
+    ? '<b>'+[cnt.expired?cnt.expired+' منتهي':'', cnt.critical?cnt.critical+' حرج خلال 14 يوم':'', cnt.soon?cnt.soon+' قريب':''].filter(Boolean).join(' · ')+'</b><span>ابدأ بـ '+esc(first.what)+(first.branch?' في '+esc(first.branch):first.brand_key?' ('+esc(hrcmpBrandLabel(first.brand_key))+')':'')+'.</span>'
+    : '<b>كل التراخيص ومستندات المنشأة سليمة</b><span>'+(list.length?list.length+' سجل مسجّل ضمن نطاقك.':'لم تُسجّل تراخيص أو مستندات منشأة بعد — ابدأ بزر "+ ترخيص / مستند".')+'</span>')+'</div>';
+
+  h += '<div class="alTiles">'+HRCMP_TILES.map(function(t){
+    return '<button type="button" class="alTile'+(ORG_DOCS.tile===t[0]?' on':'')+'" data-orgdt="'+t[0]+'" style="--h:'+t[3]+'"><span class="alTileT"><i></i>'+t[1]+'</span><b class="num">'+cnt[t[0]]+'</b><small>'+t[2]+'</small></button>';
+  }).join("")+'</div>';
+
+  var fl = '<div class="alFilters2">'+
+    (ests.length>1?'<select id="orgdEst" aria-label="المنشأة"><option value="">كل المنشآت</option>'+ests.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.est===k?' selected':'')+'>'+esc(hrcmpEstLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (brands.length>1?'<select id="orgdB" aria-label="البراند"><option value="">كل البراندات</option>'+brands.map(function(k){ return '<option value="'+esc(k)+'"'+(ORG_DOCS.brand===k?' selected':'')+'>'+esc(hrcmpBrandLabel(k))+'</option>' }).join("")+'</select>':'')+
+    (branches.length>1?'<select id="orgdBr" aria-label="الفرع"><option value="">كل الفروع</option>'+branches.map(function(b){ return '<option value="'+esc(b)+'"'+(ORG_DOCS.br===b?' selected':'')+'>'+esc(b)+'</option>' }).join("")+'</select>':'')+
+    '<select id="orgdLvl" aria-label="المستوى"><option value="">كل المستويات</option><option value="establishment"'+(ORG_DOCS.level==="establishment"?' selected':'')+'>المنشأة</option><option value="brand"'+(ORG_DOCS.level==="brand"?' selected':'')+'>البراند</option><option value="branch"'+(ORG_DOCS.level==="branch"?' selected':'')+'>الفرع</option></select>'+
+    (types.length>1?'<select id="orgdType" aria-label="النوع"><option value="">كل الأنواع</option>'+types.map(function(x){ return '<option value="'+esc(x)+'"'+(ORG_DOCS.type===x?' selected':'')+'>'+esc(x)+'</option>' }).join("")+'</select>':'')+
+    '<input id="orgdQ" value="'+esc(ORG_DOCS.q)+'" placeholder="بحث برقم أو اسم الترخيص…" aria-label="بحث"></div>';
+
+  var hasF = !!(ORG_DOCS.est||ORG_DOCS.brand||ORG_DOCS.br||ORG_DOCS.level||ORG_DOCS.type||ORG_DOCS.q);
+  var head = '<div class="alCardH"><div class="alCardT"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>تراخيص ومستندات المنشأة والفروع</b><span>'+shown.length+' سجل</span></div>'+
+    '<div class="alCardA">'+(ORG_DOCS.tile?'<button class="btn alClear" type="button" data-orgdt="'+esc(ORG_DOCS.tile)+'">✕ إلغاء تصفية البطاقة</button>':'')+fl+(hasF?'<button class="btn alClear" type="button" id="orgdReset">✕ مسح الفلتر</button>':'')+
+    '<button class="btn" type="button" id="orgdExport">'+svgI('<path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 21h16"/>')+'تصدير</button></div></div>';
+
+  var ed = amAdmin()||canP("docs.edit");
+  ORG_DOCS.order = shown.slice(0,400).map(function(r){ return r.id });
+  var body = !shown.length
+    ? '<tr><td colspan="10" class="empty" style="padding:22px">'+(all.length?'لا سجلات مطابقة للفلتر.':'لا توجد تراخيص أو مستندات منشأة مسجلة بعد.')+'</td></tr>'
+    : shown.slice(0,400).map(function(r){
+        var col = HRCMP_COL[r.bucket]||"#8fae4a";
+        var where = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
+        return '<tr class="alRow orgdRow" data-orgdid="'+esc(r.id)+'" title="اضغط للتفاصيل والتجديد" style="--edge:'+col+'">'+
+          '<td><b>'+esc(r.type_name||"-")+'</b>'+(r.title?'<div class="hint">'+esc(r.title)+'</div>':'')+'</td>'+
+          '<td><span class="chip">'+esc(ORG_LVL[r.owner_kind]||r.owner_kind)+'</span></td>'+
+          '<td>'+esc(where)+(r.owner_kind==="branch"&&r.brand_key?'<div class="hint">'+esc(hrcmpBrandLabel(r.brand_key))+'</div>':'')+'</td>'+
+          '<td class="num">'+esc(r.ref_no||"-")+'</td>'+
+          '<td>'+esc(r.issuer||"-")+'</td>'+
+          '<td class="alDate">'+hrmDate(r.expiry_date)+'</td>'+
+          '<td>'+hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status)+'</td>'+
+          '<td>'+hrcmpLeftHtml(r.days_left)+'</td>'+
+          '<td><span class="alPill" style="--c:'+col+'"><i></i>'+esc(HRCMP_LBL[r.bucket]||"ساري")+'</span></td>'+
+          '<td class="alActs" style="white-space:nowrap">'+
+            (ed&&r.expiry_date?'<button class="btn ghost orgdAct" type="button" data-act="renew" data-id="'+esc(r.id)+'">تجديد</button>':'')+
+            (ed?'<button class="btn ghost orgdAct" type="button" data-act="edit" data-id="'+esc(r.id)+'">تعديل</button>':'')+
+            (tskCan()?'<button class="btn ghost orgdAct" type="button" data-act="task" data-id="'+esc(r.id)+'">مهمة</button>':'')+
+          '</td></tr>';
+      }).join("");
+
+  h += '<div class="card alCard">'+head+'<div class="tablewrap"><table class="expT alT orgdT"><thead><tr><th>الترخيص / المستند</th><th>المستوى</th><th>الجهة / الفرع</th><th>الرقم المرجعي</th><th>جهة الإصدار</th><th>الانتهاء</th><th>شريط المدة</th><th>المتبقي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
+  return h;
+}
+
+function orgDocsForm(d){
+  var T = orgDocsTypes()||[], brs = branchList()||[], brands = BRANDS||[];
+  var lvl = d.owner_kind || (brs.length===1?"branch":"establishment");
+  var ownAll = amAdmin() || (S.cloud&&S.cloud.access&&S.cloud.access.scope==="org");
+  var lvlOpts = [];
+  if(ownAll) lvlOpts.push(["establishment","المنشأة بالكامل"]);
+  if(ownAll || (S.cloud&&S.cloud.access&&S.cloud.access.scope==="brands")) lvlOpts.push(["brand","علامة تجارية (براند)"]);
+  lvlOpts.push(["branch","فرع محدد"]);
+  if(!lvlOpts.some(function(x){ return x[0]===lvl })) lvl = lvlOpts[0][0];
+
+  alOpen(d.id?"تعديل ترخيص / مستند":"ترخيص / مستند منشأة جديد",
+    '<form class="plForm hrForm" id="orgdF" data-id="'+esc(d.id||"")+'"><div class="hrFormG">'+
+      (d.id?'':hrmFld("المستوى",'<select data-f="owner_kind" id="orgdFLvl">'+lvlOpts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===lvl?' selected':'')+'>'+o[1]+'</option>' }).join("")+'</select>'))+
+      hrmFld("البراند",'<select data-f="brand_key" id="orgdFBrand"><option value="">-</option>'+brands.map(function(b){ return '<option value="'+esc(b.key)+'"'+(d.brand_key===b.key?' selected':'')+'>'+esc(b.wordmark)+'</option>' }).join("")+'</select>')+
+      hrmFld("الفرع",'<select data-f="branch" id="orgdFBranch"><option value="">-</option>'+brs.map(function(b){ return '<option value="'+esc(b.name)+'" data-bk="'+esc(b.brand)+'"'+(d.branch===b.name?' selected':'')+'>'+esc(b.name)+' · '+esc(brandWord(b.brand))+'</option>' }).join("")+'</select>')+
+      hrmFld("نوع الترخيص / المستند",hrmSel("type_id",T.map(function(t){ return [t.id,t.name] }),d.type_id||"","اختر النوع"))+
+      hrmFld("وصف / اسم إضافي",hrmInp("title",d.title||"","text",' placeholder="مثل: عقد إيجار فرع النرجس"'))+
+      hrmFld("الرقم المرجعي / رقم الرخصة",hrmInp("ref_no",d.ref_no||""))+
+      hrmFld("جهة الإصدار",hrmInp("issuer",d.issuer||"","text",' placeholder="وزارة التجارة / البلدية / الدفاع المدني"'))+
+      hrmFld("تاريخ الإصدار",hrmInp("issue_date",d.issue_date||"","date"))+
+      hrmFld("تاريخ الانتهاء",hrmInp("expiry_date",d.expiry_date||"","date"))+
+      hrmFld("التنبيه قبل (أيام)",hrmInp("alert_days",(d.alert_days||[90,60,30,7]).join(","),"text",' placeholder="90,60,30,7"'))+
+      hrmFld("المسؤول عن المتابعة",hrmInp("responsible",d.responsible||"","text",' placeholder="المعقّب / مدير التشغيل"'))+
+      hrmFld("ملاحظات",hrmInp("notes",d.notes||""),1)+
+    '</div><p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>');
+}
+
+function orgDocsDetail(id){
+  var r = orgDocsRows().filter(function(x){ return x.id===id })[0]; if(!r) return;
+  var a = hrcmpAdvice(r), col = HRCMP_COL[r.bucket]||"#8fae4a", ids = ORG_DOCS.order||[], ix = ids.indexOf(r.id);
+  var row = function(l,v){ return '<div class="adRow"><span>'+l+'</span><b>'+v+'</b></div>' };
+  var ed = amAdmin()||canP("docs.edit");
+  var where = r.owner_kind==="branch" ? (r.branch||"-") : r.owner_kind==="brand" ? hrcmpBrandLabel(r.brand_key) : hrcmpEstLabel(r.est_id);
+  var html = '<div class="adWin" data-orgdid="'+esc(r.id)+'" style="--c:'+col+'">'+
+    '<div class="adHead"><div class="adT"><b>'+esc(r.what)+'</b><span class="alPill" style="--c:'+col+'"><i></i>'+esc(HRCMP_LBL[r.bucket]||"ساري")+'</span></div>'+
+      '<div class="adNav"><button type="button" class="btn ghost orgdGo" data-go="-1"'+(ix<=0?' disabled':'')+' aria-label="السابق">›</button><span class="num">'+(ix+1)+' / '+ids.length+'</span><button type="button" class="btn ghost orgdGo" data-go="1"'+(ix<0||ix>=ids.length-1?' disabled':'')+' aria-label="التالي">‹</button></div></div>'+
+    '<div class="adSub">'+esc(ORG_LVL[r.owner_kind]||"")+' · '+esc(where)+(r.owner_kind==="branch"&&r.brand_key?' · '+esc(hrcmpBrandLabel(r.brand_key)):'')+'</div>'+
+    '<div class="adTop"><div class="adLeft"><b class="num">'+(r.days_left==null?"-":r.days_left<0?(-r.days_left):r.days_left)+'</b><span>'+(r.days_left==null?"بلا انتهاء":r.days_left<0?"يوم منذ الانتهاء":r.days_left===0?"ينتهي اليوم":"يوم متبقي")+'</span></div><div class="adBar">'+hrcmpBar(r.issue_date,r.expiry_date,r.bucket,r.status)+'</div></div>'+
+    '<div class="adAdv '+a.c+'"><span>'+esc(a.t)+'</span>'+(ed&&r.expiry_date?'<button type="button" class="btn primary orgdAct" data-act="renew" data-id="'+esc(r.id)+'">جدّد الآن</button>':'')+'</div>'+
+    '<div class="adGrid">'+
+      '<div class="adGr"><h4>النطاق والمسؤولية</h4>'+row('المستوى',esc(ORG_LVL[r.owner_kind]||"-"))+row('المنشأة',esc(hrcmpEstLabel(r.est_id)))+row('الجهة / الفرع',esc(where))+row('المسؤول',esc(r.responsible||"-"))+row('المرفقات','<span class="num">'+(r.files||[]).length+'</span>')+'</div>'+
+      '<div class="adGr"><h4>التواريخ والتوثيق</h4>'+row('الرقم المرجعي',esc(r.ref_no||"-"))+row('جهة الإصدار',esc(r.issuer||"-"))+row('تاريخ الإصدار',hrmDate(r.issue_date))+row('تاريخ الانتهاء',hrmDate(r.expiry_date))+row('النسخة','<span class="num">ن'+(r.version||1)+'</span>')+'</div>'+
+    '</div>'+
+    (r.notes?'<div class="adGr"><h4>ملاحظات</h4><p class="muted" style="margin:0">'+esc(r.notes)+'</p></div>':'')+
+    '<div class="adActs">'+
+      (ed&&r.expiry_date?'<button type="button" class="btn primary orgdAct" data-act="renew" data-id="'+esc(r.id)+'">تجديد</button>':'')+
+      (ed?'<button type="button" class="btn orgdAct" data-act="edit" data-id="'+esc(r.id)+'">تعديل</button>':'')+
+      (r.version>1?'<button type="button" class="btn orgdAct" data-act="versions" data-id="'+esc(r.id)+'">النسخ السابقة</button>':'')+
+      (tskCan()?'<button type="button" class="btn orgdAct" data-act="task" data-id="'+esc(r.id)+'">تحويل لمهمة متابعة</button>':'')+
+    '</div></div>';
+  alOpen("تفاصيل الترخيص / المستند", html);
+  var w=document.querySelector("#alModal .alWin"); if(w) w.classList.add("alWinWide");
+}
+
+function hrcmpDocRenewForm(docId, title){
+  alOpen("تجديد "+(title||"المستند"),
+    '<form class="plForm hrForm" id="hrcmpRenF" data-id="'+esc(docId)+'"><div class="hrFormG">'+
+      hrmFld("تاريخ الانتهاء الجديد",hrmInp("expiry_date","","date"))+
+      hrmFld("الرقم المرجعي الجديد (اختياري)",hrmInp("ref_no",""))+
+      hrmFld("تاريخ الإصدار",hrmInp("issue_date",ymd(today()),"date"))+
+    '</div><p class="hint">النسخة الحالية تُحفظ تلقائياً في سجل النسخ.</p><p class="plErr" hidden></p><div class="plFormA"><button class="btn primary" type="submit">جدّد واحفظ النسخة</button><button class="btn ghost" type="button" data-alx="1">إلغاء</button></div></form>');
+}
+function hrcmpShowVersions(docId, title){
+  hrmRpc("platform_doc_versions",{p_id:docId}).then(function(r){
+    if(!r||!r.ok) return toast(hrmMsg(r));
+    var V=r.data||[];
+    alOpen("سجل نسخ "+(title||"المستند"),'<div class="tablewrap"><table class="hrT"><thead><tr><th>النسخة</th><th>الرقم</th><th>الإصدار</th><th>الانتهاء</th><th>حُفظت</th></tr></thead><tbody>'+
+      (V.length?V.map(function(v){ var s=v.snapshot||{}; return '<tr><td class="num">ن'+v.version+'</td><td class="num">'+esc(s.ref_no||"-")+'</td><td class="num">'+esc(s.issue_date||"-")+'</td><td class="num">'+esc(s.expiry_date||"-")+'</td><td class="num">'+esc(String(v.created_at||"").slice(0,10))+'</td></tr>' }).join(""):'<tr><td colspan="5" class="empty">لا نسخ سابقة.</td></tr>')+'</tbody></table></div>');
+  });
+}
+
+document.addEventListener("change",function(e){
+  var t=e.target; if(!t) return;
+  if(S.tab==="hralerts"){
+    if(t.id==="hralEst"){ HRAL.est=t.value; HRAL.br=""; render(); return }
+    if(t.id==="hralB"){ HRAL.brand=t.value; HRAL.br=""; render(); return }
+    if(t.id==="hralBr"){ HRAL.br=t.value; render(); return }
+    if(t.id==="hralDept"){ HRAL.dept=t.value; render(); return }
+    if(t.id==="hralKind"){ HRAL.kind=t.value; render(); return }
+    if(t.classList&&t.classList.contains("hralColT")){
+      var o=hralCols(); o[t.dataset.k]=t.checked;
+      try{ localStorage.setItem(HRAL.colsKey,JSON.stringify(o)) }catch(x){}
+      render(); return;
+    }
+  }
+  if(S.tab==="orgdocs"||(S.tab==="hralerts"&&HRAL.scope==="orgdocs")){
+    if(t.id==="orgdEst"){ ORG_DOCS.est=t.value; ORG_DOCS.br=""; render(); return }
+    if(t.id==="orgdB"){ ORG_DOCS.brand=t.value; ORG_DOCS.br=""; render(); return }
+    if(t.id==="orgdBr"){ ORG_DOCS.br=t.value; render(); return }
+    if(t.id==="orgdLvl"){ ORG_DOCS.level=t.value; render(); return }
+    if(t.id==="orgdType"){ ORG_DOCS.type=t.value; render(); return }
+  }
+  if(t.id==="orgdFBranch"&&t.selectedOptions&&t.selectedOptions[0]){
+    var bk=t.selectedOptions[0].dataset.bk, bf=document.getElementById("orgdFBrand");
+    if(bk&&bf) bf.value=bk;
+  }
+});
+document.addEventListener("input",function(e){
+  var t=e.target; if(!t) return;
+  if(t.id==="hralQ"&&S.tab==="hralerts"){
+    HRAL.q=t.value; clearTimeout(HRAL.qt);
+    HRAL.qt=setTimeout(function(){ render(); var i=document.getElementById("hralQ"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length) } },250);
+  }
+  if(t.id==="orgdQ"&&(S.tab==="orgdocs"||(S.tab==="hralerts"&&HRAL.scope==="orgdocs"))){
+    ORG_DOCS.q=t.value; clearTimeout(ORG_DOCS.qt);
+    ORG_DOCS.qt=setTimeout(function(){ render(); var i=document.getElementById("orgdQ"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length) } },250);
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return;
+  if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  var w1=document.querySelector("#alModal .adWin[data-hralid]");
+  if(w1){ var ids=HRAL.order||[], ix=ids.indexOf(w1.dataset.hralid)+(e.key==="ArrowLeft"?1:-1); if(ix>=0&&ix<ids.length){ e.preventDefault(); hralDetail(ids[ix]) } return }
+  var w2=document.querySelector("#alModal .adWin[data-orgdid]");
+  if(w2){ var ids2=ORG_DOCS.order||[], ix2=ids2.indexOf(w2.dataset.orgdid)+(e.key==="ArrowLeft"?1:-1); if(ix2>=0&&ix2<ids2.length){ e.preventDefault(); orgDocsDetail(ids2[ix2]) } }
+});
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target:null; if(!t) return; var b;
+  if((b=t.closest(".brLicPill"))){
+    ORG_DOCS.brand=b.dataset.brand||""; ORG_DOCS.br=b.dataset.br||""; ORG_DOCS.tile=""; ORG_DOCS.level="";
+    var ob=document.querySelector('#tabs button[data-tab="orgdocs"]'); if(ob) ob.click(); else { S.tab="orgdocs"; render() }
+    window.scrollTo(0,0); return;
+  }
+  if((b=t.closest("[data-hrcmpex]"))){
+    var p=b.dataset.hrcmpex.split("|"); alClose();
+    if(p[0]==="hral") hrcmpExport("#view .hralT","تنبيهات الموارد البشرية والعقود والمستندات","hr-compliance",p[1]);
+    else hrcmpExport("#view .orgdT","تراخيص ومستندات المنشأة والفروع","org-licenses",p[1]);
+    return;
+  }
+  if((b=t.closest("[data-hralsc]"))){ HRAL.scope=b.dataset.hralsc; HRAL.tile=""; render(); return }
+  if((b=t.closest("[data-hralt]"))){ HRAL.tile=HRAL.tile===b.dataset.hralt?"":b.dataset.hralt; render(); return }
+  if(t.closest("#hralReset")){ HRAL.est=HRAL.brand=HRAL.br=HRAL.dept=HRAL.kind=HRAL.q=""; render(); return }
+  if(t.closest("#hralInsToggle")){ HRAL.insOpen=!HRAL.insOpen; render(); return }
+  if(t.closest("#hralColsBtn")){
+    alOpen("أعمدة لوحة التنبيهات",'<div class="alColsWin"><div class="alColsGr">'+HRAL_COLS.map(function(c){
+      return '<label class="alColsI"><span>'+esc(c[1])+'</span><input type="checkbox" class="tgl hralColT" role="switch" data-k="'+c[0]+'"'+(hralColOn(c[0])?' checked':'')+'></label>';
+    }).join("")+'</div><div class="alColsA"><button class="btn primary" type="button" data-alx="1">تم</button></div></div>');
+    return;
+  }
+  if(t.closest("#hralExport")){
+    alOpen("تصدير لوحة التنبيهات",'<p class="hint">الصفوف كما هي ظاهرة الآن بالفلتر المختار.</p><div class="odooActs"><button class="btn primary" type="button" data-hrcmpex="hral|csv">Excel (CSV)</button><button class="btn" type="button" data-hrcmpex="hral|print">طباعة أو PDF</button></div>');
+    return;
+  }
+  if((b=t.closest(".hralGo"))){ var w=t.closest(".adWin"), ids=HRAL.order||[], ix=ids.indexOf(w&&w.dataset.hralid)+(+b.dataset.go); if(ix>=0&&ix<ids.length) hralDetail(ids[ix]); return }
+  if((b=t.closest(".hralAct"))){
+    var r=hralRowById(b.dataset.id), act=b.dataset.act; if(!r) return;
+    if(act==="renew_ctr"&&r.contract_id){
+      if(!confirm("تنشئ مسودة تجديد لعقد "+r.employee+" بنفس الشروط تبدأ بعد نهاية العقد الحالي؟")) return;
+      hrmRpc("platform_hr_contract_step",{p_id:r.contract_id,p_action:"renew",p_reason:null,p_date:ymd(today())}).then(function(res){
+        if(res&&res.ok){ alClose(); HRV.alerts=null; hrcReset(); render(); toast("اتعملت مسودة تجديد العقد") } else toast(hrmMsg(res));
+      }); return;
+    }
+    if(act==="renew_doc"&&r.doc_id){ hrcmpDocRenewForm(r.doc_id, r.what); return }
+    if(act==="versions"&&r.doc_id){ hrcmpShowVersions(r.doc_id, r.what); return }
+    if(act==="open_emp"&&r.employee_id){ alClose(); S.tab="hremps"; HRM.emp=r.employee_id; HRM.tab="over"; render(); window.scrollTo(0,0); return }
+    if(act==="task"&&tskCan()){
+      alClose();
+      taskFrom("متابعة تجديد: "+r.what+(r.employee?" — "+r.employee:""), "الموظف: "+(r.employee||"-")+" · الفرع: "+(r.branch||"-")+" · تاريخ الانتهاء: "+(r.date||"-"));
+      return;
+    }
+    return;
+  }
+  if(S.tab==="hralerts"){
+    var r1=t.closest("#view .hralRow");
+    if(r1 && !t.closest("button,a,input,select,label")){ hralDetail(r1.dataset.hralid); return }
+  }
+  if((b=t.closest("[data-orgdt]"))){ ORG_DOCS.tile=ORG_DOCS.tile===b.dataset.orgdt?"":b.dataset.orgdt; render(); return }
+  if(t.closest("#orgdReset")){ ORG_DOCS.est=ORG_DOCS.brand=ORG_DOCS.br=ORG_DOCS.level=ORG_DOCS.type=ORG_DOCS.q=""; render(); return }
+  if(t.closest("#orgdAdd")){ orgDocsForm({}); return }
+  if(t.closest("#orgdExport")){
+    alOpen("تصدير التراخيص والمستندات",'<p class="hint">الصفوف كما هي ظاهرة الآن بالفلتر المختار.</p><div class="odooActs"><button class="btn primary" type="button" data-hrcmpex="orgd|csv">Excel (CSV)</button><button class="btn" type="button" data-hrcmpex="orgd|print">طباعة أو PDF</button></div>');
+    return;
+  }
+  if((b=t.closest(".orgdGo"))){ var w2=t.closest(".adWin"), ids2=ORG_DOCS.order||[], ix2=ids2.indexOf(w2&&w2.dataset.orgdid)+(+b.dataset.go); if(ix2>=0&&ix2<ids2.length) orgDocsDetail(ids2[ix2]); return }
+  if((b=t.closest(".orgdAct"))){
+    var r2=orgDocsRows().filter(function(x){ return x.id===b.dataset.id })[0], a2=b.dataset.act; if(!r2) return;
+    if(a2==="renew"){ hrcmpDocRenewForm(r2.id, r2.what); return }
+    if(a2==="edit"){ orgDocsForm(r2); return }
+    if(a2==="versions"){ hrcmpShowVersions(r2.id, r2.what); return }
+    if(a2==="task"&&tskCan()){
+      alClose();
+      var wh=r2.owner_kind==="branch"?r2.branch:r2.owner_kind==="brand"?hrcmpBrandLabel(r2.brand_key):hrcmpEstLabel(r2.est_id);
+      taskFrom("متابعة تجديد ترخيص: "+r2.what+(wh?" ("+wh+")":""), "المستوى: "+(ORG_LVL[r2.owner_kind]||"")+" · الجهة: "+(wh||"-")+" · الرقم: "+(r2.ref_no||"-")+" · الانتهاء: "+(r2.expiry_date||"-"));
+      return;
+    }
+    return;
+  }
+  if(S.tab==="orgdocs"||(S.tab==="hralerts"&&HRAL.scope==="orgdocs")){
+    var r3=t.closest("#view .orgdRow");
+    if(r3 && !t.closest("button,a,input,select,label")){ orgDocsDetail(r3.dataset.orgdid); return }
+  }
+});
+document.addEventListener("submit",function(e){
+  var fm=e.target; if(!fm||!/^(orgdF|hrcmpRenF)$/.test(fm.id)) return;
+  e.preventDefault(); var v=hrmVals(fm), er=fm.querySelector(".plErr"), bt=fm.querySelector("button[type=submit]");
+  var fail=function(m){ er.textContent=m; er.hidden=false; bt.disabled=false }; bt.disabled=true;
+  if(fm.id==="hrcmpRenF"){
+    if(!v.expiry_date) return fail("تاريخ الانتهاء الجديد مطلوب");
+    hrmRpc("platform_doc_renew",{p_id:fm.dataset.id,p_new:v}).then(function(r){
+      if(!r||!r.ok) return fail(hrmMsg(r));
+      alClose(); HRV.alerts=null; hrdReset(); orgDocsReset(); render(); toast("تم التجديد وحُفظت النسخة السابقة");
+    }); return;
+  }
+  if(fm.id==="orgdF"){
+    if(fm.dataset.id) v.id=fm.dataset.id;
+    if(!v.type_id) return fail("اختر نوع الترخيص أو المستند");
+    v.est_id = hrmEst();
+    if(!v.id){
+      if(v.owner_kind==="brand"&&!v.brand_key) return fail("اختر البراند");
+      if(v.owner_kind==="branch"&&!v.branch) return fail("اختر الفرع");
+      if(v.owner_kind==="branch"&&!v.brand_key) v.brand_key = hrcmpBrandOf(v.branch,"");
+    }
+    v.alert_days = String(v.alert_days||"").split(/[,،\s]+/).map(function(x){ return parseInt(x,10) }).filter(function(x){ return x>0&&x<=365 });
+    hrmRpc("platform_doc_upsert",{p_d:v}).then(function(r){
+      if(!r||!r.ok) return fail(hrmMsg(r));
+      alClose(); orgDocsReset(); render(); toast("تم حفظ الترخيص / المستند");
+    });
+  }
+});
+
 var HRV_RK=[["headcount","عدد الموظفين",[["branch","الفرع"],["department","القسم"],["status","الحالة"],["count","العدد"]]],["movement","الالتحاق والترك",[["branch","الفرع"],["joined","التحقوا"],["left","تركوا"],["headcount_end","العدد في نهاية الفترة"],["turnover_pct","معدل الترك %"]]],
   ["attendance","الحضور",[["employee","الموظف"],["branch","الفرع"],["days","الأيام"],["present","حضور"],["absent","غياب"],["late_times","مرات التأخير"],["late_min","دقائق التأخير"],["early_min","خروج مبكر د"],["overtime_min","إضافي د"],["incomplete","ناقص"]]],
   ["leave","الإجازات",[["employee","الموظف"],["branch","الفرع"],["type","النوع"],["requests","الطلبات"],["days","الأيام"]]],["payroll","تكلفة الرواتب",[["period","الشهر"],["branch","الفرع"],["employees","الموظفون"],["earnings","الإجمالي"],["deductions","الخصومات"],["net","الصافي"]]],
@@ -10219,7 +10933,7 @@ function renderBranches(){
     h+='<section class="brandcard" data-brand="'+esc(br.key)+'">';
     h+='<div class="bhd"><span class="dot" style="background:'+dot+'"></span>'+
        '<span class="bmark" style="font-family:'+esc(m.font||"inherit")+';font-weight:'+esc(m.weight||"700")+';letter-spacing:'+esc(m.spacing||"0")+'">'+esc(br.wordmark)+'</span>'+
-       '<span class="grow"></span><span class="chip">'+list.length+' '+(list.length===1?"فرع":list.length===2?"فرعان":"فروع")+'</span>'+(own&&window.desktop&&window.desktop.pauseBrand?'<label class="brSw"><input type="checkbox" class="tgl brandPauseT" role="switch" data-key="'+esc(br.key)+'"'+(BRANDS_PAUSED.indexOf(br.key)>=0?'':' checked')+' aria-label="تشغيل البراند">'+(BRANDS_PAUSED.indexOf(br.key)>=0?'<span class="chip c">موقوف</span>':'<span class="chip a">يعمل</span>')+'</label>':(BRANDS_PAUSED.indexOf(br.key)>=0?'<span class="chip c">موقوف</span>':''))+(own&&br.custom&&window.desktop&&window.desktop.removeBrand?'<button class="btn ghost delBrand" type="button" data-key="'+esc(br.key)+'" style="color:var(--crit)">احذف البراند</button>':'')+'</div>';
+       '<span class="grow"></span>'+(typeof orgDocsUrgentCount==="function"&&orgDocsUrgentCount(br.key,"")?'<button type="button" class="chip c brLicPill" data-brand="'+esc(br.key)+'" title="تراخيص منتهية أو قريبة لهذا البراند">'+orgDocsUrgentCount(br.key,"")+' ترخيص قريب</button>':'')+'<span class="chip">'+list.length+' '+(list.length===1?"فرع":list.length===2?"فرعان":"فروع")+'</span>'+(own&&window.desktop&&window.desktop.pauseBrand?'<label class="brSw"><input type="checkbox" class="tgl brandPauseT" role="switch" data-key="'+esc(br.key)+'"'+(BRANDS_PAUSED.indexOf(br.key)>=0?'':' checked')+' aria-label="تشغيل البراند">'+(BRANDS_PAUSED.indexOf(br.key)>=0?'<span class="chip c">موقوف</span>':'<span class="chip a">يعمل</span>')+'</label>':(BRANDS_PAUSED.indexOf(br.key)>=0?'<span class="chip c">موقوف</span>':''))+(own&&br.custom&&window.desktop&&window.desktop.removeBrand?'<button class="btn ghost delBrand" type="button" data-key="'+esc(br.key)+'" style="color:var(--crit)">احذف البراند</button>':'')+'</div>';
     if(!list.length) h+='<div class="empty-br">لا فروع لهذا البراند بعد'+(canAdd?'، أضف أوّلها من الأسفل.':'.')+'</div>';
     list.forEach(function(b){
       var cur=b.id===S.branchId, s=st[b.id];
@@ -10231,6 +10945,7 @@ function renderBranches(){
       h+='<div class="brrow'+(cur?" cur":"")+(b.paused?" paused":"")+'" data-id="'+esc(b.id)+'">';
       h+='<input class="brName" data-id="'+esc(b.id)+'" value="'+esc(b.name)+'" aria-label="اسم الفرع">';
       h+='<div class="meta">'+meta+(S.justAdded===b.id?' · <b style="color:var(--accent-ink)">أُضيف الآن</b>':'')+'</div>';
+      if(typeof orgDocsUrgentCount==="function"){ var blic=orgDocsUrgentCount(br.key,b.name); if(blic) h+='<button type="button" class="chip c brLicPill" data-brand="'+esc(br.key)+'" data-br="'+esc(b.name)+'" title="افتح تراخيص هذا الفرع">'+blic+' ترخيص</button>'; }
       h+=cur?'<span class="chip a">المفتوح الآن</span>':b.paused?'':'<button class="btn brOpen" data-id="'+esc(b.id)+'">افتح</button>';
       if(own&&window.desktop&&window.desktop.pauseBranch) h+='<label class="brSw" title="'+(b.paused?'موقوف، لا يظهر في قائمة الفروع، وبياناته محفوظة كاملة':'يعمل، أوقفه ليختفي من قائمة الفروع دون حذف شيء')+'"><input type="checkbox" class="tgl brPauseT" role="switch" data-id="'+esc(b.id)+'"'+(b.paused?'':' checked')+' aria-label="تشغيل الفرع">'+(b.paused?'<span class="chip c">موقوف</span>':'<span class="chip a">يعمل</span>')+'</label>';
       if(own) h+='<button class="btn ghost brDel" data-id="'+esc(b.id)+'" title="تُنقل بياناته إلى سلّة المحذوفات في مجلّد البيانات، لا تُمحى من الجهاز" style="color:var(--crit)">احذف الفرع</button>';
@@ -13057,7 +13772,9 @@ var SCREEN_ACTION={
   entry:function(T){ var n=0; for(var i=1;i<=7;i++) if(dayKind(ymd(addDays(T,-i)))==="missing") n++; return {n:n, sub:"يوم بلا مبيعات في آخر 7 أيام"} },
   stats:function(){ return {n:statAlerts().filter(function(a){ return a.lvl==="c"||a.lvl==="w" }).length, sub:"تنبيه يحتاج قراراً"} },
   expiry:function(){ if(!EXP.recs){ setTimeout(expProbe,0); return null } return {n:expRows(function(e){ return !e.disposed }).filter(function(r){ return r.st==="expired"||r.st==="today"||r.st==="critical" }).length, sub:"دفعة منتهية أو قاربت"} },
-  tasks:function(){ if(!TSK.nav||!TSK.nav.sections) return null; var b=0; TSK.nav.sections.forEach(function(s){ (s.items||[]).forEach(function(i){ b+=+i.badge||0 }) }); return {n:b, sub:"مهمة أو موافقة تنتظرك"} }
+  tasks:function(){ if(!TSK.nav||!TSK.nav.sections) return null; var b=0; TSK.nav.sections.forEach(function(s){ (s.items||[]).forEach(function(i){ b+=+i.badge||0 }) }); return {n:b, sub:"مهمة أو موافقة تنتظرك"} },
+  hrhome:function(){ if(typeof hrmAlertsCount!=="function") return null; var n=hrmAlertsCount(); return n?{n:n, sub:"عقد أو مستند يحتاج متابعة"}:null },
+  orgdocs:function(){ if(typeof orgDocsUrgentCount!=="function") return null; var n=orgDocsUrgentCount(); return n?{n:n, sub:"ترخيص منتهٍ أو قارب على الانتهاء"}:null }
 };
 function screenAction(t,fn){ if(typeof fn==="function"){ SCREEN_ACTION[t]=fn; return } var f=SCREEN_ACTION[t], x=null; if(f) try{ x=f(today()) }catch(e){ x=null } return x&&x.n>0?x:null }
 function renderHome(){
@@ -25533,6 +26250,7 @@ function render(){
   else if(S.tab==="store") v.innerHTML=renderStore();
   else if(S.tab==="transfers") v.innerHTML=renderTransfers();
   else if(S.tab==="adminhome") v.innerHTML=renderAdminHome();
+  else if(S.tab==="orgdocs") v.innerHTML=renderOrgDocs();
   else if(S.tab==="opshome") v.innerHTML=renderOpsHome();
   else if(S.tab==="hrhome") v.innerHTML=renderHrHome();
   else if(S.tab==="tasks") v.innerHTML=renderTasks();
@@ -26704,7 +27422,8 @@ function tabAllowed(t){
   if(t==="admin") return false;
   if(t==="hrhome") return (MODULES.filter(function(m){ return m.k==="hrm" })[0]||{screens:[]}).screens.some(function(s){ return s!=="hrhome"&&tabAllowed(s) });
   if(t==="opshome") return OPS_SCREENS.filter(function(s){ return tabAllowed(s) }).length>=2;   // 1.7.388: only when the section has two screens or more
-  if(t==="adminhome") return ["branches","setup","finance"].filter(function(s){ return tabAllowed(s) }).length>=2;   // one screen only: the section opens on it   // 1.7.382 (owner): the section opens on its three screens                  // its three cards live in the settings now (1.7.275)
+  if(t==="orgdocs") return typeof orgDocsCan==="function"&&orgDocsCan();
+  if(t==="adminhome") return ["branches","orgdocs","setup","finance"].filter(function(s){ return tabAllowed(s) }).length>=2;   // one screen only: the section opens on it
   if(t==="expiry") return expCan();
   if(t==="expalerts") return expCan()&&EXP.has!==false;   // 1.7.382
   if(t==="store") return stCan();   // 1.7.371
@@ -26722,7 +27441,7 @@ function tabAllowed(t){
   if(t==="hroff") return hrmCan()&&(amAdmin()||canP("hr.offboard")||canP("hr.view"));
   if(t==="hrrecruit") return hrmCan()&&(amAdmin()||canP("hr.recruit")||canP("hr.view"));   // 1.7.426
   if(t==="hrme"||t==="hrteam") return !!(S.desktop&&accountsOn()&&window.desktop&&window.desktop.moduleRpc)&&(amAdmin()||canP("hr.self")||canP("hr.view"));   // 1.7.427: his own page with hr.self; فريقي lists only direct reports
-  if(t==="hralerts") return hrmCan();
+  if(t==="hralerts") return hrmCan()||(!!(S.desktop&&accountsOn()&&window.desktop&&window.desktop.moduleRpc)&&canP("hr.self"));
   if(t==="hrfill") return hrmCan()&&(amAdmin()||canP("hr.edit"));   // 1.7.429
   if(t==="hrcontracts") return hrmCan();   // 1.7.430
   if(t==="hrdocs") return hrmCan();   // 1.7.431
